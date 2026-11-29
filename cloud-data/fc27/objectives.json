@@ -1,8 +1,123 @@
 {
   "ver": 27,
-  "count": 60,
-  "fetchedAt": "2026-11-29T13:11:43.420Z",
+  "count": 61,
+  "fetchedAt": "2026-11-29T18:07:21.082Z",
   "groups": [
+    {
+      "id": 2718,
+      "slug": "261-fast-as-lightning",
+      "name": "Fast as Lightning!",
+      "category": {
+        "slug": "campaigns",
+        "name": "Campaigns"
+      },
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
+      "description": "Play in the Fast as Lightning! Flash Rush Event to earn exclusive rewards. All rewards are untradeable",
+      "startTime": "2026-11-29T18:00:00Z",
+      "endTime": "2026-12-02T17:59:59Z",
+      "tasksCount": 4,
+      "isNew": true,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "EVENT_TOKEN",
+          "name": "100 Thunderstruck Tokens",
+          "count": 1,
+          "eventToken": 100
+        },
+        {
+          "type": "XP",
+          "name": "500 SP",
+          "count": 1,
+          "xp": 500
+        },
+        {
+          "type": "EVO_UNLOCK",
+          "name": "Claim and Contain",
+          "count": 1,
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
+        },
+        {
+          "type": "EVO_UNLOCK",
+          "name": "Thunderstruck Premium Badge",
+          "count": 1,
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13661,
+          "name": "游玩并游玩",
+          "description": "在Fast as Lightning! Flash Rush Event中游玩3场比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "2X 81+ Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "2x 81+ Gold Players Pack",
+                "description": "Contains 2 Gold Player Items, rated 81 or higher."
+              }
+            }
+          ],
+          "nameEn": "Play and Play",
+          "descriptionEn": "Play 3 matches in the Fast as Lightning! Flash Rush Event."
+        },
+        {
+          "id": 13662,
+          "name": "灵动迅捷获胜",
+          "description": "在Fast as Lightning! Flash Rush Event中获胜3场比赛。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "Hunter",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003111.png"
+            }
+          ],
+          "nameEn": "Rapid Win",
+          "descriptionEn": "Win 3 matches in the Fast as Lightning! Flash Rush Event."
+        },
+        {
+          "id": 13663,
+          "name": "眨眼迅捷",
+          "description": "在Fast as Lightning! Flash Rush Event中，使用最低85 PAC的前锋至少打入2球。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "Engine",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003105.png"
+            }
+          ],
+          "nameEn": "Blink Fast",
+          "descriptionEn": "Score at least 2 goals with a ST with min. 85 PAC in the Fast as Lightning! Flash Rush Event."
+        },
+        {
+          "id": 13664,
+          "name": "快速传球",
+          "description": "在Fast as Lightning! Flash Rush Event中助攻4球。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "25 Thunderstruck Tokens",
+              "count": 1,
+              "eventToken": 25
+            },
+            {
+              "type": "XP",
+              "name": "250 SP",
+              "count": 1,
+              "xp": 250
+            }
+          ],
+          "nameEn": "Quick Pass",
+          "descriptionEn": "Assist 4 goals in the Fast as Lightning! Flash Rush Event."
+        }
+      ]
+    },
     {
       "id": 2717,
       "slug": "206-fc-pro-open-matchday-1-2",
@@ -11,12 +126,12 @@
         "slug": "fc-pro",
         "name": "FC Pro"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Join in on the action of the FC Pro Open Broadcast at Twitch/EASPORTSFC or YouTube/EASPORTSFCPRO to earn your viewership rewards! All rewards are untradeable.",
       "startTime": "2026-11-28T18:00:00Z",
       "endTime": "2026-12-08T17:59:59Z",
       "tasksCount": 4,
-      "isNew": true,
+      "isNew": false,
       "isExpired": false,
       "isPermanent": false,
       "isLocked": false,
@@ -114,12 +229,12 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Compete in the Thunderstruck Penalty Shootout event to earn Thunderstruck Tokens and SP!",
       "startTime": "2026-11-28T18:00:00Z",
       "endTime": "2026-11-30T17:59:59Z",
       "tasksCount": 2,
-      "isNew": true,
+      "isNew": false,
       "isExpired": false,
       "isPermanent": false,
       "isLocked": false,
@@ -171,6 +286,64 @@
       ]
     },
     {
+      "id": 2714,
+      "slug": "248-formation-champions-objective",
+      "name": "Formation Champions Objective",
+      "category": {
+        "slug": "campaigns",
+        "name": "Campaigns"
+      },
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
+      "description": "Complete the Formation Champions Objective to earn Champions Tokens!",
+      "startTime": "2026-11-27T18:00:00Z",
+      "endTime": "2026-12-01T17:59:59Z",
+      "tasksCount": 2,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "EVENT_TOKEN",
+          "name": "50 Champions Tokens",
+          "count": 1,
+          "eventToken": 50
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13650,
+          "name": "四后卫",
+          "description": "在周赛中使用4-3-2-1或4-2-4（不改变阵型）在5场不同比赛中进球。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "20 Champions Tokens",
+              "count": 1,
+              "eventToken": 20
+            }
+          ],
+          "nameEn": "Four at the back",
+          "descriptionEn": "Score in 5 separate matches using the 4-3-2-1 or 4-2-4 (Without changing) in FUT Champions."
+        },
+        {
+          "id": 13651,
+          "name": "三后卫",
+          "description": "在周赛中使用3-1-4-2或3-4-3（不改变阵型）在3场比赛中进球。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "35 Champions Tokens",
+              "count": 1,
+              "eventToken": 35
+            }
+          ],
+          "nameEn": "Three at the back",
+          "descriptionEn": "Score in 3 matches using the 3-1-4-2 or 3-4-3 (Without changing) in FUT Champions."
+        }
+      ]
+    },
+    {
       "id": 2715,
       "slug": "249-amped-up",
       "name": "Amped Up",
@@ -178,7 +351,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Charge up your squad and take over the match! Complete all available challenges to earn your rewards. All rewards are untradeable.",
       "startTime": "2026-11-27T18:00:00Z",
       "endTime": "2026-12-03T07:59:59Z",
@@ -244,64 +417,6 @@
       ]
     },
     {
-      "id": 2714,
-      "slug": "248-formation-champions-objective",
-      "name": "Formation Champions Objective",
-      "category": {
-        "slug": "campaigns",
-        "name": "Campaigns"
-      },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
-      "description": "Complete the Formation Champions Objective to earn Champions Tokens!",
-      "startTime": "2026-11-27T18:00:00Z",
-      "endTime": "2026-12-01T17:59:59Z",
-      "tasksCount": 2,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "EVENT_TOKEN",
-          "name": "50 Champions Tokens",
-          "count": 1,
-          "eventToken": 50
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13650,
-          "name": "四后卫",
-          "description": "在周赛中使用4-3-2-1或4-2-4（不改变阵型）在5场不同比赛中进球。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "20 Champions Tokens",
-              "count": 1,
-              "eventToken": 20
-            }
-          ],
-          "nameEn": "Four at the back",
-          "descriptionEn": "Score in 5 separate matches using the 4-3-2-1 or 4-2-4 (Without changing) in FUT Champions."
-        },
-        {
-          "id": 13651,
-          "name": "三后卫",
-          "description": "在周赛中使用3-1-4-2或3-4-3（不改变阵型）在3场比赛中进球。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "35 Champions Tokens",
-              "count": 1,
-              "eventToken": 35
-            }
-          ],
-          "nameEn": "Three at the back",
-          "descriptionEn": "Score in 3 matches using the 3-1-4-2 or 3-4-3 (Without changing) in FUT Champions."
-        }
-      ]
-    },
-    {
       "id": 2712,
       "slug": "202-ultimate-weekly-play-objective-week-3",
       "name": "Ultimate Weekly Play Objective Week 3",
@@ -309,7 +424,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Play matches in any FUT game mode to make progress in the Ultimate Weekly Play Completionist.",
       "startTime": "2026-11-27T18:00:00Z",
       "endTime": "2026-12-04T17:59:59Z",
@@ -352,7 +467,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Bring the boom for Thunderstruck! Complete 3 of the 5 available challenges to earn your reward. All rewards are untradeable.",
       "startTime": "2026-11-27T18:00:00Z",
       "endTime": "2026-12-04T17:59:59Z",
@@ -479,7 +594,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Get ready for the Storm by completing objectives to earn packs and gear up your squad for what’s coming next. All rewards are untradeable.",
       "startTime": "2026-11-27T14:00:00Z",
       "endTime": "2026-12-04T17:59:59Z",
@@ -620,90 +735,60 @@
       ]
     },
     {
-      "id": 2709,
-      "slug": "234-thunderstruck-live-event-completionist",
-      "name": "Thunderstruck Live Event Completionist",
+      "id": 2708,
+      "slug": "173-daily-objectives",
+      "name": "Daily Objectives",
       "category": {
-        "slug": "campaigns",
-        "name": "Campaigns"
+        "slug": "seasonal",
+        "name": "Seasonal"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
-      "description": "Complete the Thunderstruck Live Event Completionist to earn Thunderstruck Tokens!",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
+      "description": "Play, complete and earn SP from daily objective every 24 hours!",
       "startTime": "2026-11-26T18:00:00Z",
-      "endTime": "2026-12-04T17:59:59Z",
-      "tasksCount": 4,
+      "endTime": "2026-12-03T07:59:59Z",
+      "tasksCount": 2,
       "isNew": false,
       "isExpired": false,
       "isPermanent": false,
       "isLocked": false,
       "awards": [
         {
-          "type": "EVENT_TOKEN",
-          "name": "275 Thunderstruck Tokens",
+          "type": "XP",
+          "name": "10 SP",
           "count": 1,
-          "eventToken": 275
+          "xp": 10
         }
       ],
       "objectives": [
         {
-          "id": 13632,
-          "name": "雷霆万钧 Mystery Ball",
-          "description": "完成雷霆万钧 Mystery Ball Event 任务。",
+          "id": 13630,
+          "name": "进行1场",
+          "description": "在任意 FUT 游戏模式中进行1场比赛。",
           "awards": [
             {
-              "type": "EVENT_TOKEN",
-              "name": "50 Thunderstruck Tokens",
+              "type": "XP",
+              "name": "10 SP",
               "count": 1,
-              "eventToken": 50
+              "xp": 10
             }
           ],
-          "nameEn": "Thunderstruck Mystery Ball",
-          "descriptionEn": "Complete the Thunderstruck Mystery Ball Event Objective."
+          "nameEn": "Play 1",
+          "descriptionEn": "Play 1 match in any FUT game mode."
         },
         {
-          "id": 13633,
-          "name": "Silvers Daily 淘汰赛 Tournament",
-          "description": "完成雷霆万钧 Silvers Daily 淘汰赛 Tournament 任务。",
+          "id": 13631,
+          "name": "进球成功",
+          "description": "在任意 FUT 游戏模式中打入2球。",
           "awards": [
             {
-              "type": "EVENT_TOKEN",
-              "name": "50 Thunderstruck Tokens",
+              "type": "XP",
+              "name": "10 SP",
               "count": 1,
-              "eventToken": 50
+              "xp": 10
             }
           ],
-          "nameEn": "Silvers Daily Knockout Tournament",
-          "descriptionEn": "Complete the Thunderstruck Silvers Daily Knockout Tournament Objective."
-        },
-        {
-          "id": 13634,
-          "name": "雷霆万钧 点球 Shootout",
-          "description": "完成雷霆万钧 点球 Shootout 任务。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "50 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 50
-            }
-          ],
-          "nameEn": "Thunderstruck Penalty Shootout",
-          "descriptionEn": "Complete the Thunderstruck Penalty Shootout Objective."
-        },
-        {
-          "id": 13635,
-          "name": "雷霆万钧 First to 2 Event",
-          "description": "完成雷霆万钧 First to 2 Event 任务。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "50 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 50
-            }
-          ],
-          "nameEn": "Thunderstruck First to 2 Event",
-          "descriptionEn": "Complete the Thunderstruck First to 2 Event Objective."
+          "nameEn": "Scoring Success",
+          "descriptionEn": "Score 2 goals in any FUT game mode."
         }
       ]
     },
@@ -715,7 +800,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Complete Weekly Objectives to earn SP!",
       "startTime": "2026-11-26T18:00:00Z",
       "endTime": "2026-12-03T07:59:59Z",
@@ -811,103 +896,90 @@
       ]
     },
     {
-      "id": 2708,
-      "slug": "173-daily-objectives",
-      "name": "Daily Objectives",
-      "category": {
-        "slug": "seasonal",
-        "name": "Seasonal"
-      },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
-      "description": "Play, complete and earn SP from daily objective every 24 hours!",
-      "startTime": "2026-11-26T18:00:00Z",
-      "endTime": "2026-12-03T07:59:59Z",
-      "tasksCount": 2,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "XP",
-          "name": "10 SP",
-          "count": 1,
-          "xp": 10
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13630,
-          "name": "进行1场",
-          "description": "在任意 FUT 游戏模式中进行1场比赛。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "10 SP",
-              "count": 1,
-              "xp": 10
-            }
-          ],
-          "nameEn": "Play 1",
-          "descriptionEn": "Play 1 match in any FUT game mode."
-        },
-        {
-          "id": 13631,
-          "name": "进球成功",
-          "description": "在任意 FUT 游戏模式中打入2球。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "10 SP",
-              "count": 1,
-              "xp": 10
-            }
-          ],
-          "nameEn": "Scoring Success",
-          "descriptionEn": "Score 2 goals in any FUT game mode."
-        }
-      ]
-    },
-    {
-      "id": 2706,
-      "slug": "237-samsunspor-x-symbol-of-change-kit",
-      "name": "Samsunspor x Symbol of Change Kit",
+      "id": 2709,
+      "slug": "234-thunderstruck-live-event-completionist",
+      "name": "Thunderstruck Live Event Completionist",
       "category": {
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
-      "description": "Complete this challenge to earn the Samsunspor x Symbol of Change Kit and other rewards. All rewards are untradeable.",
-      "startTime": "2026-11-24T18:00:00Z",
-      "endTime": "2026-12-01T17:59:59Z",
-      "tasksCount": 1,
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
+      "description": "Complete the Thunderstruck Live Event Completionist to earn Thunderstruck Tokens!",
+      "startTime": "2026-11-26T18:00:00Z",
+      "endTime": "2026-12-04T17:59:59Z",
+      "tasksCount": 4,
       "isNew": false,
       "isExpired": false,
       "isPermanent": false,
       "isLocked": false,
       "awards": [
         {
-          "type": "ITEM",
-          "name": "Samsunspor X Symbol Of Change",
+          "type": "EVENT_TOKEN",
+          "name": "275 Thunderstruck Tokens",
           "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/ut-placeholder.png"
+          "eventToken": 275
         }
       ],
       "objectives": [
         {
-          "id": 13624,
-          "name": "进行3场",
-          "description": "在任意 FUT 比赛模式中，使用至少一名 Trendyol Süper Lig 球员进入首发 11 人，进行 3 场比赛。",
+          "id": 13632,
+          "name": "雷霆万钧 Mystery Ball",
+          "description": "完成雷霆万钧 Mystery Ball Event 任务。",
           "awards": [
             {
-              "type": "ITEM",
-              "name": "Hunter",
+              "type": "EVENT_TOKEN",
+              "name": "50 Thunderstruck Tokens",
               "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003111.png"
+              "eventToken": 50
             }
           ],
-          "nameEn": "Play 3",
-          "descriptionEn": "Play 3 matches in any FUT game mode with at least one Trendyol Süper Lig player in your starting XI."
+          "nameEn": "Thunderstruck Mystery Ball",
+          "descriptionEn": "Complete the Thunderstruck Mystery Ball Event Objective."
+        },
+        {
+          "id": 13633,
+          "name": "Silvers Daily 淘汰赛 Tournament",
+          "description": "完成雷霆万钧 Silvers Daily 淘汰赛 Tournament 任务。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "50 Thunderstruck Tokens",
+              "count": 1,
+              "eventToken": 50
+            }
+          ],
+          "nameEn": "Silvers Daily Knockout Tournament",
+          "descriptionEn": "Complete the Thunderstruck Silvers Daily Knockout Tournament Objective."
+        },
+        {
+          "id": 13634,
+          "name": "雷霆万钧 点球 Shootout",
+          "description": "完成雷霆万钧 点球 Shootout 任务。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "50 Thunderstruck Tokens",
+              "count": 1,
+              "eventToken": 50
+            }
+          ],
+          "nameEn": "Thunderstruck Penalty Shootout",
+          "descriptionEn": "Complete the Thunderstruck Penalty Shootout Objective."
+        },
+        {
+          "id": 13635,
+          "name": "雷霆万钧 First to 2 Event",
+          "description": "完成雷霆万钧 First to 2 Event 任务。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "50 Thunderstruck Tokens",
+              "count": 1,
+              "eventToken": 50
+            }
+          ],
+          "nameEn": "Thunderstruck First to 2 Event",
+          "descriptionEn": "Complete the Thunderstruck First to 2 Event Objective."
         }
       ]
     },
@@ -919,7 +991,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Complete Rush Bonuses alongside your teammates to earn Rush Points and pack rewards! All rewards are untradeable.",
       "startTime": "2026-11-24T18:00:00Z",
       "endTime": "2026-12-03T17:59:59Z",
@@ -1033,6 +1105,49 @@
       ]
     },
     {
+      "id": 2706,
+      "slug": "237-samsunspor-x-symbol-of-change-kit",
+      "name": "Samsunspor x Symbol of Change Kit",
+      "category": {
+        "slug": "campaigns",
+        "name": "Campaigns"
+      },
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
+      "description": "Complete this challenge to earn the Samsunspor x Symbol of Change Kit and other rewards. All rewards are untradeable.",
+      "startTime": "2026-11-24T18:00:00Z",
+      "endTime": "2026-12-01T17:59:59Z",
+      "tasksCount": 1,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "ITEM",
+          "name": "Samsunspor X Symbol Of Change",
+          "count": 1,
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/ut-placeholder.png"
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13624,
+          "name": "进行3场",
+          "description": "在任意 FUT 比赛模式中，使用至少一名 Trendyol Süper Lig 球员进入首发 11 人，进行 3 场比赛。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "Hunter",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003111.png"
+            }
+          ],
+          "nameEn": "Play 3",
+          "descriptionEn": "Play 3 matches in any FUT game mode with at least one Trendyol Süper Lig player in your starting XI."
+        }
+      ]
+    },
+    {
       "id": 2704,
       "slug": "198-fc-pro-teams",
       "name": "FC Pro Teams",
@@ -1040,7 +1155,7 @@
         "slug": "fc-pro",
         "name": "FC Pro"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Build your collection of FC Pro Team Crests and Kits by completing the objective. All rewards are untradeable.",
       "startTime": "2026-11-23T18:00:00Z",
       "endTime": "2027-09-30T17:59:59Z",
@@ -1357,6 +1472,157 @@
       ]
     },
     {
+      "id": 2699,
+      "slug": "211-storm-chaser",
+      "name": "Storm Chaser",
+      "category": {
+        "slug": "campaigns",
+        "name": "Campaigns"
+      },
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
+      "description": "Consistency is your best weapon. Conquer the Storm Chaser at your own pace, complete each challenge along the way, and unlock a wave of special rewards designed to take your squad to the next level. All rewards are untradable.",
+      "startTime": "2026-11-20T18:00:00Z",
+      "endTime": "2026-12-04T17:59:59Z",
+      "tasksCount": 7,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "EVENT_TOKEN",
+          "name": "200 Thunderstruck Tokens",
+          "count": 1,
+          "eventToken": 200
+        },
+        {
+          "type": "EVO_UNLOCK",
+          "name": "Thunderstruck Premium Badge",
+          "count": 1,
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13575,
+          "name": "大力低射",
+          "description": "在最低半职业难度的SQB（或Rush/DR/FUT冠军/实时赛事）中在15场不同比赛中打进大力低射进球。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "50 Thunderstruck Tokens",
+              "count": 1,
+              "eventToken": 50
+            },
+            {
+              "type": "EVO_UNLOCK",
+              "name": "Slick Operator",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
+            }
+          ],
+          "nameEn": "Low Driven",
+          "descriptionEn": "Score a low driven goal in 15 separate matches in Squad Battles on min. Semi-Pro difficulty (or Rush/Rivals/Champions/Live Events)."
+        },
+        {
+          "id": 13576,
+          "name": "地面直塞",
+          "description": "在最低半职业难度的SQB（或Rush/DR/FUT冠军/实时赛事）中在15场不同比赛中用地面直塞助攻。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "50 Thunderstruck Tokens",
+              "count": 1,
+              "eventToken": 50
+            }
+          ],
+          "nameEn": "Ground Through Balls",
+          "descriptionEn": "Assist with a ground through ball in 15 separate matches in Squad Battles on min. Semi-Pro difficulty (or Rush/Rivals/Champions/Live Events)."
+        },
+        {
+          "id": 13577,
+          "name": "防守级",
+          "description": "在最低半职业难度的SQB（或Rush/DR/FUT冠军/实时赛事）中在10场不同比赛中失球少于3个。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "50 Thunderstruck Tokens",
+              "count": 1,
+              "eventToken": 50
+            }
+          ],
+          "nameEn": "Defensive Class",
+          "descriptionEn": "Concede less than 3 goals in 10 separate matches in Squad Battles on min. Semi-Pro difficulty (or Rush/Rivals/Champions/Live Events)."
+        },
+        {
+          "id": 13578,
+          "name": "过顶直塞",
+          "description": "在任意 FUT 比赛模式中用直塞助攻25球。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "25 Thunderstruck Tokens",
+              "count": 1,
+              "eventToken": 25
+            },
+            {
+              "type": "EVO_UNLOCK",
+              "name": "Field General",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
+            }
+          ],
+          "nameEn": "Lofted Through Balls",
+          "descriptionEn": "Assist 25 goals with a lofted through ball in any FUT game mode."
+        },
+        {
+          "id": 13579,
+          "name": "搓射",
+          "description": "在任意 FUT 比赛模式中打进25个搓射进球。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "25 Thunderstruck Tokens",
+              "count": 1,
+              "eventToken": 25
+            }
+          ],
+          "nameEn": "Finesses",
+          "descriptionEn": "Score 25 finesse goals in any FUT game mode."
+        },
+        {
+          "id": 13580,
+          "name": "助攻者",
+          "description": "在任意 FUT 比赛模式中助攻50球。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "25 Thunderstruck Tokens",
+              "count": 1,
+              "eventToken": 25
+            }
+          ],
+          "nameEn": "Assister",
+          "descriptionEn": "Assist 50 goals in any FUT game mode."
+        },
+        {
+          "id": 13581,
+          "name": "进50球",
+          "description": "在任意 FUT 比赛模式中进50球。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "25 Thunderstruck Tokens",
+              "count": 1,
+              "eventToken": 25
+            }
+          ],
+          "nameEn": "Score 50",
+          "descriptionEn": "Score 50 goals in any FUT game mode."
+        }
+      ]
+    },
+    {
       "id": 2701,
       "slug": "233-thunderstruck-daily-play-completionist",
       "name": "Thunderstruck Daily Play Completionist",
@@ -1364,7 +1630,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Complete the Thunderstruck Daily Play objectives to earn rewards! All rewards are untradeable.",
       "startTime": "2026-11-20T18:00:00Z",
       "endTime": "2026-12-04T17:59:59Z",
@@ -1526,157 +1792,6 @@
       ]
     },
     {
-      "id": 2699,
-      "slug": "211-storm-chaser",
-      "name": "Storm Chaser",
-      "category": {
-        "slug": "campaigns",
-        "name": "Campaigns"
-      },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
-      "description": "Consistency is your best weapon. Conquer the Storm Chaser at your own pace, complete each challenge along the way, and unlock a wave of special rewards designed to take your squad to the next level. All rewards are untradable.",
-      "startTime": "2026-11-20T18:00:00Z",
-      "endTime": "2026-12-04T17:59:59Z",
-      "tasksCount": 7,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "EVENT_TOKEN",
-          "name": "200 Thunderstruck Tokens",
-          "count": 1,
-          "eventToken": 200
-        },
-        {
-          "type": "EVO_UNLOCK",
-          "name": "Thunderstruck Premium Badge",
-          "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13575,
-          "name": "大力低射",
-          "description": "在最低半职业难度的SQB（或Rush/DR/FUT冠军/实时赛事）中在15场不同比赛中打进大力低射进球。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "50 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 50
-            },
-            {
-              "type": "EVO_UNLOCK",
-              "name": "Slick Operator",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
-            }
-          ],
-          "nameEn": "Low Driven",
-          "descriptionEn": "Score a low driven goal in 15 separate matches in Squad Battles on min. Semi-Pro difficulty (or Rush/Rivals/Champions/Live Events)."
-        },
-        {
-          "id": 13576,
-          "name": "地面直塞",
-          "description": "在最低半职业难度的SQB（或Rush/DR/FUT冠军/实时赛事）中在15场不同比赛中用地面直塞助攻。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "50 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 50
-            }
-          ],
-          "nameEn": "Ground Through Balls",
-          "descriptionEn": "Assist with a ground through ball in 15 separate matches in Squad Battles on min. Semi-Pro difficulty (or Rush/Rivals/Champions/Live Events)."
-        },
-        {
-          "id": 13577,
-          "name": "防守级",
-          "description": "在最低半职业难度的SQB（或Rush/DR/FUT冠军/实时赛事）中在10场不同比赛中失球少于3个。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "50 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 50
-            }
-          ],
-          "nameEn": "Defensive Class",
-          "descriptionEn": "Concede less than 3 goals in 10 separate matches in Squad Battles on min. Semi-Pro difficulty (or Rush/Rivals/Champions/Live Events)."
-        },
-        {
-          "id": 13578,
-          "name": "过顶直塞",
-          "description": "在任意 FUT 比赛模式中用直塞助攻25球。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "25 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 25
-            },
-            {
-              "type": "EVO_UNLOCK",
-              "name": "Field General",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
-            }
-          ],
-          "nameEn": "Lofted Through Balls",
-          "descriptionEn": "Assist 25 goals with a lofted through ball in any FUT game mode."
-        },
-        {
-          "id": 13579,
-          "name": "搓射",
-          "description": "在任意 FUT 比赛模式中打进25个搓射进球。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "25 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 25
-            }
-          ],
-          "nameEn": "Finesses",
-          "descriptionEn": "Score 25 finesse goals in any FUT game mode."
-        },
-        {
-          "id": 13580,
-          "name": "助攻者",
-          "description": "在任意 FUT 比赛模式中助攻50球。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "25 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 25
-            }
-          ],
-          "nameEn": "Assister",
-          "descriptionEn": "Assist 50 goals in any FUT game mode."
-        },
-        {
-          "id": 13581,
-          "name": "进50球",
-          "description": "在任意 FUT 比赛模式中进50球。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "25 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 25
-            }
-          ],
-          "nameEn": "Score 50",
-          "descriptionEn": "Score 50 goals in any FUT game mode."
-        }
-      ]
-    },
-    {
       "id": 2700,
       "slug": "219-daily-login-upgrade-sbc-completionist",
       "name": "Daily Login Upgrade SBC Completionist",
@@ -1684,7 +1799,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Complete the Daily Login Upgrade SBC Completionist to earn additional rewards! All rewards are untradeable.",
       "startTime": "2026-11-20T18:00:00Z",
       "endTime": "2026-12-04T18:00:00Z",
@@ -1856,7 +1971,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Complete 1 of 3 objectives in any Football Ultimate Team game mode to earn rewards every 24 hours! All rewards are untradeable.",
       "startTime": "2026-11-20T18:00:00Z",
       "endTime": "2026-12-04T17:59:59Z",
@@ -1929,7 +2044,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Complete challenges across FUT to earn SP!",
       "startTime": "2026-11-19T18:00:00Z",
       "endTime": "2026-12-03T07:59:59Z",
@@ -2032,7 +2147,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Complete the Ultimate Weekly Play Completionist to earn bonus rewards! All rewards are untradeable.",
       "startTime": "2026-11-13T18:00:00Z",
       "endTime": "2026-12-11T17:59:59Z",
@@ -2131,7 +2246,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Make progress in the Hall of FUT: Unleashed Gallery Set and earn exclusive vanity rewards!",
       "startTime": "2026-11-13T18:00:00Z",
       "endTime": "2026-12-11T17:59:59Z",
@@ -2240,7 +2355,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Complete Seasonal Objectives to earn SP!",
       "startTime": "2026-11-12T18:00:00Z",
       "endTime": "2026-12-03T07:59:59Z",
@@ -2343,7 +2458,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Equip the Ultimate Scream Evolving - Stage 3 Kit and complete the objectives to earn additional SP.",
       "startTime": "2026-11-12T18:00:00Z",
       "endTime": "2026-12-03T07:59:59Z",
@@ -2425,7 +2540,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Equip the Ultimate Scream Evolving - Stage 1 Kit and complete the objectives to earn additional SP.",
       "startTime": "2026-11-12T18:00:00Z",
       "endTime": "2026-12-03T07:59:59Z",
@@ -2504,7 +2619,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Equip the Ultimate Scream Evolving - Stage 2 Kit and complete the objectives to earn additional SP.",
       "startTime": "2026-11-12T18:00:00Z",
       "endTime": "2026-12-03T07:59:59Z",
@@ -2583,7 +2698,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Complete this objective to earn the Movember kit and stadium items! All rewards are untradeable.",
       "startTime": "2026-11-01T18:00:00Z",
       "endTime": "2026-11-30T17:59:59Z",
@@ -2661,115 +2776,6 @@
       ]
     },
     {
-      "id": 2650,
-      "slug": "167-season-2-daily-knockout-tournament-weekly-play-completionist",
-      "name": "Season 2 Daily Knockout Tournament Weekly Play Completionist",
-      "category": {
-        "slug": "seasonal",
-        "name": "Seasonal"
-      },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
-      "description": "Complete all Season 2 Daily Knockout Tournament Weekly Play objectives to earn FC Heritage Axel Witsel and Coins! All rewards are untradeable.",
-      "startTime": "2026-10-22T07:00:00Z",
-      "endTime": "2026-12-03T07:59:59Z",
-      "tasksCount": 5,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "PLAYER_ITEM",
-          "name": "Axel Witsel",
-          "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50509061.11676e798ebfce52b963007a4d4b59520080de26de570612132ddee3590356fd.webp",
-          "playerItem": {
-            "name": "Axel Witsel",
-            "eaId": 50509061,
-            "rating": 0,
-            "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-50509061.5b65a66d8e4eb2f3061e3d705a7f2460043c40d70ee9de6a9f1b9ba454692e70.webp"
-          }
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13365,
-          "name": "完成5次",
-          "description": "完成Season 2 Daily 淘汰赛 Tournament Weekly Play 任务5次。",
-          "awards": [
-            {
-              "type": "COINS",
-              "name": "8,000 Coins",
-              "count": 1,
-              "coins": 8000
-            }
-          ],
-          "nameEn": "5 Completions",
-          "descriptionEn": "Complete the Season 2 Daily Knockout Tournament Weekly Play Objective 5 times."
-        },
-        {
-          "id": 13366,
-          "name": "完成4次",
-          "description": "完成Season 2 Daily 淘汰赛 Tournament Weekly Play 任务4次。",
-          "awards": [
-            {
-              "type": "COINS",
-              "name": "6,000 Coins",
-              "count": 1,
-              "coins": 6000
-            }
-          ],
-          "nameEn": "4 Completions",
-          "descriptionEn": "Complete the Season 2 Daily Knockout Tournament Weekly Play Objective 4 times."
-        },
-        {
-          "id": 13367,
-          "name": "完成3次",
-          "description": "完成Season 2 Daily 淘汰赛 Tournament Weekly Play 任务3次。",
-          "awards": [
-            {
-              "type": "COINS",
-              "name": "5,000 Coins",
-              "count": 1,
-              "coins": 5000
-            }
-          ],
-          "nameEn": "3 Completions",
-          "descriptionEn": "Complete the Season 2 Daily Knockout Tournament Weekly Play Objective 3 times."
-        },
-        {
-          "id": 13368,
-          "name": "完成2次",
-          "description": "完成Season 2 Daily 淘汰赛 Tournament Weekly Play 任务2次。",
-          "awards": [
-            {
-              "type": "COINS",
-              "name": "3,500 Coins",
-              "count": 1,
-              "coins": 3500
-            }
-          ],
-          "nameEn": "2 Completions",
-          "descriptionEn": "Complete the Season 2 Daily Knockout Tournament Weekly Play Objective 2 times."
-        },
-        {
-          "id": 13369,
-          "name": "完成1次",
-          "description": "完成Season 2 Daily 淘汰赛 Tournament Weekly Play 任务1次。",
-          "awards": [
-            {
-              "type": "COINS",
-              "name": "2,500 Coins",
-              "count": 1,
-              "coins": 2500
-            }
-          ],
-          "nameEn": "1 Completion",
-          "descriptionEn": "Complete the Season 2 Daily Knockout Tournament Weekly Play Objective 1 time."
-        }
-      ]
-    },
-    {
       "id": 2642,
       "slug": "154-season-2-daily-knockout-tournament",
       "name": "Season 2 Daily Knockout Tournament",
@@ -2777,7 +2783,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Complete 7 of 8 challenges in the Season 2 Daily Knockout Tournament and earn packs, coins, and exclusive rewards! All rewards are untradeable.",
       "startTime": "2026-10-22T07:00:00Z",
       "endTime": "2026-12-03T07:59:59Z",
@@ -2949,7 +2955,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Compete in the FC Heritage Circuit Semi-Pro Event to earn packs and more. All rewards are untradeable.",
       "startTime": "2026-10-22T07:00:00Z",
       "endTime": "2026-12-03T07:59:59Z",
@@ -3064,7 +3070,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Compete in the FC Heritage Circuit Professional Event to earn packs and more. All rewards are untradeable.",
       "startTime": "2026-10-22T07:00:00Z",
       "endTime": "2026-12-03T07:59:59Z",
@@ -3179,7 +3185,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Compete in the FC Heritage Circuit Tournament to earn a special FC Heritage Alexis Sánchez, packs and more. All rewards are untradeable.",
       "startTime": "2026-10-22T07:00:00Z",
       "endTime": "2026-12-03T07:59:59Z",
@@ -3332,225 +3338,6 @@
       ]
     },
     {
-      "id": 2646,
-      "slug": "160-fc-heritage-circuit-kick-off-event",
-      "name": "FC Heritage Circuit Kick Off Event",
-      "category": {
-        "slug": "seasonal",
-        "name": "Seasonal"
-      },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
-      "description": "Compete in the FC Heritage Circuit Kick Off Event to earn packs and more. All rewards are untradeable.",
-      "startTime": "2026-10-22T07:00:00Z",
-      "endTime": "2026-12-03T07:59:59Z",
-      "tasksCount": 4,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "PACK",
-          "name": "2X 79+ Gold Players Pack",
-          "count": 1,
-          "pack": {
-            "name": "2x 79+ Gold Players Pack",
-            "description": "Contains 2 Gold Player Items, rated 79 or higher."
-          }
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13352,
-          "name": "获胜1场",
-          "description": "在 FC Heritage Circuit Kick Off Event 中获胜1场比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "78+ Gold Player Pack",
-              "count": 1,
-              "pack": {
-                "name": "78+ Gold Player Pack",
-                "description": "Contains 1 Gold Player Item, rated 78 or higher."
-              }
-            }
-          ],
-          "nameEn": "Win 1",
-          "descriptionEn": "Win 1 match in the FC Heritage Circuit Kick Off Event."
-        },
-        {
-          "id": 13353,
-          "name": "在2场中助攻",
-          "description": "在 FC Heritage Circuit Kick Off Event 中，在2场不同比赛中至少助攻1球。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "2X 75+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "2x 75+ Gold Players Pack",
-                "description": "Contains 2 Gold Player Items, rated 75 or higher."
-              }
-            }
-          ],
-          "nameEn": "Assist in 2",
-          "descriptionEn": "Assist at least 1 goal in 2 separate matches in the FC Heritage Circuit Kick Off Event."
-        },
-        {
-          "id": 13354,
-          "name": "进行2场",
-          "description": "在 FC Heritage Circuit Kick Off Event 中进行2场比赛。",
-          "awards": [
-            {
-              "type": "COINS",
-              "name": "1,500 Coins",
-              "count": 1,
-              "coins": 1500
-            }
-          ],
-          "nameEn": "Play 2",
-          "descriptionEn": "Play 2 matches in the FC Heritage Circuit Kick Off Event."
-        },
-        {
-          "id": 13355,
-          "name": "打入1球",
-          "description": "在 FC Heritage Circuit Kick Off Event 中打入1球。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "Engine",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003105.png"
-            }
-          ],
-          "nameEn": "Score 1",
-          "descriptionEn": "Score 1 goal in the FC Heritage Circuit Kick Off Event."
-        }
-      ]
-    },
-    {
-      "id": 2649,
-      "slug": "166-season-2-daily-knockout-tournament-weekly-play",
-      "name": "Season 2 Daily Knockout Tournament Weekly Play",
-      "category": {
-        "slug": "seasonal",
-        "name": "Seasonal"
-      },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
-      "description": "Compete in the Season 2 Daily Knockout Tournament to earn exclusive rewards! All rewards are untradeable.",
-      "startTime": "2026-10-22T07:00:00Z",
-      "endTime": "2026-12-03T07:59:59Z",
-      "tasksCount": 1,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "ITEM",
-          "name": "Shadow",
-          "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003113.png"
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13364,
-          "name": "在5场中进球",
-          "description": "在Season 2 Daily 淘汰赛 Tournament中于5场不同比赛各至少打入1球。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "Finisher",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003097.png"
-            }
-          ],
-          "nameEn": "Score in 5",
-          "descriptionEn": "Score at least 1 goal in 5 separate matches in the Season 2 Daily Knockout Tournament."
-        }
-      ]
-    },
-    {
-      "id": 2648,
-      "slug": "164-fc-heritage-circuit-completionist",
-      "name": "FC Heritage Circuit Completionist",
-      "category": {
-        "slug": "seasonal",
-        "name": "Seasonal"
-      },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
-      "description": "Complete the FC Heritage Circuit Objectives to earn rewards. All rewards are untradeable.",
-      "startTime": "2026-10-22T07:00:00Z",
-      "endTime": "2026-12-03T07:59:59Z",
-      "tasksCount": 3,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "PLAYER_ITEM",
-          "name": "Jeremiah St. Juste",
-          "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50558501.ea0ddec0e3ae5e5a036c4565fe7498375f7a40f23d0d3b8ea0631fac9b8e9161.webp",
-          "playerItem": {
-            "name": "Jeremiah St. Juste",
-            "eaId": 50558501,
-            "rating": 0,
-            "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-50558501.cf6971231057c192c53c5cdc81f85bf312091e9aaec306c4fc9afa8ae73f98c4.webp"
-          }
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13361,
-          "name": "FC Heritage Circuit 世界级 挑战",
-          "description": "完成FC Heritage Circuit 世界级 Event 任务。",
-          "awards": [
-            {
-              "type": "COINS",
-              "name": "7,000 Coins",
-              "count": 1,
-              "coins": 7000
-            }
-          ],
-          "nameEn": "FC Heritage Circuit World Class Challenge",
-          "descriptionEn": "Complete the FC Heritage Circuit World Class Event objective."
-        },
-        {
-          "id": 13362,
-          "name": "FC Heritage Circuit 职业 挑战",
-          "description": "完成FC Heritage Circuit 职业 Event 任务。",
-          "awards": [
-            {
-              "type": "COINS",
-              "name": "6,000 Coins",
-              "count": 1,
-              "coins": 6000
-            }
-          ],
-          "nameEn": "FC Heritage Circuit Professional Challenge",
-          "descriptionEn": "Complete the FC Heritage Circuit Professional Event objective."
-        },
-        {
-          "id": 13363,
-          "name": "FC Heritage Circuit 半职业 挑战",
-          "description": "完成FC Heritage Circuit 半职业 Event 任务。",
-          "awards": [
-            {
-              "type": "COINS",
-              "name": "4,000 Coins",
-              "count": 1,
-              "coins": 4000
-            }
-          ],
-          "nameEn": "FC Heritage Circuit Semi-Pro Challenge",
-          "descriptionEn": "Complete the FC Heritage Circuit Semi-Pro Event objective."
-        }
-      ]
-    },
-    {
       "id": 2647,
       "slug": "161-fc-heritage-circuit-world-class-event",
       "name": "FC Heritage Circuit World Class Event",
@@ -3558,7 +3345,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Compete in the FC Heritage Circuit World Class Event to earn packs and more. All rewards are untradeable.",
       "startTime": "2026-10-22T07:00:00Z",
       "endTime": "2026-12-03T07:59:59Z",
@@ -3666,6 +3453,334 @@
       ]
     },
     {
+      "id": 2646,
+      "slug": "160-fc-heritage-circuit-kick-off-event",
+      "name": "FC Heritage Circuit Kick Off Event",
+      "category": {
+        "slug": "seasonal",
+        "name": "Seasonal"
+      },
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
+      "description": "Compete in the FC Heritage Circuit Kick Off Event to earn packs and more. All rewards are untradeable.",
+      "startTime": "2026-10-22T07:00:00Z",
+      "endTime": "2026-12-03T07:59:59Z",
+      "tasksCount": 4,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "PACK",
+          "name": "2X 79+ Gold Players Pack",
+          "count": 1,
+          "pack": {
+            "name": "2x 79+ Gold Players Pack",
+            "description": "Contains 2 Gold Player Items, rated 79 or higher."
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13352,
+          "name": "获胜1场",
+          "description": "在 FC Heritage Circuit Kick Off Event 中获胜1场比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "78+ Gold Player Pack",
+              "count": 1,
+              "pack": {
+                "name": "78+ Gold Player Pack",
+                "description": "Contains 1 Gold Player Item, rated 78 or higher."
+              }
+            }
+          ],
+          "nameEn": "Win 1",
+          "descriptionEn": "Win 1 match in the FC Heritage Circuit Kick Off Event."
+        },
+        {
+          "id": 13353,
+          "name": "在2场中助攻",
+          "description": "在 FC Heritage Circuit Kick Off Event 中，在2场不同比赛中至少助攻1球。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "2X 75+ Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "2x 75+ Gold Players Pack",
+                "description": "Contains 2 Gold Player Items, rated 75 or higher."
+              }
+            }
+          ],
+          "nameEn": "Assist in 2",
+          "descriptionEn": "Assist at least 1 goal in 2 separate matches in the FC Heritage Circuit Kick Off Event."
+        },
+        {
+          "id": 13354,
+          "name": "进行2场",
+          "description": "在 FC Heritage Circuit Kick Off Event 中进行2场比赛。",
+          "awards": [
+            {
+              "type": "COINS",
+              "name": "1,500 Coins",
+              "count": 1,
+              "coins": 1500
+            }
+          ],
+          "nameEn": "Play 2",
+          "descriptionEn": "Play 2 matches in the FC Heritage Circuit Kick Off Event."
+        },
+        {
+          "id": 13355,
+          "name": "打入1球",
+          "description": "在 FC Heritage Circuit Kick Off Event 中打入1球。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "Engine",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003105.png"
+            }
+          ],
+          "nameEn": "Score 1",
+          "descriptionEn": "Score 1 goal in the FC Heritage Circuit Kick Off Event."
+        }
+      ]
+    },
+    {
+      "id": 2650,
+      "slug": "167-season-2-daily-knockout-tournament-weekly-play-completionist",
+      "name": "Season 2 Daily Knockout Tournament Weekly Play Completionist",
+      "category": {
+        "slug": "seasonal",
+        "name": "Seasonal"
+      },
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
+      "description": "Complete all Season 2 Daily Knockout Tournament Weekly Play objectives to earn FC Heritage Axel Witsel and Coins! All rewards are untradeable.",
+      "startTime": "2026-10-22T07:00:00Z",
+      "endTime": "2026-12-03T07:59:59Z",
+      "tasksCount": 5,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "PLAYER_ITEM",
+          "name": "Axel Witsel",
+          "count": 1,
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50509061.11676e798ebfce52b963007a4d4b59520080de26de570612132ddee3590356fd.webp",
+          "playerItem": {
+            "name": "Axel Witsel",
+            "eaId": 50509061,
+            "rating": 0,
+            "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-50509061.5b65a66d8e4eb2f3061e3d705a7f2460043c40d70ee9de6a9f1b9ba454692e70.webp"
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13365,
+          "name": "完成5次",
+          "description": "完成Season 2 Daily 淘汰赛 Tournament Weekly Play 任务5次。",
+          "awards": [
+            {
+              "type": "COINS",
+              "name": "8,000 Coins",
+              "count": 1,
+              "coins": 8000
+            }
+          ],
+          "nameEn": "5 Completions",
+          "descriptionEn": "Complete the Season 2 Daily Knockout Tournament Weekly Play Objective 5 times."
+        },
+        {
+          "id": 13366,
+          "name": "完成4次",
+          "description": "完成Season 2 Daily 淘汰赛 Tournament Weekly Play 任务4次。",
+          "awards": [
+            {
+              "type": "COINS",
+              "name": "6,000 Coins",
+              "count": 1,
+              "coins": 6000
+            }
+          ],
+          "nameEn": "4 Completions",
+          "descriptionEn": "Complete the Season 2 Daily Knockout Tournament Weekly Play Objective 4 times."
+        },
+        {
+          "id": 13367,
+          "name": "完成3次",
+          "description": "完成Season 2 Daily 淘汰赛 Tournament Weekly Play 任务3次。",
+          "awards": [
+            {
+              "type": "COINS",
+              "name": "5,000 Coins",
+              "count": 1,
+              "coins": 5000
+            }
+          ],
+          "nameEn": "3 Completions",
+          "descriptionEn": "Complete the Season 2 Daily Knockout Tournament Weekly Play Objective 3 times."
+        },
+        {
+          "id": 13368,
+          "name": "完成2次",
+          "description": "完成Season 2 Daily 淘汰赛 Tournament Weekly Play 任务2次。",
+          "awards": [
+            {
+              "type": "COINS",
+              "name": "3,500 Coins",
+              "count": 1,
+              "coins": 3500
+            }
+          ],
+          "nameEn": "2 Completions",
+          "descriptionEn": "Complete the Season 2 Daily Knockout Tournament Weekly Play Objective 2 times."
+        },
+        {
+          "id": 13369,
+          "name": "完成1次",
+          "description": "完成Season 2 Daily 淘汰赛 Tournament Weekly Play 任务1次。",
+          "awards": [
+            {
+              "type": "COINS",
+              "name": "2,500 Coins",
+              "count": 1,
+              "coins": 2500
+            }
+          ],
+          "nameEn": "1 Completion",
+          "descriptionEn": "Complete the Season 2 Daily Knockout Tournament Weekly Play Objective 1 time."
+        }
+      ]
+    },
+    {
+      "id": 2649,
+      "slug": "166-season-2-daily-knockout-tournament-weekly-play",
+      "name": "Season 2 Daily Knockout Tournament Weekly Play",
+      "category": {
+        "slug": "seasonal",
+        "name": "Seasonal"
+      },
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
+      "description": "Compete in the Season 2 Daily Knockout Tournament to earn exclusive rewards! All rewards are untradeable.",
+      "startTime": "2026-10-22T07:00:00Z",
+      "endTime": "2026-12-03T07:59:59Z",
+      "tasksCount": 1,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "ITEM",
+          "name": "Shadow",
+          "count": 1,
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003113.png"
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13364,
+          "name": "在5场中进球",
+          "description": "在Season 2 Daily 淘汰赛 Tournament中于5场不同比赛各至少打入1球。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "Finisher",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003097.png"
+            }
+          ],
+          "nameEn": "Score in 5",
+          "descriptionEn": "Score at least 1 goal in 5 separate matches in the Season 2 Daily Knockout Tournament."
+        }
+      ]
+    },
+    {
+      "id": 2648,
+      "slug": "164-fc-heritage-circuit-completionist",
+      "name": "FC Heritage Circuit Completionist",
+      "category": {
+        "slug": "seasonal",
+        "name": "Seasonal"
+      },
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
+      "description": "Complete the FC Heritage Circuit Objectives to earn rewards. All rewards are untradeable.",
+      "startTime": "2026-10-22T07:00:00Z",
+      "endTime": "2026-12-03T07:59:59Z",
+      "tasksCount": 3,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "PLAYER_ITEM",
+          "name": "Jeremiah St. Juste",
+          "count": 1,
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50558501.ea0ddec0e3ae5e5a036c4565fe7498375f7a40f23d0d3b8ea0631fac9b8e9161.webp",
+          "playerItem": {
+            "name": "Jeremiah St. Juste",
+            "eaId": 50558501,
+            "rating": 0,
+            "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-50558501.cf6971231057c192c53c5cdc81f85bf312091e9aaec306c4fc9afa8ae73f98c4.webp"
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13361,
+          "name": "FC Heritage Circuit 世界级 挑战",
+          "description": "完成FC Heritage Circuit 世界级 Event 任务。",
+          "awards": [
+            {
+              "type": "COINS",
+              "name": "7,000 Coins",
+              "count": 1,
+              "coins": 7000
+            }
+          ],
+          "nameEn": "FC Heritage Circuit World Class Challenge",
+          "descriptionEn": "Complete the FC Heritage Circuit World Class Event objective."
+        },
+        {
+          "id": 13362,
+          "name": "FC Heritage Circuit 职业 挑战",
+          "description": "完成FC Heritage Circuit 职业 Event 任务。",
+          "awards": [
+            {
+              "type": "COINS",
+              "name": "6,000 Coins",
+              "count": 1,
+              "coins": 6000
+            }
+          ],
+          "nameEn": "FC Heritage Circuit Professional Challenge",
+          "descriptionEn": "Complete the FC Heritage Circuit Professional Event objective."
+        },
+        {
+          "id": 13363,
+          "name": "FC Heritage Circuit 半职业 挑战",
+          "description": "完成FC Heritage Circuit 半职业 Event 任务。",
+          "awards": [
+            {
+              "type": "COINS",
+              "name": "4,000 Coins",
+              "count": 1,
+              "coins": 4000
+            }
+          ],
+          "nameEn": "FC Heritage Circuit Semi-Pro Challenge",
+          "descriptionEn": "Complete the FC Heritage Circuit Semi-Pro Event objective."
+        }
+      ]
+    },
+    {
       "id": 2607,
       "slug": "123-gallery-foundations",
       "name": "Gallery Foundations",
@@ -3673,7 +3788,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Learn the basics of the Gallery! Grade and complete Sets, achieve Rank S, and increase your Gallery Level as you explore everything the Gallery has to offer. All rewards are untradeable.",
       "startTime": "2026-09-25T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3794,7 +3909,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Complete this objective and choose 1 Squad Foundations Player Item from: Miley (Premier League), Moi Gómez (LALIGA EA SPORTS), Banzuzi (Bundesliga), or Danois (Ligue 1). All rewards are untradeable.",
       "startTime": "2026-09-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3836,7 +3951,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Complete challenges celebrating manager Ted Lasso and AFC Richmond to earn exclusive rewards! All rewards are untradeable.",
       "startTime": "2026-09-11T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3972,7 +4087,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Get acquainted with Live Events matches.",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4049,7 +4164,7 @@
         "slug": "foundations",
         "name": "Foundations"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "All good clubs need polishing on and off the pitch. Complete these maintenance objectives to earn rewards. All rewards are untradeable.",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4198,7 +4313,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Wheel and deal your way to Transfer Market Mastery!",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4286,7 +4401,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Build your way up to become a Squad Building Master!",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4367,7 +4482,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Complete Moments challenges and earn stars to show your football dominance!",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4455,7 +4570,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Squad up and complete Rush bonuses alongside other players as you try to reign supreme in Rush!",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4588,7 +4703,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Team up with Friends to embark on the Co-op journey!",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4681,7 +4796,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Draft your path to greatness!",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4768,7 +4883,7 @@
         "slug": "foundations",
         "name": "Foundations"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "PVE Live Events offer a new way to play. Compete, earn and upgrade your way to the top. All rewards are untradeable.",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4910,7 +5025,7 @@
         "slug": "foundations",
         "name": "Foundations"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Complete these Squad Building Challenges to earn rewards and improve your squad. All rewards are untradeable.",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -5014,7 +5129,7 @@
         "slug": "foundations",
         "name": "Foundations"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Prove your worth by completing each of the Foundation Objectives groups to earn big rewards. All rewards are untradeable.",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -5121,7 +5236,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "The challenge is set. Take to the pitch in Squad Battles and battle through the competition.",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -5212,7 +5327,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "The ultimate test of skill awaits in Division Rivals. Battle against the competition and emerge victorious.",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -5295,7 +5410,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Every legend has a beginning. Enter Champions and begin your path to becoming the Golden G.O.A.T.",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -5383,7 +5498,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Grow your Gallery Score, hit new levels, and earn rewards to build the ultimate club showcase!",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -5488,7 +5603,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Assemble a squad with First Owned (acquired from packs, objectives and SBCs) players and complete these Milestones!",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -5576,7 +5691,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Tally up your goals and assists and become a G/A Master!",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -5745,7 +5860,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Build your way up to become a Squad Building Master!",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -5842,7 +5957,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Wheel and deal your way to Transfer Market Mastery!",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -5999,7 +6114,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Generate that winning feeling in Live Events matches!",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -6084,7 +6199,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Keep battling over the year to prove you are a Squad Battles Master!",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -6169,7 +6284,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "Beat your Rivals to prove you are the G.O.A.T!",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -6254,7 +6369,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-11-29T13:11:43.420Z",
+      "_fetchedAt": "2026-11-29T18:07:21.082Z",
       "description": "The stage is set! Show everyone you have what it takes to be the Golden G.O.A.T!",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
