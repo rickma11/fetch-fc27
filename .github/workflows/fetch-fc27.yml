@@ -451,7 +451,8 @@ jobs:
       # 规则125A：continue-on-error 必须配 outcome 显式告警，否则静默失败
       - name: Alert if card_pool generation failed
         if: always() && steps['gen-card-pool'].outcome == 'failure'
-        run: echo "::error::球星卡册卡池生成失败（已被 continue-on-error 放行）。端上卡池总量/发卡可能停留在旧数据，需人工排查云上传。失败 run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+        run: |
+          echo "::error::球星卡册卡池生成失败（已被 continue-on-error 放行）。端上卡池总量/发卡可能停留在旧数据，需人工排查云上传。失败 run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
       # 阵型战术「化学数据链」（2026-09-21 补）：把 players_fc{ver} 的 club/league/nation **eaId**
       # 抽成一个列式小文件（~300KB）传云存储 squad/chem_v1_{ver}.json + 写 meta_fc{ver}/squad_chem，
