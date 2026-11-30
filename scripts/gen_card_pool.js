@@ -1,9 +1,21 @@
 // gen_card_pool —— 球星卡册卡池生成（2026-11-30）
 //
 // 直读云库 players_fc27（规则142：实时线上源，禁本地 cloud-data/fc27/*.json），
-// 过滤 rarity.name ∉ {Silver,Bronze,Gold}，按全息状态分层，产出 card_pool.json 上云。
+// 过滤 rarity.name ∉ {Silver,Bronze,Gold,Rare}，按全息状态分层，产出 card_pool.json 上云。
 //   输出 { cards:[{eaId,rarity,overall,holographicType,createdAt,tier,name}], total, byTier }
-//   tier: 1=普通特殊卡(非全息,含Rare281) / 2=基础传奇全息(pristine+Base Icon/Hero等) / 3=特殊活动全息(pristine其余)
+//   tier: 1=普通特殊卡(非全息) / 2=基础传奇全息(pristine+Base Icon/Hero等) / 3=特殊活动全息(pristine其余)
+//
+// 🔴 卡池口径（2026-11-30 用户定稿 + 线上真源核实）：
+//   用户规则＝「只有特殊稀有度和有全息卡的金卡，普通金银铜是没有的」。
+//   ⚠️ 「Rare」必须剔除——它**不是**独立稀有度，而是 fut.gg 对**普通卡**的占位 rarityName：
+//      sig.js 明确记载「fut.gg 把普通卡的 rarityName 一律写成 Rare（rarityId 718）」，
+//      真实档位（金/银/铜）在顶层 quality 字段；FC27 官方亦已取消 Common/Rare 拆分。
+//      故普通档全集 = {silver, bronze, gold, rare}，四者全剔除。
+//   ⚠️ 「有全息卡的金卡」在本作**不存在**：fut.gg definition-data 真源全量核查 2566 张 Gold 卡，
+//      itemVariants 中带 holographicType 的 = 0 张；对照组 50 张特殊稀有度卡 50/50 命中。
+//      FC27 官方规则亦为「Holographic 只从 TOTW/Hero/ICON/Campaign 等**特殊**物品掉落」，
+//      基础金卡永远没有全息版本。带全息的 Base Icon/Base Hero 本身即特殊稀有度，已被本口径收录。
+//      ⇒ 本口径即「全部特殊稀有度卡（含全息形态）」，与用户规则完全等价。
 // 上云走 gen_static_lists.js 的 publishObject（hash路径+meta+回读校验+清旧，规则99/100/116/129）。
 // 用法：node scripts/gen_card_pool.js 27 [--no-upload]
 'use strict';
@@ -15,7 +27,8 @@ const VER = process.argv[2] || '27';
 const NO_UPLOAD = process.argv.indexOf('--no-upload') >= 0;
 const COL = 'players_fc' + VER;
 const PAGE = 1000;
-const BASE_RARITIES = ['silver', 'bronze', 'gold'];
+// 普通档全集（金/银/铜 + Rare 占位名）—— 全部不入卡池
+const BASE_RARITIES = ['silver', 'bronze', 'gold', 'rare'];
 const L2_RARITIES = ['base icon', 'base hero', 'champion intl icon', 'champ intl icon', 'thunderstruck icon'];
 // 卡面 fileID 拼接（与端上 format.js 同源：cloud://env.bucket/fc{ver}/images/{eaId}_{suffix}.webp）
 const CLOUD_ENV = 'cloud1-d5gq6q3np8708aeef';
@@ -73,7 +86,12 @@ function tierOf(p) {
 
   const byTier = { '1': 0, '2': 0, '3': 0 };
   all.forEach(function (c) { byTier[c.tier]++; });
-  const payload = { cards: all, total: all.length, byTier: byTier, generatedAt: Date.now() };
+  // ⚠️ 载荷里**不能**放 generatedAt: Date.now() —— 那会让 hash 每次都变，
+  //    CI 每天重发都 bump forceVersion → 所有客户端白下 246KB（内容其实没变）。
+  //    hash 内容寻址的前提是「内容不变 ⇒ hash 不变」；生成时间在 meta 文档 ts/updatedAtCn 里。
+  //    另：按 eaId 稳定排序 → 云库分页返回顺序波动也不会改 hash。
+  all.sort(function (a, b) { return Number(a.eaId) - Number(b.eaId); });
+  const payload = { cards: all, total: all.length, byTier: byTier };
   console.log('[card_pool] 云库 ' + COL + ' 特殊卡 ' + all.length + ' 张  L1=' + byTier[1] + ' L2=' + byTier[2] + ' L3=' + byTier[3]);
 
   if (NO_UPLOAD) { console.log('  （--no-upload，跳过上云）'); process.exit(0); }

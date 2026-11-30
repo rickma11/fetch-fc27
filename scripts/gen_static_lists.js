@@ -210,12 +210,15 @@ async function publishOne(app, name, arr, fetchedAt) {
   } catch (e) { console.error('  ❌ 回读校验失败:', e.message); process.exit(7); }
 
   // 读旧元文档（拿 prevFileId 清旧文件 + prev forceVersion）
+  // 🔴 2026-11-30 修：node-sdk 的 doc().get() 返回 data 是**数组**，原写法 od.fileID 恒 undefined
+  //    → prevFileId 永远为空 → 每次重发都留孤儿文件（与 publishObject 同因）。
   let prevFileId = '';
   let prevHash = '';
   let prevFV = 0;
   try {
     const old = await app.database().collection(META_COLLECTION).doc(name).get();
-    const od = (old && old.data) || null;
+    const raw = (old && old.data) || null;
+    const od = Array.isArray(raw) ? (raw[0] || null) : raw;
     if (od) {
       prevFileId = od.fileID || '';
       prevHash = od.hash || '';
@@ -266,16 +269,24 @@ async function publishObject(app, name, obj) {
   } catch (e) { console.error('  ❌ 回读校验失败:', e.message); process.exit(7); }
 
   // 读旧元文档（拿 prevFileId 清旧文件）
+  // 🔴 2026-11-30 修：@cloudbase/node-sdk 的 doc().get() 返回 **data 是数组**（[{...}]），
+  //    原写法 `od.fileID` 在数组上恒为 undefined → prevFileId 永远为空 → **每次重发都留孤儿文件**
+  //    （实测 fc27/data 下 221 个目录有 211 个残留，objectives/ 累积到 125 个）。
+  //    与端上 utils/cloudJson#readMeta 同口径：数组取 [0]，对象直接用。
   let prevFileId = '';
   try {
     const old = await app.database().collection(META_COLLECTION).doc(name).get();
-    const od = (old && old.data) || null;
+    const raw = (old && old.data) || null;
+    const od = Array.isArray(raw) ? (raw[0] || null) : raw;
     if (od) prevFileId = od.fileID || '';
   } catch (e) { /* 首轮无元文档 */ }
 
   const nowIso = new Date().toISOString();
+  // count/total 一并写入：card_gift 云函数读 meta_fc27/card_pool 的 total 走快路径
+  //（否则每次进卡册页都要下载 246KB 卡池才能算出总数）。
+  const count = (obj && Number(obj.total)) || (obj && Array.isArray(obj.cards) ? obj.cards.length : 0) || 0;
   await app.database().collection(META_COLLECTION).doc(name).set({
-    fetchedAt: '', count: 0, fileID: fileID, hash: h, ts: ts,
+    fetchedAt: '', count: count, total: count, fileID: fileID, hash: h, ts: ts,
     prevFileId: prevFileId || '', updatedAt: nowIso,
     forceVersion: ts,
     fetchedAtCn: '', updatedAtCn: cn(nowIso), tsCn: cn(ts)
