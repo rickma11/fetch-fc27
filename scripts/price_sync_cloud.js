@@ -229,8 +229,14 @@ async function uploadJsonSafe(cloudPath, obj) {
     try {
       const buf = Buffer.from(JSON.stringify(obj));
       const p = tcbApp().uploadFile({ cloudPath: cloudPath, fileContent: buf });
-      const race = new Promise(function (_, rej) { setTimeout(function () { rej(new Error('upload race timeout')); }, RACE); });
-      await Promise.race([p, race]);
+      // 规则 155：race 定时器必须清理，否则上传成功后 ref'd timer 让 node 再空转 RACE 秒。
+      let raceTimer = null;
+      const race = new Promise(function (_, rej) { raceTimer = setTimeout(function () { rej(new Error('upload race timeout')); }, RACE); });
+      try {
+        await Promise.race([p, race]);
+      } finally {
+        if (raceTimer) clearTimeout(raceTimer);
+      }
       console.log('  -> 上传 ' + cloudPath + ' ✓ (attempt ' + attempt + ', ' + Math.round((Date.now() - t0) / 1000) + 's, ' + (buf.length / 1024).toFixed(0) + 'KB)');
       return;
     } catch (e) {
@@ -264,8 +270,14 @@ async function uploadJsonBestEffort(cloudPath, obj, raceMs) {
   try {
     const buf = Buffer.from(JSON.stringify(obj));
     const p = tcbApp().uploadFile({ cloudPath: cloudPath, fileContent: buf });
-    const race = new Promise(function (_, rej) { setTimeout(function () { rej(new Error('best-effort race timeout')); }, raceMs || 120000); });
-    await Promise.race([p, race]);
+    // 同上：best-effort 的 race 定时器也要清，否则失败/成功都会空转 raceMs 秒。
+    let raceTimer = null;
+    const race = new Promise(function (_, rej) { raceTimer = setTimeout(function () { rej(new Error('best-effort race timeout')); }, raceMs || 120000); });
+    try {
+      await Promise.race([p, race]);
+    } finally {
+      if (raceTimer) clearTimeout(raceTimer);
+    }
     console.log('  -> 上传 ' + cloudPath + ' ✓ (best-effort ' + (buf.length / 1024).toFixed(0) + 'KB)');
     return true;
   } catch (e) {
