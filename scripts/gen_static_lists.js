@@ -150,11 +150,12 @@ async function uploadWithRetry(app, cloudPath, buf) {
   const RACE_MS = 200000; // > initCloud timeout(180s)，确保 SDK 先自我中止再重试
   let lastErr;
   for (let i = 0; i < ATTEMPTS; i++) {
+    let raceTimer = null;
     try {
       const up = await Promise.race([
         app.uploadFile({ cloudPath: cloudPath, fileContent: buf }),
         new Promise(function (_, rej) {
-          setTimeout(function () { rej(new Error('uploadFile 超时 ' + RACE_MS + 'ms（已 abort）')); }, RACE_MS);
+          raceTimer = setTimeout(function () { rej(new Error('uploadFile 超时 ' + RACE_MS + 'ms（已 abort）')); }, RACE_MS);
         })
       ]);
       const fileID = (up && up.fileID) || '';
@@ -166,6 +167,10 @@ async function uploadWithRetry(app, cloudPath, buf) {
     } catch (e) {
       lastErr = e;
       console.error('  ⚠️ 上传/回读尝试 ' + (i + 1) + '/' + ATTEMPTS + ' 失败: ' + e.message);
+    } finally {
+      // 🔴 必须清掉 race 定时器：ref'd 的 200s timer 会让 node 在所有业务完成后仍挂 200s 才退出
+      // （Daily 实测 gen_static_lists / gen_daily_content 各白挂 198s，共 6.6min/次）
+      if (raceTimer) clearTimeout(raceTimer);
     }
   }
   throw lastErr || new Error('uploadWithRetry 全部 ' + ATTEMPTS + ' 次失败');
