@@ -253,6 +253,30 @@ async function downloadFileSafe(app, fileID) {
   throw lastErr || new Error('回读全部重试失败');
 }
 
+// ---------- Gitee raw/master 静态缓存坑（2026-11-30 实证）----------
+// Gitee 的 raw/master 是静态资源端，**推完仍返旧版**（加随机 query 也破不了缓存）：
+//   push 新提交后 raw/master/miniapp-dictionaries.json 仍是 398 条旧内容，
+//   而 raw/<commit-sha>/… 是 400 条新版；Gitee API(contents/commits) 则是实时的。
+// ⇒ 取源改为：先查 commits API 拿该文件最新 sha，再拉 raw/<sha>/<file>；API 失败降级原 URL。
+async function latestRawUrl(url) {
+  try {
+    const m = /^https:\/\/gitee\.com\/([^/]+)\/([^/]+)\/raw\/[^/]+\/(.+)$/.exec(url);
+    if (!m) return url;
+    const file = m[3];
+    const apiUrl = 'https://gitee.com/api/v5/repos/' + m[1] + '/' + m[2] + '/commits?path='
+      + encodeURIComponent(file) + '&per_page=1';
+    const txt = await httpGetTextRetry(apiUrl, 3);
+    const arr = JSON.parse(txt);
+    const sha = arr && arr[0] && arr[0].sha;
+    if (!sha) return url;
+    console.log('[gen_dict_static] Gitee raw/master 有静态缓存 ⇒ 改取最新提交 ' + sha.slice(0, 8) + '：' + file);
+    return 'https://gitee.com/' + m[1] + '/' + m[2] + '/raw/' + sha + '/' + file;
+  } catch (e) {
+    console.warn('[gen_dict_static] 取 Gitee 最新提交失败，降级用原 URL（' + (e && e.message || e) + '）');
+    return url;
+  }
+}
+
 // ---------- 组装词典（返回合并对象，含六段）----------
 async function buildDict() {
   let srcText, miniappText, evoText;
@@ -261,9 +285,9 @@ async function buildDict() {
     miniappText = fs.readFileSync(path.join(LOCAL_DIR, 'miniapp-dictionaries.json'), 'utf8');
     evoText = fs.readFileSync(path.join(LOCAL_DIR, 'evolutions1.json'), 'utf8');
   } else {
-    srcText = await httpGetTextRetry(SRC_URL);
-    miniappText = await httpGetTextRetry(MINIAPP_SBC_URL);
-    evoText = await httpGetTextRetry(EVOLUTIONS_URL);
+    srcText = await httpGetTextRetry(await latestRawUrl(SRC_URL));
+    miniappText = await httpGetTextRetry(await latestRawUrl(MINIAPP_SBC_URL));
+    evoText = await httpGetTextRetry(await latestRawUrl(EVOLUTIONS_URL));
   }
   const srcJson = JSON.parse(srcText);
   const miniappJson = JSON.parse(miniappText);
