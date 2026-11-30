@@ -8,6 +8,8 @@ name: Refresh Hotboard (player_hot fallback)
 #        GitHub 原生 schedule 在 17:00/17:30 两次未生成 run，已删除，避免空跑/误导。
 # 触发：仅 workflow_dispatch（由 trigger_hotboard 每 30 分钟自动 dispatch，也可手动触发）
 # 注意：触发与校验逻辑全部内联，不依赖仓库内 scripts/*（避免脚本未入库导致 MODULE_NOT_FOUND）。
+# 失败自愈：refresh 失败（多为 GitHub→TCB 跨区 connect timeout 偶发抖动）时，本 workflow 自动 re-dispatch 一次
+#         （retryDepth 累加，最大 2 次），借新 run 可能分到不同 runner/链路快速恢复；超出深度则交 30 分钟外部定时兜底。
 on:
   workflow_dispatch:
     inputs:
@@ -15,9 +17,14 @@ on:
         description: '游戏版本（默认 27 = FC27）'
         type: string
         default: '27'
+      retryDepth:
+        description: '内部自动重派深度（勿手动设置）'
+        type: string
+        default: '0'
 
 permissions:
   contents: read
+  actions: write
 
 # 同一时间只跑一个，避免两次 buildBoard 互相踩 meta_fc{ver}/hotboard（虽幂等但不必并发）
 concurrency:
@@ -101,6 +108,21 @@ jobs:
             process.exit(1);
           })().catch(e => { console.error("读 meta 失败:", e && e.message); process.exit(1); });
           '
+
+      - name: Auto re-dispatch on failure (跨区抖动自愈)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VER: ${{ github.event.inputs.ver || '27' }}
+          RETRY_DEPTH: ${{ github.event.inputs.retryDepth || '0' }}
+        run: |
+          if [ "$RETRY_DEPTH" -ge 2 ]; then
+            echo "已达最大重派深度($RETRY_DEPTH)，停止自动重派，交由 30 分钟外部定时兜底。"
+            exit 0
+          fi
+          echo "refresh 失败（疑似 GitHub->TCB 跨区 connect timeout），30s 后自动重派（深度 $((RETRY_DEPTH+1))）..."
+          sleep 30
+          gh workflow run refresh-hotboard.yml -f ver="$VER" -f retryDepth="$((RETRY_DEPTH+1))"
 
   # 方案 B（2026-09-30）：热门榜聚合后顺带生成首页整页静态 JSON（home_hot / home_new）。
   # 由微信定时器 trigger_hotboard 每 30 分钟 dispatch 本 workflow 的节奏继承 —— buildBoard 产出 hotboard
