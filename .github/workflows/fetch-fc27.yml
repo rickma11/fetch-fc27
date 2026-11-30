@@ -436,6 +436,23 @@ jobs:
         # --from-cache：吃上一步 sync_i18n 落盘的扫描缓存（0 云库读）；守卫不过自动自己扫
         run: node scripts/warm_roster.js --from-cache
 
+      # 球星卡册卡池（2026-11-30）：从当天云库重建 card_pool.json 上云（动态卡池总量 + 分层）。
+      # 端上 cloudJson 直读 + 云函数 card_gift 发卡共用这份，必须放在 upload_db 之后（同一份最新快照）。
+      - name: Generate card_pool.json for cardbook
+        id: gen-card-pool
+        if: ${{ steps.mode.outputs.skip_db != 'true' }}
+        continue-on-error: true
+        env:
+          TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
+          TCB_SECRET_ID: ${{ secrets.TCB_SECRET_ID }}
+          TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
+        run: node scripts/gen_card_pool.js 27
+
+      # 规则125A：continue-on-error 必须配 outcome 显式告警，否则静默失败
+      - name: Alert if card_pool generation failed
+        if: always() && steps['gen-card-pool'].outcome == 'failure'
+        run: echo "::error::球星卡册卡池生成失败（已被 continue-on-error 放行）。端上卡池总量/发卡可能停留在旧数据，需人工排查云上传。失败 run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
       # 阵型战术「化学数据链」（2026-09-21 补）：把 players_fc{ver} 的 club/league/nation **eaId**
       # 抽成一个列式小文件（~300KB）传云存储 squad/chem_v1_{ver}.json + 写 meta_fc{ver}/squad_chem，
       # 供小程序「阵型战术」页按 eaId 查表算化学（roster 投影里只有 club.name 这类名字、没有 eaId）。
