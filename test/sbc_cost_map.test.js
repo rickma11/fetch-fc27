@@ -85,6 +85,28 @@ t('[防御] sets 缺失/空 → 空 map 不抛错', function () {
   assert.deepStrictEqual(buildSbcCostMap([]).map, {});
 });
 
+console.log('sbcEaIds（2026-12-01 方案A：单人 SBC 奖励卡来源标记）:');
+t('[sbcEaIds] 单人奖励卡入集，Player Pick 候选不入集', function () {
+  const { sbcEaIds } = buildSbcCostMap([singleSbc, duoPick]);
+  assert.ok(sbcEaIds.indexOf(50610549) >= 0, '单人奖励 50610549 应入 sbcEaIds');
+  assert.ok(sbcEaIds.indexOf(50572598) < 0, 'pick 候选 50572598 不应入 sbcEaIds');
+  assert.ok(sbcEaIds.indexOf(50404645) < 0, 'pick 候选 50404645 不应入 sbcEaIds');
+  assert.strictEqual(sbcEaIds.length, 1);
+});
+t('[sbcEaIds] 同一 eaId 既在 awards 又在 choicePlayers → 排除（防误标可交易卡）', function () {
+  const { sbcEaIds, map } = buildSbcCostMap([
+    { id: 20, scoreRequirement: 1000, awards: [{ playerEaId: 777 }] },
+    { id: 21, scoreRequirement: 2000, awards: [{ playerEaId: null }], choicePlayers: [{ eaId: 777 }] }
+  ]);
+  assert.ok(sbcEaIds.indexOf(777) < 0, '双路径重叠 777 必须排除');
+  assert.strictEqual(sbcEaIds.length, 0);
+  assert.strictEqual(map[777], 2000, 'map 仍按后写覆盖保留 2000');
+});
+t('[sbcEaIds] 无积分 SBC 不入集', function () {
+  const { sbcEaIds } = buildSbcCostMap([packSbc]);
+  assert.strictEqual(sbcEaIds.length, 0);
+});
+
 console.log('接线（upload_sbcs.js 真的用了新模块）:');
 t('upload_sbcs.js require 了 ./sbc_cost_map', function () {
   const src = fs.readFileSync(path.join(ROOT, 'scripts', 'upload_sbcs.js'), 'utf8');
@@ -97,6 +119,11 @@ t('upload_sbcs.js 调用 buildSbcCostMap(sets)', function () {
 t('旧的内联反查 forEach 已移除（防止双路径漂移）', function () {
   const src = fs.readFileSync(path.join(ROOT, 'scripts', 'upload_sbcs.js'), 'utf8');
   assert.ok(!src.includes('costMap[ea] = Number(s.scoreRequirement)'), '旧内联反查还在');
+});
+t('upload_sbcs.js 用 sbcEaIds 补写 cardSource/isSbc（2026-12-01 方案A）', function () {
+  const src = fs.readFileSync(path.join(ROOT, 'scripts', 'upload_sbcs.js'), 'utf8');
+  assert.ok(src.includes('built.sbcEaIds'), '未取 sbcEaIds');
+  assert.ok(src.includes("cardSource: 'SBC'") && src.includes('isSbc: true'), '未补写来源标记');
 });
 
 console.log('真实 sbcs.json 回归（不写死 SBC id——集合每日变）:');

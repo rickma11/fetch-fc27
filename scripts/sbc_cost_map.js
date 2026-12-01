@@ -23,21 +23,29 @@ function addCost(map, dup, eaId, val) {
 function buildSbcCostMap(sets) {
   const map = {};   // eaId(number) -> scoreRequirement(number)
   const dup = [];
+  const awardIds = new Set();   // 单人 SBC 奖励路径命中的 eaId（2026-12-01：用于回写 cardSource/isSbc）
+  const pickIds = new Set();    // Player Pick 候选路径命中的 eaId（须从 awardIds 排除，避免误标）
   (sets || []).forEach(function (s) {
     const req = Number(s && s.scoreRequirement) || 0;
     if (!req) return;                       // 仅 streamlined SBC 有积分兑换
     const ea = ((s.awards || []).map(function (a) {
       return a && a.playerEaId != null ? Number(a.playerEaId) : null;
     }).filter(function (x) { return x != null; }))[0];
-    if (ea != null) { addCost(map, dup, ea, req); return; }
+    if (ea != null) { awardIds.add(ea); addCost(map, dup, ea, req); return; }
     // Player Pick 类：awards 无 playerEaId → 仅候选特殊卡 eaId 回写（不含 baseEaId 基础卡）
     if (Array.isArray(s.choicePlayers)) {
       s.choicePlayers.forEach(function (c) {
-        if (c && c.eaId != null) addCost(map, dup, c.eaId, req);
+        if (c && c.eaId != null) { pickIds.add(Number(c.eaId)); addCost(map, dup, c.eaId, req); }
       });
     }
   });
-  return { map: map, dup: dup };
+  // 🔴 2026-12-01 方案A：sbcEaIds = 单人 SBC 奖励卡的 eaId，且排除同时出现在 Player Pick 候选里的。
+  //   fut.gg 对这类"积分兑换获得的特殊卡"常漏标 isSbc（cardSource=POOL）⇒ 详情页不渲染「SBC兑换」行，
+  //   尽管 sbcCost 已回写。上传阶段据此补写 cardSource='SBC' + isSbc=true。
+  //   ⚠️ 排除 pickIds：Player Pick 候选是可交易卡（cardSource=POOL），标成 SBC 会误伤市场条/胶囊（10-08 规则）。
+  const sbcEaIds = [];
+  awardIds.forEach(function (id) { if (!pickIds.has(id)) sbcEaIds.push(id); });
+  return { map: map, dup: dup, sbcEaIds: sbcEaIds };
 }
 
 module.exports = { buildSbcCostMap: buildSbcCostMap };

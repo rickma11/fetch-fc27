@@ -88,8 +88,32 @@ const docs = sets.map(s => Object.assign({}, s, { _id: String(s.id), _fetchedAt:
   const built = require('./sbc_cost_map').buildSbcCostMap(sets);
   const costMap = built.map;   // eaId(number) -> scoreRequirement(number)
   const dup = built.dup;
+  const sbcEaIds = built.sbcEaIds || [];  // 🔴 2026-12-01 方案A：单人 SBC 奖励卡（已排除 Player Pick 候选）
   const eaIds = Object.keys(costMap).map(Number);
-  console.log('[sbcCost] 命中球员 ' + eaIds.length + ' 人，冲突 ' + (dup.length ? dup.join(',') : '无'));
+  console.log('[sbcCost] 命中球员 ' + eaIds.length + ' 人，冲突 ' + (dup.length ? dup.join(',') : '无') + '，需补来源标记 ' + sbcEaIds.length + ' 人');
+
+  // ┴─ 来源标记补写（2026-12-01 方案A）─────────────────────────────────────────
+  // 问题：像 Thunderstruck Alaba（eaId 67306309）这类"积分兑换获得的特殊卡"，fut.gg 列表接口没打
+  //   isSbc=true → cardSource='POOL' → 端上 isSbcExchange=false → 即便 sbcCost=14000 已回写，
+  //   详情页「SBC兑换 14,000」整行仍被 wx:if 隐藏。用户 12-01 实测反馈。
+  // 修法：从 awards[].playerEaId 路径反查出的单人 SBC 奖励卡，补写 cardSource='SBC' + isSbc=true。
+  //   ⚠️ 只写 sbcEaIds（已排除 choicePlayers 候选）：候选是可交易卡，误标会隐藏市场条（10-08/10-29 规则）。
+  //   ⚠️ 局部 update 不抹其他字段；与 sbcCost 同在 upload_db 之后执行，天然自愈。
+  // 注意：cardSource/isSbc 也进了 roster 投影（schema 17，cardSource:true / isSbc 无），
+  //   改完须重跑 warm_roster 让首屏静态 roster 同步（否则新用户首屏仍读旧 POOL）。
+  for (const ea of sbcEaIds) {
+    for (const c of ['players_fc' + VER, 'details_fc' + VER]) {
+      let done = false, lastErr = null;
+      for (let k = 1; k <= 3 && !done; k++) {
+        try {
+          await db.collection(c).where({ eaId: ea }).update({ cardSource: 'SBC', isSbc: true });
+          done = true;
+        } catch (e) { lastErr = e; await new Promise(r => setTimeout(r, 800 * k)); }
+      }
+      if (done) console.log('  UP', c, 'eaId=' + ea, 'cardSource=SBC isSbc=true');
+      else console.error('  FAIL', c, 'eaId=' + ea, (lastErr && lastErr.message) || lastErr);
+    }
+  }
   if (eaIds.length) {
     for (const ea of eaIds) {
       const val = costMap[ea];
