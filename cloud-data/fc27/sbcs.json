@@ -1,8 +1,8 @@
 {
   "ver": "27",
-  "totalCount": 66,
+  "totalCount": 65,
   "totalPages": 3,
-  "count": 66,
+  "count": 65,
   "sets": [
     {
       "id": 5474,
@@ -13,7 +13,7 @@
       "name": "David Alaba",
       "description": "Earn a special Thunderstruck David Alaba.",
       "imagePath": "2027/sbcs/228.png",
-      "endTime": "2026-12-07T18:00:09.160918Z",
+      "endTime": "2026-12-07T18:00:02.348354Z",
       "createdAt": "2026-11-30T18:00:30.162966Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -33,8 +33,8 @@
       "isNew": true,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 14000,
-      "cost": 17425,
-      "costPc": 15640,
+      "cost": 16745,
+      "costPc": 15340,
       "pool": null,
       "awards": [
         {
@@ -359,9 +359,9 @@
             "cosmeticEvolution": null,
             "cosmetics": [],
             "renderOnlyAsHtml": false,
-            "isSbc": false,
+            "isSbc": true,
             "isObjective": false,
-            "price": null,
+            "price": 16745,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -436,10 +436,10 @@
           "imagePath": "2027/sbcs/challenges/307.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 17425,
+          "cheapestSolutionPrice": 16745,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 15640,
+          "cheapestSolutionPricePc": 15340,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -794,9 +794,9 @@
             "cosmeticEvolution": null,
             "cosmetics": [],
             "renderOnlyAsHtml": false,
-            "isSbc": false,
+            "isSbc": true,
             "isObjective": false,
-            "price": null,
+            "price": 16745,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -873,7 +873,7 @@
       "name": "Star Performer Upgrade",
       "description": "Earn a pack containing 1 Star Performer Player Item released before November 27th (not including Player SBCs).",
       "imagePath": "2027/sbcs/226.png",
-      "endTime": "2026-12-04T18:00:05.808208Z",
+      "endTime": "2026-12-04T18:00:01.883918Z",
       "createdAt": "2026-11-30T18:00:26.811481Z",
       "isRepeatable": true,
       "numberOfRepeats": 2,
@@ -893,8 +893,8 @@
       "isNew": true,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 40000,
-      "cost": 49850,
-      "costPc": 44640,
+      "cost": 47890,
+      "costPc": 43260,
       "pool": {
         "id": 375,
         "name": "Star Performer Upgrade Pool",
@@ -941,10 +941,10 @@
           "imagePath": "2027/sbcs/challenges/305.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 49850,
+          "cheapestSolutionPrice": 47890,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 44640,
+          "cheapestSolutionPricePc": 43260,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -1205,7 +1205,7 @@
       "name": "Daily Thunderstruck Challenge 9",
       "description": "Complete this challenge to earn a reward.",
       "imagePath": "2027/sbcs/207.png",
-      "endTime": "2026-12-01T18:00:01.410596Z",
+      "endTime": "2026-12-01T18:00:00.774388Z",
       "createdAt": "2026-11-30T18:00:22.414565Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -1225,8 +1225,8 @@
       "isNew": true,
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
-      "cost": 4800,
-      "costPc": 7600,
+      "cost": 4100,
+      "costPc": 8050,
       "pool": null,
       "awards": [
         {
@@ -1263,12 +1263,12 @@
           "description": "Complete this challenge to earn a reward.",
           "imagePath": "2027/sbcs/challenges/286.png",
           "awardsIds": [],
-          "cheapestSolutionId": 7024693,
-          "cheapestSolutionPrice": 4800,
-          "cheapestSolutionUrl": "/27/squad-builder/404f94d5-98b1-4394-9e59-a0c5aa53956b/",
-          "cheapestSolutionPcId": 7024694,
-          "cheapestSolutionPricePc": 7600,
-          "cheapestSolutionPcUrl": "/27/squad-builder/4c1d3c2d-f31f-48a9-b77c-88cca699cb17/",
+          "cheapestSolutionId": 7026184,
+          "cheapestSolutionPrice": 4100,
+          "cheapestSolutionUrl": "/27/squad-builder/dc8e3c84-5155-4164-8add-93cf8264ea4d/",
+          "cheapestSolutionPcId": 7026249,
+          "cheapestSolutionPricePc": 8050,
+          "cheapestSolutionPcUrl": "/27/squad-builder/ccf1c378-0d88-4f2d-b378-9716930efeac/",
           "requirementsText": [
             "Same club: Min. 2 players",
             "Same nation: Max. 5 players",
@@ -1379,194 +1379,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/207.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "24 hours",
-      "isExpired": false,
-      "repeatRefreshIntervalText": null
-    },
-    {
-      "id": 5471,
-      "game": "27",
-      "eaId": 211,
-      "slug": "27-211-cyber-monday-flash-1",
-      "categoryEaId": 3,
-      "name": "Cyber Monday Flash 1",
-      "description": "Complete this Cyber Monday challenge before time runs out!",
-      "imagePath": "2027/sbcs/211.png",
-      "endTime": "2026-11-30T19:00:05.520905Z",
-      "createdAt": "2026-11-30T16:00:12.263794Z",
-      "isRepeatable": false,
-      "numberOfRepeats": 0,
-      "repeatRefreshInterval": 0,
-      "repeatabilityMode": "NON_REPEATABLE",
-      "challengesCount": 1,
-      "challengeEaIds": [
-        290
-      ],
-      "awardsIds": [
-        24769
-      ],
-      "url": "/sbc/challenges/27-211-cyber-monday-flash-1/",
-      "poolId": null,
-      "metadata": null,
-      "relatedArticle": null,
-      "isNew": true,
-      "hasStreamlinedChallenges": false,
-      "scoreRequirement": null,
-      "cost": 4950,
-      "costPc": 6300,
-      "pool": null,
-      "awards": [
-        {
-          "id": 24769,
-          "game": "27",
-          "count": 1,
-          "isUntradeable": true,
-          "other": null,
-          "otherCode": null,
-          "coins": null,
-          "eventToken": null,
-          "eventTokenId": null,
-          "pack": "Small Gold Players Pack",
-          "packEaId": 314,
-          "playerEaId": null,
-          "evolutionName": null,
-          "evolutionEaId": null,
-          "evolutionSlug": null,
-          "pool": null,
-          "evolution": null,
-          "player": null
-        }
-      ],
-      "challenges": [
-        {
-          "id": 14765,
-          "eaId": 290,
-          "game": "27",
-          "challengeType": "OPEN_CHALLENGE",
-          "scoreRequirement": null,
-          "eligibilityOperation": "AND",
-          "setEaId": 211,
-          "name": "Cyber Monday Flash 1",
-          "description": "Complete this Cyber Monday challenge before time runs out!",
-          "imagePath": "2027/sbcs/challenges/290.png",
-          "awardsIds": [],
-          "cheapestSolutionId": 7024595,
-          "cheapestSolutionPrice": 4950,
-          "cheapestSolutionUrl": "/27/squad-builder/11b99e64-3272-4571-922a-bb432421ee54/",
-          "cheapestSolutionPcId": 7024683,
-          "cheapestSolutionPricePc": 6300,
-          "cheapestSolutionPcUrl": "/27/squad-builder/906c9188-063e-4d3a-bb58-4411f1358f1c/",
-          "requirementsText": [
-            "Same club: Max. 3 players",
-            "Same league: Min. 4 players",
-            "Leagues: Max. 6",
-            "Nations: Min. 2",
-            "Quality: Min. Silver",
-            "Chemistry: Min. 22"
-          ],
-          "requirements": [
-            {
-              "code": "same_club_count",
-              "scope": "max",
-              "count": 0,
-              "values": [
-                3
-              ],
-              "ratingMax": null,
-              "entities": []
-            },
-            {
-              "code": "same_league_count",
-              "scope": "min",
-              "count": null,
-              "values": [
-                4
-              ],
-              "ratingMax": null,
-              "entities": []
-            },
-            {
-              "code": "league_count",
-              "scope": "max",
-              "count": 0,
-              "values": [
-                6
-              ],
-              "ratingMax": null,
-              "entities": []
-            },
-            {
-              "code": "nation_count",
-              "scope": "min",
-              "count": null,
-              "values": [
-                2
-              ],
-              "ratingMax": null,
-              "entities": []
-            },
-            {
-              "code": "player_quality",
-              "scope": "min",
-              "count": null,
-              "values": [
-                2
-              ],
-              "ratingMax": null,
-              "entities": []
-            },
-            {
-              "code": "chemistry_points",
-              "scope": "min",
-              "count": null,
-              "values": [
-                22
-              ],
-              "ratingMax": null,
-              "entities": []
-            }
-          ],
-          "isStreamlined": false,
-          "awards": [],
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/challenges/290.png",
-          "playerUrl": null,
-          "hasPlayerAward": false
-        }
-      ],
-      "category": {
-        "id": 35,
-        "game": "27",
-        "eaId": 3,
-        "name": "Challenges",
-        "slug": "challenges",
-        "setCount": 0
-      },
-      "allAwards": [
-        {
-          "id": 24769,
-          "game": "27",
-          "count": 1,
-          "isUntradeable": true,
-          "other": null,
-          "otherCode": null,
-          "coins": null,
-          "eventToken": null,
-          "eventTokenId": null,
-          "pack": "Small Gold Players Pack",
-          "packEaId": 314,
-          "playerEaId": null,
-          "evolutionName": null,
-          "evolutionEaId": null,
-          "evolutionSlug": null,
-          "pool": null,
-          "evolution": null,
-          "player": null
-        }
-      ],
-      "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/211.png",
-      "playerUrl": null,
-      "hasPlayerAward": false,
-      "expiresIn": "1 hour",
+      "expiresIn": "17 hours",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -1579,7 +1392,7 @@
       "name": "Arda Güler",
       "description": "Earn a Star Performer Arda Güler, celebrating his two assists in the latest UCL match against PSV.",
       "imagePath": "2027/sbcs/234.png",
-      "endTime": "2026-12-06T18:00:18.337035Z",
+      "endTime": "2026-12-06T18:00:02.406279Z",
       "createdAt": "2026-11-29T18:00:45.568304Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -1599,8 +1412,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 35000,
-      "cost": 43700,
-      "costPc": 39000,
+      "cost": 41980,
+      "costPc": 37840,
       "pool": null,
       "awards": [
         {
@@ -1960,7 +1773,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 43700,
+            "price": 41980,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -2058,10 +1871,10 @@
           "imagePath": "2027/sbcs/challenges/317.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 43700,
+          "cheapestSolutionPrice": 41980,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 39000,
+          "cheapestSolutionPricePc": 37840,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -2451,7 +2264,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 43700,
+            "price": 41980,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -2551,7 +2364,7 @@
       "name": "Nico Williams",
       "description": "Earn a special Thunderstruck Nico Williams.",
       "imagePath": "2027/sbcs/233.png",
-      "endTime": "2026-12-06T18:00:18.329116Z",
+      "endTime": "2026-12-06T18:00:02.381815Z",
       "createdAt": "2026-11-29T18:00:42.436276Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -2571,8 +2384,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 85000,
-      "cost": 105245,
-      "costPc": 94360,
+      "cost": 101080,
+      "costPc": 91430,
       "pool": null,
       "awards": [
         {
@@ -2911,7 +2724,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 105245,
+            "price": 101080,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -2992,10 +2805,10 @@
           "imagePath": "2027/sbcs/challenges/316.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 105245,
+          "cheapestSolutionPrice": 101080,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 94360,
+          "cheapestSolutionPricePc": 91430,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -3364,7 +3177,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 105245,
+            "price": 101080,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -3447,7 +3260,7 @@
       "name": "Base Hero Upgrade",
       "description": "Earn a pack containing 1 Base Hero Player Item.",
       "imagePath": "2027/sbcs/204.png",
-      "endTime": "2026-12-04T18:00:05.723427Z",
+      "endTime": "2026-12-04T18:00:01.594307Z",
       "createdAt": "2026-11-29T18:00:38.690838Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -3467,8 +3280,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 60000,
-      "cost": 74450,
-      "costPc": 66760,
+      "cost": 71530,
+      "costPc": 64430,
       "pool": {
         "id": 374,
         "name": "Base Hero Upgrade Pool",
@@ -3515,10 +3328,10 @@
           "imagePath": "2027/sbcs/challenges/283.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 74450,
+          "cheapestSolutionPrice": 71530,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 66760,
+          "cheapestSolutionPricePc": 64430,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -3860,7 +3673,7 @@
       "name": "Philipp Lahm",
       "description": "Earn a special Thunderstruck Icon Philipp Lahm.",
       "imagePath": "2027/sbcs/232.png",
-      "endTime": "2026-12-20T18:00:01.372585Z",
+      "endTime": "2026-12-20T18:00:00.934823Z",
       "createdAt": "2026-11-29T18:00:25.175683Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -3883,8 +3696,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 346000,
-      "cost": 428175,
-      "costPc": 383880,
+      "cost": 411215,
+      "costPc": 372000,
       "pool": null,
       "awards": [
         {
@@ -4106,7 +3919,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 428175,
+            "price": 411215,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": true,
@@ -4199,10 +4012,10 @@
             24761
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 123700,
+          "cheapestSolutionPrice": 118810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 110920,
+          "cheapestSolutionPricePc": 107500,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -4261,10 +4074,10 @@
             24762
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 123700,
+          "cheapestSolutionPrice": 118810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 110920,
+          "cheapestSolutionPricePc": 107500,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -4323,10 +4136,10 @@
             24763
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 123700,
+          "cheapestSolutionPrice": 118810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 110920,
+          "cheapestSolutionPricePc": 107500,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -4385,10 +4198,10 @@
             24764
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 57075,
+          "cheapestSolutionPrice": 54785,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 51120,
+          "cheapestSolutionPricePc": 49500,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -4661,7 +4474,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 428175,
+            "price": 411215,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": true,
@@ -4834,7 +4647,7 @@
       "name": "Rayan Cherki",
       "description": "Earn a special Thunderstruck Rayan Cherki.",
       "imagePath": "2027/sbcs/231.png",
-      "endTime": "2026-12-05T18:00:18.322389Z",
+      "endTime": "2026-12-05T18:00:02.371933Z",
       "createdAt": "2026-11-28T18:00:41.882440Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -4854,8 +4667,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 85000,
-      "cost": 105245,
-      "costPc": 94360,
+      "cost": 101080,
+      "costPc": 91430,
       "pool": null,
       "awards": [
         {
@@ -5214,7 +5027,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 105245,
+            "price": 101080,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -5307,10 +5120,10 @@
           "imagePath": "2027/sbcs/challenges/312.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 105245,
+          "cheapestSolutionPrice": 101080,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 94360,
+          "cheapestSolutionPricePc": 91430,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -5699,7 +5512,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 105245,
+            "price": 101080,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -5794,7 +5607,7 @@
       "name": "Nestory Irankunda",
       "description": "Earn a special Thunderstruck Nestory Irankunda.",
       "imagePath": "2027/sbcs/230.png",
-      "endTime": "2026-12-05T18:00:18.314713Z",
+      "endTime": "2026-12-05T18:00:02.359186Z",
       "createdAt": "2026-11-28T18:00:37.230020Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -5814,8 +5627,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 26000,
-      "cost": 32425,
-      "costPc": 29040,
+      "cost": 31145,
+      "costPc": 27920,
       "pool": null,
       "awards": [
         {
@@ -6158,7 +5971,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 32425,
+            "price": 31145,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -6252,10 +6065,10 @@
           "imagePath": "2027/sbcs/challenges/309.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 32425,
+          "cheapestSolutionPrice": 31145,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 29040,
+          "cheapestSolutionPricePc": 27920,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -6628,7 +6441,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 32425,
+            "price": 31145,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -6724,7 +6537,7 @@
       "name": "Hall of FUT Unleashed Upgrade",
       "description": "Earn a pack containing 1 Hall of FUT: Unleashed Player Item.",
       "imagePath": "2027/sbcs/225.png",
-      "endTime": "2026-12-04T18:00:05.793151Z",
+      "endTime": "2026-12-04T18:00:01.862895Z",
       "createdAt": "2026-11-28T18:00:33.807229Z",
       "isRepeatable": true,
       "numberOfRepeats": 2,
@@ -6744,8 +6557,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 55000,
-      "cost": 68300,
-      "costPc": 61240,
+      "cost": 65620,
+      "costPc": 59200,
       "pool": {
         "id": 373,
         "name": "Hall of FUT Unleashed Upgrade Pool",
@@ -6792,10 +6605,10 @@
           "imagePath": "2027/sbcs/challenges/304.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 68300,
+          "cheapestSolutionPrice": 65620,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 61240,
+          "cheapestSolutionPricePc": 59200,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -7038,7 +6851,7 @@
       "name": "Max. 89 Base Icon Upgrade",
       "description": "Earn a pack containing 1 Base Icon Player Item, rated 89 or lower.",
       "imagePath": "2027/sbcs/217.png",
-      "endTime": "2026-12-04T18:00:05.756543Z",
+      "endTime": "2026-12-04T18:00:01.780908Z",
       "createdAt": "2026-11-28T18:00:30.318420Z",
       "isRepeatable": true,
       "numberOfRepeats": 1,
@@ -7058,8 +6871,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 220000,
-      "cost": 266860,
-      "costPc": 245220,
+      "cost": 261260,
+      "costPc": 235840,
       "pool": {
         "id": 372,
         "name": "Max. 89 Base Icon Upgrade Pool",
@@ -7106,10 +6919,10 @@
           "imagePath": "2027/sbcs/challenges/296.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 266860,
+          "cheapestSolutionPrice": 261260,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 245220,
+          "cheapestSolutionPricePc": 235840,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -7451,7 +7264,7 @@
       "name": "Max. 90 Base Icon Upgrade",
       "description": "Earn a pack containing 1 Base Icon Player Item, rated 90 or lower.",
       "imagePath": "2027/sbcs/215.png",
-      "endTime": "2026-12-04T18:00:05.744123Z",
+      "endTime": "2026-12-04T18:00:01.765795Z",
       "createdAt": "2026-11-28T18:00:25.606712Z",
       "isRepeatable": true,
       "numberOfRepeats": 1,
@@ -7471,8 +7284,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 240000,
-      "cost": 291095,
-      "costPc": 267610,
+      "cost": 285275,
+      "costPc": 257420,
       "pool": {
         "id": 371,
         "name": "Max. 90 Base Icon Upgrade Pool",
@@ -7519,10 +7332,10 @@
           "imagePath": "2027/sbcs/challenges/294.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 291095,
+          "cheapestSolutionPrice": 285275,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 267610,
+          "cheapestSolutionPricePc": 257420,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -7864,7 +7677,7 @@
       "name": "Reece James",
       "description": "Earn a special Thunderstruck Reece James.",
       "imagePath": "2027/sbcs/236.png",
-      "endTime": "2026-12-04T20:00:18.344754Z",
+      "endTime": "2026-12-04T20:00:02.425720Z",
       "createdAt": "2026-11-27T20:00:17.891519Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -7884,8 +7697,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 75000,
-      "cost": 91145,
-      "costPc": 83760,
+      "cost": 89260,
+      "costPc": 80590,
       "pool": null,
       "awards": [
         {
@@ -8227,7 +8040,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 91145,
+            "price": 89260,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -8316,10 +8129,10 @@
           "imagePath": "2027/sbcs/challenges/320.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 91145,
+          "cheapestSolutionPrice": 89260,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 83760,
+          "cheapestSolutionPricePc": 80590,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -8691,7 +8504,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 91145,
+            "price": 89260,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -8769,7 +8582,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50569722.b0bbd8c1c1747ab1bb7c0d28a7dc53a2b49051a6dc0ec0adba3d5fdb9adfe683.webp",
       "playerUrl": "/players/238074-reece-james/27-50569722/",
       "hasPlayerAward": true,
-      "expiresIn": "4 days",
+      "expiresIn": "3 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -8782,7 +8595,7 @@
       "name": "Chloe Kelly",
       "description": "Earn a special Flashback Chloe Kelly, celebrating her Euro ’22 win.",
       "imagePath": "2027/sbcs/222.png",
-      "endTime": "2026-12-04T18:00:09.140322Z",
+      "endTime": "2026-12-04T18:00:02.315390Z",
       "createdAt": "2026-11-27T18:00:49.366182Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -8802,8 +8615,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 50000,
-      "cost": 60950,
-      "costPc": 55880,
+      "cost": 59710,
+      "costPc": 53990,
       "pool": null,
       "awards": [
         {
@@ -9146,7 +8959,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 60950,
+            "price": 59710,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -9238,10 +9051,10 @@
           "imagePath": "2027/sbcs/challenges/301.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 60950,
+          "cheapestSolutionPrice": 59710,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 55880,
+          "cheapestSolutionPricePc": 53990,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -9614,7 +9427,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 60950,
+            "price": 59710,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -9708,7 +9521,7 @@
       "name": "3x 84+ Upgrade",
       "description": "Earn a pack containing 3 Gold Player Items, rated 84 or higher.",
       "imagePath": "2027/sbcs/220.png",
-      "endTime": "2026-12-01T18:00:05.782960Z",
+      "endTime": "2026-12-01T18:00:01.844808Z",
       "createdAt": "2026-11-27T18:00:45.342735Z",
       "isRepeatable": true,
       "numberOfRepeats": 3,
@@ -9728,8 +9541,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 6000,
-      "cost": 7685,
-      "costPc": 6985,
+      "cost": 7505,
+      "costPc": 6750,
       "pool": null,
       "awards": [
         {
@@ -9767,10 +9580,10 @@
           "imagePath": "2027/sbcs/challenges/299.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 7685,
+          "cheapestSolutionPrice": 7505,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 6985,
+          "cheapestSolutionPricePc": 6750,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -9827,7 +9640,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/220.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "24 hours",
+      "expiresIn": "17 hours",
       "isExpired": false,
       "repeatRefreshIntervalText": "12 hours"
     },
@@ -9840,7 +9653,7 @@
       "name": "1 of 3 Campaign Mix Player Pick",
       "description": "Earn 1 of 3 Destined for Glory, Future Stars, Ultimate Scream (not including Heroes) or UEFA RTTK Player Item.",
       "imagePath": "2027/sbcs/219.png",
-      "endTime": "2026-12-04T18:00:05.772364Z",
+      "endTime": "2026-12-04T18:00:01.818523Z",
       "createdAt": "2026-11-27T18:00:39.383712Z",
       "isRepeatable": true,
       "numberOfRepeats": 1,
@@ -9860,8 +9673,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 50000,
-      "cost": 60950,
-      "costPc": 55880,
+      "cost": 59710,
+      "costPc": 53990,
       "pool": {
         "id": 370,
         "name": "1 of 3 Campaign Mix Player Pick Pool",
@@ -9908,10 +9721,10 @@
           "imagePath": "2027/sbcs/challenges/298.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 60950,
+          "cheapestSolutionPrice": 59710,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 55880,
+          "cheapestSolutionPricePc": 53990,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -10253,7 +10066,7 @@
       "name": "85+ Upgrade",
       "description": "Earn a pack containing 1 Gold Player Item, rated 85 or higher.",
       "imagePath": "2027/sbcs/218.png",
-      "endTime": "2026-12-01T18:00:05.763881Z",
+      "endTime": "2026-12-01T18:00:01.795930Z",
       "createdAt": "2026-11-27T18:00:36.070436Z",
       "isRepeatable": true,
       "numberOfRepeats": 1,
@@ -10273,8 +10086,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 5000,
-      "cost": 6230,
-      "costPc": 5645,
+      "cost": 6110,
+      "costPc": 5420,
       "pool": null,
       "awards": [
         {
@@ -10312,10 +10125,10 @@
           "imagePath": "2027/sbcs/challenges/297.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 6230,
+          "cheapestSolutionPrice": 6110,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 5645,
+          "cheapestSolutionPricePc": 5420,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -10372,7 +10185,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/218.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "24 hours",
+      "expiresIn": "17 hours",
       "isExpired": false,
       "repeatRefreshIntervalText": "1 day"
     },
@@ -10385,7 +10198,7 @@
       "name": "82+ TOTW 1-11 Upgrade",
       "description": "Earn a pack containing 1 TOTW Player Item, rated 82 or higher, from TOTW 1 to 11.",
       "imagePath": "2027/sbcs/205.png",
-      "endTime": "2026-12-04T18:00:05.730318Z",
+      "endTime": "2026-12-04T18:00:01.680507Z",
       "createdAt": "2026-11-27T18:00:32.626798Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -10405,8 +10218,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 15000,
-      "cost": 18690,
-      "costPc": 16840,
+      "cost": 18165,
+      "costPc": 16260,
       "pool": null,
       "awards": [
         {
@@ -10444,10 +10257,10 @@
           "imagePath": "2027/sbcs/challenges/284.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 18690,
+          "cheapestSolutionPrice": 18165,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 16840,
+          "cheapestSolutionPricePc": 16260,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -10517,7 +10330,7 @@
       "name": "Roberto Baggio",
       "description": "Earn a special Thunderstruck Icon Roberto Baggio.",
       "imagePath": "2027/sbcs/221.png",
-      "endTime": "2026-12-18T18:00:01.340569Z",
+      "endTime": "2026-12-18T18:00:00.917852Z",
       "createdAt": "2026-11-27T18:00:23.382587Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -10539,8 +10352,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 300000,
-      "cost": 363900,
-      "costPc": 334530,
+      "cost": 356430,
+      "costPc": 322500,
       "pool": null,
       "awards": [
         {
@@ -10761,7 +10574,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 363900,
+            "price": 356430,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": true,
@@ -10847,10 +10660,10 @@
             24736
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 121300,
+          "cheapestSolutionPrice": 118810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 111510,
+          "cheapestSolutionPricePc": 107500,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -10909,10 +10722,10 @@
             24737
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 121300,
+          "cheapestSolutionPrice": 118810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 111510,
+          "cheapestSolutionPricePc": 107500,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -10971,10 +10784,10 @@
             24738
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 121300,
+          "cheapestSolutionPrice": 118810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 111510,
+          "cheapestSolutionPricePc": 107500,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -11246,7 +11059,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 363900,
+            "price": 356430,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": true,
@@ -11392,7 +11205,7 @@
       "name": "Julián Álvarez",
       "description": "Earn a special Thunderstruck Julián Álvarez.",
       "imagePath": "2027/sbcs/227.png",
-      "endTime": "2026-12-11T18:00:09.153684Z",
+      "endTime": "2026-12-11T18:00:02.330411Z",
       "createdAt": "2026-11-27T14:00:29.074113Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -11412,8 +11225,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 132000,
-      "cost": 160130,
-      "costPc": 147170,
+      "cost": 156850,
+      "costPc": 141750,
       "pool": null,
       "awards": [
         {
@@ -11772,7 +11585,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 160130,
+            "price": 156850,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -11855,10 +11668,10 @@
           "imagePath": "2027/sbcs/challenges/306.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 160130,
+          "cheapestSolutionPrice": 156850,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 147170,
+          "cheapestSolutionPricePc": 141750,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -12247,7 +12060,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 160130,
+            "price": 156850,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -12332,7 +12145,7 @@
       "name": "Khéphren Thuram",
       "description": "Earn a special Thunderstruck Khéphren Thuram.",
       "imagePath": "2027/sbcs/202.png",
-      "endTime": "2026-12-03T18:00:09.132606Z",
+      "endTime": "2026-12-03T18:00:02.289477Z",
       "createdAt": "2026-11-26T18:00:33.371265Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -12352,8 +12165,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 100000,
-      "cost": 121300,
-      "costPc": 111510,
+      "cost": 118810,
+      "costPc": 107500,
       "pool": null,
       "awards": [
         {
@@ -12708,7 +12521,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 121300,
+            "price": 118810,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -12791,10 +12604,10 @@
           "imagePath": "2027/sbcs/challenges/281.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 121300,
+          "cheapestSolutionPrice": 118810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 111510,
+          "cheapestSolutionPricePc": 107500,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -13179,7 +12992,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 121300,
+            "price": 118810,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -13264,7 +13077,7 @@
       "name": "Max. 89 Base Icon Upgrade",
       "description": "Earn a pack containing 1 Base Icon Player Item, rated 89 or lower.",
       "imagePath": "2027/sbcs/214.png",
-      "endTime": "2026-12-04T18:00:05.736478Z",
+      "endTime": "2026-12-04T18:00:01.707683Z",
       "createdAt": "2026-11-26T18:00:29.688328Z",
       "isRepeatable": true,
       "numberOfRepeats": 2,
@@ -13284,8 +13097,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 220000,
-      "cost": 266860,
-      "costPc": 245220,
+      "cost": 261260,
+      "costPc": 235840,
       "pool": {
         "id": 369,
         "name": "Max. 89 Base Icon Upgrade Pool",
@@ -13332,10 +13145,10 @@
           "imagePath": "2027/sbcs/challenges/293.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 266860,
+          "cheapestSolutionPrice": 261260,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 245220,
+          "cheapestSolutionPricePc": 235840,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -13677,7 +13490,7 @@
       "name": "10x 82+ Upgrade",
       "description": "Earn a pack containing 10 Gold Player Items, rated 82 or higher.",
       "imagePath": "2027/sbcs/203.png",
-      "endTime": "2026-12-04T18:00:01.360054Z",
+      "endTime": "2026-12-04T18:00:01.010705Z",
       "createdAt": "2026-11-26T18:00:24.806378Z",
       "isRepeatable": true,
       "numberOfRepeats": 3,
@@ -13697,8 +13510,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
-      "cost": 20750,
-      "costPc": 20900,
+      "cost": 20450,
+      "costPc": 20850,
       "pool": null,
       "awards": [
         {
@@ -13735,12 +13548,12 @@
           "description": "Earn a pack containing 10 Gold Player Items, rated 82 or higher.",
           "imagePath": "2027/sbcs/challenges/282.png",
           "awardsIds": [],
-          "cheapestSolutionId": 7024445,
-          "cheapestSolutionPrice": 20750,
-          "cheapestSolutionUrl": "/27/squad-builder/cfbcef79-26a9-406d-8e5b-d8aab889d6c3/",
-          "cheapestSolutionPcId": 7024448,
-          "cheapestSolutionPricePc": 20900,
-          "cheapestSolutionPcUrl": "/27/squad-builder/56347546-d497-42f1-a1ce-62676514b1e8/",
+          "cheapestSolutionId": 7026078,
+          "cheapestSolutionPrice": 20450,
+          "cheapestSolutionUrl": "/27/squad-builder/484bfd44-a2f7-4e15-b319-18f322bbeef7/",
+          "cheapestSolutionPcId": 7026165,
+          "cheapestSolutionPricePc": 20850,
+          "cheapestSolutionPcUrl": "/27/squad-builder/f72dff8b-6806-44be-8c59-2f3a9b4acb9e/",
           "requirementsText": [
             "Rarity: Min. 1 Team of the week player",
             "Team rating: Min. 81"
@@ -13826,7 +13639,7 @@
       "name": "Marquee Matchups",
       "description": "Complete challenges themed around this week's key matchups.",
       "imagePath": "2027/sbcs/131.png",
-      "endTime": "2026-12-03T18:00:01.401743Z",
+      "endTime": "2026-12-03T18:00:00.760994Z",
       "createdAt": "2026-11-26T18:00:11.058542Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -13849,8 +13662,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
-      "cost": 22100,
-      "costPc": 24500,
+      "cost": 16950,
+      "costPc": 22800,
       "pool": null,
       "awards": [
         {
@@ -13889,12 +13702,12 @@
           "awardsIds": [
             24724
           ],
-          "cheapestSolutionId": 7024602,
-          "cheapestSolutionPrice": 4850,
-          "cheapestSolutionUrl": "/27/squad-builder/a25dec08-e644-4039-930b-e233b10b7d5e/",
-          "cheapestSolutionPcId": 7024688,
-          "cheapestSolutionPricePc": 5750,
-          "cheapestSolutionPcUrl": "/27/squad-builder/b6bd008a-b290-4975-af7f-206e2bdd1593/",
+          "cheapestSolutionId": 7026103,
+          "cheapestSolutionPrice": 4150,
+          "cheapestSolutionUrl": "/27/squad-builder/5d18092a-42d1-4679-ad0d-1164f3db4f29/",
+          "cheapestSolutionPcId": 7026250,
+          "cheapestSolutionPricePc": 6750,
+          "cheapestSolutionPcUrl": "/27/squad-builder/4a94066f-fe4a-413b-9428-409d0868844e/",
           "requirementsText": [
             "League: Min. 1 player from Eredivisie",
             "Clubs: Min. 5",
@@ -14001,12 +13814,12 @@
           "awardsIds": [
             24725
           ],
-          "cheapestSolutionId": 7024605,
-          "cheapestSolutionPrice": 4400,
-          "cheapestSolutionUrl": "/27/squad-builder/a1106125-7199-4cad-bf19-679d6086281a/",
-          "cheapestSolutionPcId": 7024692,
-          "cheapestSolutionPricePc": 6150,
-          "cheapestSolutionPcUrl": "/27/squad-builder/7db6063f-e7ee-49c1-9996-6c6fe1a6f125/",
+          "cheapestSolutionId": 7026104,
+          "cheapestSolutionPrice": 4050,
+          "cheapestSolutionUrl": "/27/squad-builder/347dd835-d9a1-41ff-9881-ec2994363c77/",
+          "cheapestSolutionPcId": 7026254,
+          "cheapestSolutionPricePc": 6950,
+          "cheapestSolutionPcUrl": "/27/squad-builder/246ccdf3-f632-4931-8796-02f0441201be/",
           "requirementsText": [
             "Nation: Min. 1 player from Portugal",
             "Same club: Min. 3 players",
@@ -14124,12 +13937,12 @@
           "awardsIds": [
             24726
           ],
-          "cheapestSolutionId": 7024608,
-          "cheapestSolutionPrice": 5800,
-          "cheapestSolutionUrl": "/27/squad-builder/360dd81c-3cb9-44eb-842f-36e45cda99a6/",
-          "cheapestSolutionPcId": 7024668,
-          "cheapestSolutionPricePc": 5550,
-          "cheapestSolutionPcUrl": "/27/squad-builder/46b06114-3bf0-4b95-9fa3-582d5453938f/",
+          "cheapestSolutionId": 7026105,
+          "cheapestSolutionPrice": 4100,
+          "cheapestSolutionUrl": "/27/squad-builder/c92ae515-ff4f-48be-b45d-cd7207cdc454/",
+          "cheapestSolutionPcId": 7026255,
+          "cheapestSolutionPricePc": 4550,
+          "cheapestSolutionPcUrl": "/27/squad-builder/29ac4ede-55f7-43d1-a6dc-d9a087c0f81c/",
           "requirementsText": [
             "League: Min. 2 players from Bundesliga",
             "Same club: Max. 3 players",
@@ -14247,12 +14060,12 @@
           "awardsIds": [
             24727
           ],
-          "cheapestSolutionId": 7024614,
-          "cheapestSolutionPrice": 7050,
-          "cheapestSolutionUrl": "/27/squad-builder/c5b96d3b-b06a-464e-bd63-0f510905d288/",
-          "cheapestSolutionPcId": 7024670,
-          "cheapestSolutionPricePc": 7050,
-          "cheapestSolutionPcUrl": "/27/squad-builder/60718acb-f3dd-46f7-a9ce-8086cdb6ddf5/",
+          "cheapestSolutionId": 7026106,
+          "cheapestSolutionPrice": 4650,
+          "cheapestSolutionUrl": "/27/squad-builder/c57c9fab-a530-4b81-9980-9c6b4d073b4e/",
+          "cheapestSolutionPcId": 7026256,
+          "cheapestSolutionPricePc": 4550,
+          "cheapestSolutionPcUrl": "/27/squad-builder/fc594655-f5a8-416c-a3b5-111d8da9930d/",
           "requirementsText": [
             "Club: Min. 2 players from Arsenal or Manchester City",
             "Nation: Min. 3 players from England",
@@ -14495,7 +14308,7 @@
       "name": "Bahoya",
       "description": "Earn a special Thunderstruck Bahoya.",
       "imagePath": "2027/sbcs/198.png",
-      "endTime": "2026-12-02T18:00:09.115427Z",
+      "endTime": "2026-12-02T18:00:02.234801Z",
       "createdAt": "2026-11-25T18:00:37.746526Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -14515,8 +14328,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 30000,
-      "cost": 36830,
-      "costPc": 33585,
+      "cost": 36070,
+      "costPc": 32420,
       "pool": null,
       "awards": [
         {
@@ -14857,7 +14670,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 36830,
+            "price": 36070,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -14948,10 +14761,10 @@
           "imagePath": "2027/sbcs/challenges/273.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 36830,
+          "cheapestSolutionPrice": 36070,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 33585,
+          "cheapestSolutionPricePc": 32420,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -15322,7 +15135,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 36830,
+            "price": 36070,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -15415,7 +15228,7 @@
       "name": "Asier Villalibre",
       "description": "Earn a special Thunderstruck Asier Villalibre.",
       "imagePath": "2027/sbcs/188.png",
-      "endTime": "2026-12-02T18:00:09.100697Z",
+      "endTime": "2026-12-02T18:00:02.196632Z",
       "createdAt": "2026-11-25T18:00:29.594590Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -15435,8 +15248,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 15000,
-      "cost": 18690,
-      "costPc": 16840,
+      "cost": 18165,
+      "costPc": 16260,
       "pool": null,
       "awards": [
         {
@@ -15767,7 +15580,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 18690,
+            "price": 18165,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -15844,10 +15657,10 @@
           "imagePath": "2027/sbcs/challenges/261.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 18690,
+          "cheapestSolutionPrice": 18165,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 16840,
+          "cheapestSolutionPricePc": 16260,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -16208,7 +16021,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 18690,
+            "price": 18165,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -16287,7 +16100,7 @@
       "name": "Isco",
       "description": "Earn a special Thunderstruck Isco.",
       "imagePath": "2027/sbcs/187.png",
-      "endTime": "2026-12-01T18:00:09.088521Z",
+      "endTime": "2026-12-01T18:00:02.153842Z",
       "createdAt": "2026-11-24T18:00:27.638319Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -16307,8 +16120,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 80000,
-      "cost": 97175,
-      "costPc": 89310,
+      "cost": 95170,
+      "costPc": 86010,
       "pool": null,
       "awards": [
         {
@@ -16664,7 +16477,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 97175,
+            "price": 95170,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -16755,10 +16568,10 @@
           "imagePath": "2027/sbcs/challenges/260.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 97175,
+          "cheapestSolutionPrice": 95170,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 89310,
+          "cheapestSolutionPricePc": 86010,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -17144,7 +16957,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 97175,
+            "price": 95170,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -17224,7 +17037,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-117638293.797a324a64863323d4c86de582e9d315e665de410bf251d1ea247f66e2396dca.webp",
       "playerUrl": "/players/197781-isco/27-117638293/",
       "hasPlayerAward": true,
-      "expiresIn": "24 hours",
+      "expiresIn": "17 hours",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -17237,7 +17050,7 @@
       "name": "5x 81+ Upgrade",
       "description": "Earn a pack containing 5 Gold Player Items, rated 81 or higher.",
       "imagePath": "2027/sbcs/160.png",
-      "endTime": "2026-12-08T18:00:05.638452Z",
+      "endTime": "2026-12-08T18:00:01.318184Z",
       "createdAt": "2026-11-24T18:00:24.161180Z",
       "isRepeatable": true,
       "numberOfRepeats": 2,
@@ -17257,8 +17070,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 6500,
-      "cost": 8040,
-      "costPc": 7400,
+      "cost": 7880,
+      "costPc": 7260,
       "pool": null,
       "awards": [
         {
@@ -17296,10 +17109,10 @@
           "imagePath": "2027/sbcs/challenges/231.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 8040,
+          "cheapestSolutionPrice": 7880,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 7400,
+          "cheapestSolutionPricePc": 7260,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -17369,7 +17182,7 @@
       "name": "Ligue 1 POTM October",
       "description": "Earn the Ligue 1 Player of the Month for October.",
       "imagePath": "2027/sbcs/149.png",
-      "endTime": "2026-12-22T15:00:09.030542Z",
+      "endTime": "2026-12-22T15:00:02.032776Z",
       "createdAt": "2026-11-24T15:00:08.620723Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -17389,8 +17202,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 12000,
-      "cost": 14770,
-      "costPc": 13460,
+      "cost": 14400,
+      "costPc": 13090,
       "pool": null,
       "awards": [
         {
@@ -17713,7 +17526,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 14770,
+            "price": 14400,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -17803,10 +17616,10 @@
           "imagePath": "2027/sbcs/challenges/213.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 14770,
+          "cheapestSolutionPrice": 14400,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 13460,
+          "cheapestSolutionPricePc": 13090,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -18159,7 +17972,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 14770,
+            "price": 14400,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -18251,7 +18064,7 @@
       "name": "1 of 3 80+ Gold Player Pick",
       "description": "Earn 1 of 3 Gold Player Items, rated 80 or higher.",
       "imagePath": "2027/sbcs/165.png",
-      "endTime": "2026-12-07T18:00:00.795499Z",
+      "endTime": "2026-12-07T18:00:01.267823Z",
       "createdAt": "2026-11-23T18:00:18.491315Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -18394,7 +18207,7 @@
       "name": "João Félix",
       "description": "Earn a special Thunderstruck João Félix.",
       "imagePath": "2027/sbcs/199.png",
-      "endTime": "2026-12-13T18:00:09.123459Z",
+      "endTime": "2026-12-13T18:00:02.259909Z",
       "createdAt": "2026-11-22T18:00:36.395099Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -18414,8 +18227,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 250000,
-      "cost": 303155,
-      "costPc": 278805,
+      "cost": 297095,
+      "costPc": 268260,
       "pool": null,
       "awards": [
         {
@@ -18763,7 +18576,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 303155,
+            "price": 297095,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -18855,10 +18668,10 @@
           "imagePath": "2027/sbcs/challenges/274.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 303155,
+          "cheapestSolutionPrice": 297095,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 278805,
+          "cheapestSolutionPricePc": 268260,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -19236,7 +19049,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 303155,
+            "price": 297095,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -19330,7 +19143,7 @@
       "name": "Base Icon Matchday Player Pick",
       "description": "Earn 1 of 2 Base Icon Player Item, between Marcel Desailly and Pepe. (see Reward Details)",
       "imagePath": "2027/sbcs/200.png",
-      "endTime": "2026-12-13T18:00:01.157767Z",
+      "endTime": "2026-12-13T18:00:00.902313Z",
       "createdAt": "2026-11-22T18:00:15.276549Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -19354,8 +19167,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 500000,
-      "cost": 606500,
-      "costPc": 557550,
+      "cost": 575210,
+      "costPc": 535500,
       "pool": {
         "id": 366,
         "name": "Base Icon Matchday Player Pick Pool",
@@ -19404,10 +19217,10 @@
             24700
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 121300,
+          "cheapestSolutionPrice": 114100,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 111510,
+          "cheapestSolutionPricePc": 107100,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -19466,10 +19279,10 @@
             24701
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 121300,
+          "cheapestSolutionPrice": 114100,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 111510,
+          "cheapestSolutionPricePc": 107100,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -19528,10 +19341,10 @@
             24702
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 121300,
+          "cheapestSolutionPrice": 114100,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 111510,
+          "cheapestSolutionPricePc": 107100,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -19590,10 +19403,10 @@
             24703
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 121300,
+          "cheapestSolutionPrice": 114100,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 111510,
+          "cheapestSolutionPricePc": 107100,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -19652,10 +19465,10 @@
             24704
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 121300,
+          "cheapestSolutionPrice": 118810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 111510,
+          "cheapestSolutionPricePc": 107100,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -19866,7 +19679,7 @@
       "name": "Alphonso Davies",
       "description": "Earn a special Thunderstruck Alphonso Davies.",
       "imagePath": "2027/sbcs/171.png",
-      "endTime": "2026-12-12T18:00:09.078161Z",
+      "endTime": "2026-12-12T18:00:02.127352Z",
       "createdAt": "2026-11-21T18:00:39.061835Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -19886,8 +19699,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 270000,
-      "cost": 327275,
-      "costPc": 301100,
+      "cost": 307775,
+      "costPc": 288120,
       "pool": null,
       "awards": [
         {
@@ -20234,7 +20047,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 327275,
+            "price": 307775,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -20317,10 +20130,10 @@
           "imagePath": "2027/sbcs/challenges/242.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 327275,
+          "cheapestSolutionPrice": 307775,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 301100,
+          "cheapestSolutionPricePc": 288120,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -20697,7 +20510,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 327275,
+            "price": 307775,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -20782,7 +20595,7 @@
       "name": "1 of 3 Year in Review Player Pick",
       "description": "Earn 1 of 3 Player Items released via select SBCs up until November 4th (not including Base Icon, Base Hero or Squad Foundations SBCs).",
       "imagePath": "2027/sbcs/196.png",
-      "endTime": "2026-12-04T18:00:05.701696Z",
+      "endTime": "2026-12-04T18:00:01.513499Z",
       "createdAt": "2026-11-21T18:00:26.278952Z",
       "isRepeatable": true,
       "numberOfRepeats": 1,
@@ -20802,8 +20615,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 23000,
-      "cost": 28140,
-      "costPc": 25770,
+      "cost": 26460,
+      "costPc": 24640,
       "pool": {
         "id": 364,
         "name": "1 of 3 Year in Review Player Pick Pool",
@@ -20850,10 +20663,10 @@
           "imagePath": "2027/sbcs/challenges/270.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 28140,
+          "cheapestSolutionPrice": 26460,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 25770,
+          "cheapestSolutionPricePc": 24640,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -21195,7 +21008,7 @@
       "name": "3 of 10 80+ Gold Player Pick",
       "description": "Earn 3 of 10 Gold Player Items, rated 80 or higher.",
       "imagePath": "2027/sbcs/164.png",
-      "endTime": "2026-12-04T18:00:05.655926Z",
+      "endTime": "2026-12-04T18:00:01.403246Z",
       "createdAt": "2026-11-21T18:00:21.830282Z",
       "isRepeatable": true,
       "numberOfRepeats": 2,
@@ -21215,8 +21028,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 6000,
-      "cost": 7685,
-      "costPc": 6985,
+      "cost": 7265,
+      "costPc": 6720,
       "pool": null,
       "awards": [
         {
@@ -21254,10 +21067,10 @@
           "imagePath": "2027/sbcs/challenges/235.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 7685,
+          "cheapestSolutionPrice": 7265,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 6985,
+          "cheapestSolutionPricePc": 6720,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -21327,7 +21140,7 @@
       "name": "Paulo Dybala",
       "description": "Earn a Flashback Paulo Dybala celebrating his remarkable season for Juventus in 2019-2020.",
       "imagePath": "2027/sbcs/189.png",
-      "endTime": "2026-12-11T18:00:09.107420Z",
+      "endTime": "2026-12-11T18:00:02.222297Z",
       "createdAt": "2026-11-20T18:00:57.505224Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -21347,8 +21160,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 375000,
-      "cost": 454260,
-      "costPc": 418100,
+      "cost": 427140,
+      "costPc": 400120,
       "pool": null,
       "awards": [
         {
@@ -21703,7 +21516,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 454260,
+            "price": 427140,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -21786,10 +21599,10 @@
           "imagePath": "2027/sbcs/challenges/262.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 454260,
+          "cheapestSolutionPrice": 427140,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 418100,
+          "cheapestSolutionPricePc": 400120,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -22174,7 +21987,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 454260,
+            "price": 427140,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -22259,7 +22072,7 @@
       "name": "2x 81+ Upgrade",
       "description": "Earn a pack containing 2 Gold Player Items, rated 81 or higher.",
       "imagePath": "2027/sbcs/193.png",
-      "endTime": "2026-12-04T18:00:08.281566Z",
+      "endTime": "2026-12-04T18:00:01.036420Z",
       "createdAt": "2026-11-20T18:00:43.240907Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -22402,7 +22215,7 @@
       "name": "Daily Login Upgrade",
       "description": "Complete this challenge to progress towards earning the Daily Login Upgrade objective reward.",
       "imagePath": "2027/sbcs/172.png",
-      "endTime": "2026-12-04T18:00:01.314382Z",
+      "endTime": "2026-12-04T18:00:01.223521Z",
       "createdAt": "2026-11-20T18:00:31.400009Z",
       "isRepeatable": true,
       "numberOfRepeats": 1,
@@ -22423,7 +22236,7 @@
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
       "cost": 200,
-      "costPc": 250,
+      "costPc": 200,
       "pool": null,
       "awards": [
         {
@@ -22464,7 +22277,7 @@
           "cheapestSolutionPrice": 200,
           "cheapestSolutionUrl": "/27/squad-builder/b8f75b0c-227d-4e5f-8ba1-d03e6bbd4f4d/",
           "cheapestSolutionPcId": 7012197,
-          "cheapestSolutionPricePc": 250,
+          "cheapestSolutionPricePc": 200,
           "cheapestSolutionPcUrl": "/27/squad-builder/6e5ef575-fe34-461c-8248-fc253bc3df20/",
           "requirementsText": [
             "Quality: Min. Bronze",
@@ -22545,7 +22358,7 @@
       "name": "Dunga",
       "description": "Earn a special Thunderstruck Icon Dunga.",
       "imagePath": "2027/sbcs/169.png",
-      "endTime": "2026-12-11T18:00:01.032504Z",
+      "endTime": "2026-12-11T18:00:00.878484Z",
       "createdAt": "2026-11-20T18:00:12.399115Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -22565,8 +22378,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 420000,
-      "cost": 508730,
-      "costPc": 468145,
+      "cost": 478370,
+      "costPc": 448000,
       "pool": null,
       "awards": [
         {
@@ -22787,7 +22600,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 508730,
+            "price": 478370,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": true,
@@ -22872,10 +22685,10 @@
           "imagePath": "2027/sbcs/challenges/240.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 508730,
+          "cheapestSolutionPrice": 478370,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 468145,
+          "cheapestSolutionPricePc": 448000,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -23126,7 +22939,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 508730,
+            "price": 478370,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": true,
@@ -23213,7 +23026,7 @@
       "name": "Base Icon Matchday Player Pick",
       "description": "Earn 1 of 3 Base Icon Player Item, between John Barnes, Emmanuel Petit and Peter Schmeichel. (see Reward Details)",
       "imagePath": "2027/sbcs/159.png",
-      "endTime": "2026-12-01T18:00:09.068981Z",
+      "endTime": "2026-12-01T18:00:02.108277Z",
       "createdAt": "2026-11-17T18:00:22.999153Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -23233,8 +23046,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 300000,
-      "cost": 363505,
-      "costPc": 334435,
+      "cost": 341845,
+      "costPc": 320320,
       "pool": {
         "id": 359,
         "name": "Base Icon Matchday Player Pick Pool",
@@ -23281,10 +23094,10 @@
           "imagePath": "2027/sbcs/challenges/229.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 363505,
+          "cheapestSolutionPrice": 341845,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 334435,
+          "cheapestSolutionPricePc": 320320,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -23341,7 +23154,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/159.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "24 hours",
+      "expiresIn": "17 hours",
       "isExpired": false,
       "repeatRefreshIntervalText": null,
       "choicePlayers": [
@@ -23383,7 +23196,7 @@
       "name": "2x 84+ Upgrade",
       "description": "Earn a pack containing 2 Gold Player Items, rated 84 or higher.",
       "imagePath": "2027/sbcs/161.png",
-      "endTime": "2026-12-08T18:00:05.645276Z",
+      "endTime": "2026-12-08T18:00:01.341532Z",
       "createdAt": "2026-11-17T18:00:17.404962Z",
       "isRepeatable": true,
       "numberOfRepeats": 1,
@@ -23403,8 +23216,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 9000,
-      "cost": 11055,
-      "costPc": 10175,
+      "cost": 10395,
+      "costPc": 9870,
       "pool": null,
       "awards": [
         {
@@ -23442,10 +23255,10 @@
           "imagePath": "2027/sbcs/challenges/232.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 11055,
+          "cheapestSolutionPrice": 10395,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 10175,
+          "cheapestSolutionPricePc": 9870,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -23515,7 +23328,7 @@
       "name": "2x 80+ Upgrade",
       "description": "Earn a pack containing 2 Gold Player Items, rated 80 or higher.",
       "imagePath": "2027/sbcs/157.png",
-      "endTime": "2026-12-07T18:00:08.198073Z",
+      "endTime": "2026-12-07T18:00:00.898278Z",
       "createdAt": "2026-11-16T18:00:45.468168Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -23536,7 +23349,7 @@
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
       "cost": 3250,
-      "costPc": 3250,
+      "costPc": 3300,
       "pool": null,
       "awards": [
         {
@@ -23576,9 +23389,9 @@
           "cheapestSolutionId": 7021812,
           "cheapestSolutionPrice": 3250,
           "cheapestSolutionUrl": "/27/squad-builder/1dc4c0e4-e85f-41e4-82a8-a4f711f2b413/",
-          "cheapestSolutionPcId": 7021660,
-          "cheapestSolutionPricePc": 3250,
-          "cheapestSolutionPcUrl": "/27/squad-builder/a3958900-55d8-4f8e-9da3-5cd527291835/",
+          "cheapestSolutionPcId": 7026163,
+          "cheapestSolutionPricePc": 3300,
+          "cheapestSolutionPcUrl": "/27/squad-builder/9c01e557-6b1a-426c-91f7-99c73e75ae82/",
           "requirementsText": [
             "Quality: Min. Gold",
             "Players: 5"
@@ -23658,7 +23471,7 @@
       "name": "Gallery Milestone SBC",
       "description": "Complete challenges to earn Squad Foundations Player Items, and a Squad Foundations Paula León as a group reward.",
       "imagePath": "2027/sbcs/153.png",
-      "endTime": "2035-08-31T18:00:00.183767Z",
+      "endTime": "2035-08-31T18:00:00.598061Z",
       "createdAt": "2026-11-16T18:00:08.578183Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -23685,7 +23498,7 @@
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
       "cost": 50050,
-      "costPc": 50050,
+      "costPc": 50400,
       "pool": null,
       "awards": [
         {
@@ -24074,9 +23887,9 @@
           "cheapestSolutionId": 7017743,
           "cheapestSolutionPrice": 7150,
           "cheapestSolutionUrl": "/27/squad-builder/92807b33-69d4-44d0-beee-6ae18d4264da/",
-          "cheapestSolutionPcId": 7024464,
-          "cheapestSolutionPricePc": 7150,
-          "cheapestSolutionPcUrl": "/27/squad-builder/b3e365c1-bc1b-44b9-a348-dfec40d4e345/",
+          "cheapestSolutionPcId": 7026177,
+          "cheapestSolutionPricePc": 7200,
+          "cheapestSolutionPcUrl": "/27/squad-builder/3daa65f2-63ed-48a5-85a5-b3756f4b027f/",
           "requirementsText": [
             "Quality: Min. Gold"
           ],
@@ -24466,9 +24279,9 @@
           "cheapestSolutionId": 7017744,
           "cheapestSolutionPrice": 7150,
           "cheapestSolutionUrl": "/27/squad-builder/15697e1c-c1a8-4895-8a16-171600282c0f/",
-          "cheapestSolutionPcId": 7024472,
-          "cheapestSolutionPricePc": 7150,
-          "cheapestSolutionPcUrl": "/27/squad-builder/77724038-dc7b-4d5e-9a06-318ab0497c84/",
+          "cheapestSolutionPcId": 7026178,
+          "cheapestSolutionPricePc": 7200,
+          "cheapestSolutionPcUrl": "/27/squad-builder/839c898f-e2f5-4c8e-bbc9-bd092920c48a/",
           "requirementsText": [
             "Quality: Min. Gold"
           ],
@@ -24857,9 +24670,9 @@
           "cheapestSolutionId": 7017745,
           "cheapestSolutionPrice": 7150,
           "cheapestSolutionUrl": "/27/squad-builder/5fd916f1-84f4-4473-9388-8d80a0dfcf89/",
-          "cheapestSolutionPcId": 7024473,
-          "cheapestSolutionPricePc": 7150,
-          "cheapestSolutionPcUrl": "/27/squad-builder/415b5bab-5474-4b64-af89-7d5aea5aecf5/",
+          "cheapestSolutionPcId": 7026179,
+          "cheapestSolutionPricePc": 7200,
+          "cheapestSolutionPcUrl": "/27/squad-builder/0daef2b3-df1a-4355-a6d8-97d92a46bb52/",
           "requirementsText": [
             "Quality: Min. Gold"
           ],
@@ -25233,9 +25046,9 @@
           "cheapestSolutionId": 7017746,
           "cheapestSolutionPrice": 7150,
           "cheapestSolutionUrl": "/27/squad-builder/02284402-40ea-4928-8049-f599548951c8/",
-          "cheapestSolutionPcId": 7024474,
-          "cheapestSolutionPricePc": 7150,
-          "cheapestSolutionPcUrl": "/27/squad-builder/8ca53f9c-606e-4999-8bfb-e76c0968b4ab/",
+          "cheapestSolutionPcId": 7026180,
+          "cheapestSolutionPricePc": 7200,
+          "cheapestSolutionPcUrl": "/27/squad-builder/05d2d23b-03e8-4357-a724-3f3ac0b1afa2/",
           "requirementsText": [
             "Quality: Min. Gold"
           ],
@@ -25638,9 +25451,9 @@
           "cheapestSolutionId": 7017747,
           "cheapestSolutionPrice": 7150,
           "cheapestSolutionUrl": "/27/squad-builder/b2364fdd-f59d-4bc7-a75b-2f0b0e1f9e48/",
-          "cheapestSolutionPcId": 7024475,
-          "cheapestSolutionPricePc": 7150,
-          "cheapestSolutionPcUrl": "/27/squad-builder/5a437869-729c-4a7b-a5ad-87f7dabc4f9a/",
+          "cheapestSolutionPcId": 7026181,
+          "cheapestSolutionPricePc": 7200,
+          "cheapestSolutionPcUrl": "/27/squad-builder/3539b6de-e14c-4d53-8cf5-4e3494cd69e6/",
           "requirementsText": [
             "Quality: Min. Gold"
           ],
@@ -26063,9 +25876,9 @@
           "cheapestSolutionId": 7017748,
           "cheapestSolutionPrice": 7150,
           "cheapestSolutionUrl": "/27/squad-builder/ffa8c100-d29b-4bb8-8fc7-ec919d1bae2d/",
-          "cheapestSolutionPcId": 7024476,
-          "cheapestSolutionPricePc": 7150,
-          "cheapestSolutionPcUrl": "/27/squad-builder/05e4762c-36db-4d31-af9f-2571ce799fee/",
+          "cheapestSolutionPcId": 7026182,
+          "cheapestSolutionPricePc": 7200,
+          "cheapestSolutionPcUrl": "/27/squad-builder/b3a7f3e4-53dd-4b13-b84b-fd85e1f46e83/",
           "requirementsText": [
             "Quality: Min. Gold"
           ],
@@ -26486,9 +26299,9 @@
           "cheapestSolutionId": 7017749,
           "cheapestSolutionPrice": 7150,
           "cheapestSolutionUrl": "/27/squad-builder/2ef0536b-e0dc-452d-8960-21ac5193b543/",
-          "cheapestSolutionPcId": 7024477,
-          "cheapestSolutionPricePc": 7150,
-          "cheapestSolutionPcUrl": "/27/squad-builder/781dea4c-7702-4a58-afe1-23b11bed0749/",
+          "cheapestSolutionPcId": 7026183,
+          "cheapestSolutionPricePc": 7200,
+          "cheapestSolutionPcUrl": "/27/squad-builder/cb80f2f1-49ca-4cb2-a604-a6d8be2c08fc/",
           "requirementsText": [
             "Quality: Min. Gold"
           ],
@@ -29779,7 +29592,7 @@
       "name": "Alessandro Florenzi",
       "description": "Earn a special Hall of FUT: Unleashed Alessandro Florenzi.",
       "imagePath": "2027/sbcs/155.png",
-      "endTime": "2026-12-04T18:00:09.053838Z",
+      "endTime": "2026-12-04T18:00:02.093987Z",
       "createdAt": "2026-11-13T18:00:24.126821Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -29799,8 +29612,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 380000,
-      "cost": 460290,
-      "costPc": 423650,
+      "cost": 432810,
+      "costPc": 405440,
       "pool": null,
       "awards": [
         {
@@ -30051,7 +29864,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 460290,
+            "price": 432810,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": true,
@@ -30158,10 +29971,10 @@
           "imagePath": "2027/sbcs/challenges/225.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 460290,
+          "cheapestSolutionPrice": 432810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 423650,
+          "cheapestSolutionPricePc": 405440,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -30442,7 +30255,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 460290,
+            "price": 432810,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": true,
@@ -30551,7 +30364,7 @@
       "name": "Premier League POTM October",
       "description": "Earn the Premier League Player of the Month for October.",
       "imagePath": "2027/sbcs/148.png",
-      "endTime": "2026-12-11T12:00:09.022872Z",
+      "endTime": "2026-12-11T12:00:02.005454Z",
       "createdAt": "2026-11-13T12:00:22.621082Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -30571,8 +30384,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 17000,
-      "cost": 20800,
-      "costPc": 19010,
+      "cost": 19600,
+      "costPc": 18410,
       "pool": null,
       "awards": [
         {
@@ -30927,7 +30740,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 20800,
+            "price": 19600,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -31002,10 +30815,10 @@
           "imagePath": "2027/sbcs/challenges/212.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 20800,
+          "cheapestSolutionPrice": 19600,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 19010,
+          "cheapestSolutionPricePc": 18410,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -31390,7 +31203,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 20800,
+            "price": 19600,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -31467,7 +31280,7 @@
       "name": "Bundesliga POTM October",
       "description": "Earn the Bundesliga Player of the Month for October.",
       "imagePath": "2027/sbcs/154.png",
-      "endTime": "2026-12-10T15:00:09.045882Z",
+      "endTime": "2026-12-10T15:00:02.075336Z",
       "createdAt": "2026-11-12T15:00:19.851110Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -31487,8 +31300,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 12000,
-      "cost": 14770,
-      "costPc": 13460,
+      "cost": 13930,
+      "costPc": 13020,
       "pool": null,
       "awards": [
         {
@@ -31807,7 +31620,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 14770,
+            "price": 13930,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -31882,10 +31695,10 @@
           "imagePath": "2027/sbcs/challenges/224.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 14770,
+          "cheapestSolutionPrice": 13930,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 13460,
+          "cheapestSolutionPricePc": 13020,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -32234,7 +32047,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 14770,
+            "price": 13930,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -32311,7 +32124,7 @@
       "name": "Serie A POTM October",
       "description": "Earn the Serie A Player of the Month for October.",
       "imagePath": "2027/sbcs/152.png",
-      "endTime": "2026-12-10T13:00:09.037599Z",
+      "endTime": "2026-12-10T13:00:02.063563Z",
       "createdAt": "2026-11-12T13:00:14.175429Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -32331,8 +32144,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 23000,
-      "cost": 28140,
-      "costPc": 25770,
+      "cost": 26460,
+      "costPc": 24640,
       "pool": null,
       "awards": [
         {
@@ -32669,7 +32482,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 28140,
+            "price": 26460,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -32752,10 +32565,10 @@
           "imagePath": "2027/sbcs/challenges/216.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 28140,
+          "cheapestSolutionPrice": 26460,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 25770,
+          "cheapestSolutionPricePc": 24640,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -33122,7 +32935,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 28140,
+            "price": 26460,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -33207,7 +33020,7 @@
       "name": "Liga F POTM October",
       "description": "Earn the Liga F Player of the Month for October.",
       "imagePath": "2027/sbcs/121.png",
-      "endTime": "2026-12-28T17:00:09.004359Z",
+      "endTime": "2026-12-28T17:00:01.943946Z",
       "createdAt": "2026-11-10T17:00:15.583676Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -33227,8 +33040,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 14000,
-      "cost": 17085,
-      "costPc": 15725,
+      "cost": 16065,
+      "costPc": 15260,
       "pool": null,
       "awards": [
         {
@@ -33565,7 +33378,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 17085,
+            "price": 16065,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -33651,10 +33464,10 @@
           "imagePath": "2027/sbcs/challenges/182.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 17085,
+          "cheapestSolutionPrice": 16065,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 15725,
+          "cheapestSolutionPricePc": 15260,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -34021,7 +33834,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 17085,
+            "price": 16065,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -34109,7 +33922,7 @@
       "name": "LALIGA POTM October",
       "description": "Earn the LALIGA Player of the Month for October.",
       "imagePath": "2027/sbcs/128.png",
-      "endTime": "2026-12-07T17:00:09.014711Z",
+      "endTime": "2026-12-07T17:00:01.966896Z",
       "createdAt": "2026-11-09T17:00:10.795980Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -34129,8 +33942,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 5200000,
-      "cost": 6296860,
-      "costPc": 5795220,
+      "cost": 5920920,
+      "costPc": 5546930,
       "pool": null,
       "awards": [
         {
@@ -34485,7 +34298,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 6296860,
+            "price": 5920920,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -34568,10 +34381,10 @@
           "imagePath": "2027/sbcs/challenges/189.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 6296860,
+          "cheapestSolutionPrice": 5920920,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 5795220,
+          "cheapestSolutionPricePc": 5546930,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -34956,7 +34769,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 6296860,
+            "price": 5920920,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -35041,7 +34854,7 @@
       "name": "MLS & NWSL",
       "description": "Complete these challenges to earn a total of 10 Bronze and 10 Silver Player Items from MLS & NWSL.",
       "imagePath": "2027/sbcs/100.png",
-      "endTime": "2026-12-06T18:00:05.608139Z",
+      "endTime": "2026-12-06T18:00:01.248725Z",
       "createdAt": "2026-11-02T18:00:30.227163Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -35062,8 +34875,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 3000,
-      "cost": 4020,
-      "costPc": 3700,
+      "cost": 3780,
+      "costPc": 3640,
       "pool": null,
       "awards": [
         {
@@ -35103,10 +34916,10 @@
             24609
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 2010,
+          "cheapestSolutionPrice": 1890,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 1850,
+          "cheapestSolutionPricePc": 1820,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -35165,10 +34978,10 @@
             24610
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 2010,
+          "cheapestSolutionPrice": 1890,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 1850,
+          "cheapestSolutionPricePc": 1820,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -35299,7 +35112,7 @@
       "name": "Serie A & ROSHN Saudi League",
       "description": "Complete these challenges to earn a total of 10 Bronze and 10 Silver Player Items from Serie A & ROSHN Saudi League.",
       "imagePath": "2027/sbcs/99.png",
-      "endTime": "2026-12-06T18:00:05.598435Z",
+      "endTime": "2026-12-06T18:00:01.224109Z",
       "createdAt": "2026-11-02T18:00:26.355328Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -35320,8 +35133,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 3000,
-      "cost": 4050,
-      "costPc": 3740,
+      "cost": 3780,
+      "costPc": 3640,
       "pool": null,
       "awards": [
         {
@@ -35361,10 +35174,10 @@
             24606
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 2040,
+          "cheapestSolutionPrice": 1890,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 1890,
+          "cheapestSolutionPricePc": 1820,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -35423,10 +35236,10 @@
             24607
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 2010,
+          "cheapestSolutionPrice": 1890,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 1850,
+          "cheapestSolutionPricePc": 1820,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -35557,7 +35370,7 @@
       "name": "LALIGA & Liga F",
       "description": "Complete these challenges to earn a total of 10 Bronze and 10 Silver Player Items from LL and LF.",
       "imagePath": "2027/sbcs/94.png",
-      "endTime": "2026-12-06T18:00:05.590064Z",
+      "endTime": "2026-12-06T18:00:01.210498Z",
       "createdAt": "2026-11-02T18:00:22.572857Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -35578,8 +35391,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 6000,
-      "cost": 8160,
-      "costPc": 7560,
+      "cost": 7560,
+      "costPc": 7280,
       "pool": null,
       "awards": [
         {
@@ -35619,10 +35432,10 @@
             24603
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 4080,
+          "cheapestSolutionPrice": 3780,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 3780,
+          "cheapestSolutionPricePc": 3640,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -35681,10 +35494,10 @@
             24604
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 4080,
+          "cheapestSolutionPrice": 3780,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 3780,
+          "cheapestSolutionPricePc": 3640,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -35815,7 +35628,7 @@
       "name": "Premier League & Barclays WSL",
       "description": "Complete these challenges to earn a total of 10 Bronze and 10 Silver Player Items from PL and WSL.",
       "imagePath": "2027/sbcs/93.png",
-      "endTime": "2026-12-06T18:00:05.581525Z",
+      "endTime": "2026-12-06T18:00:01.190119Z",
       "createdAt": "2026-11-02T18:00:16.671999Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -35836,8 +35649,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 9000,
-      "cost": 11600,
-      "costPc": 10570,
+      "cost": 10850,
+      "costPc": 9940,
       "pool": null,
       "awards": [
         {
@@ -35877,10 +35690,10 @@
             24600
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 5800,
+          "cheapestSolutionPrice": 5425,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 5285,
+          "cheapestSolutionPricePc": 4970,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -35939,10 +35752,10 @@
             24601
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 5800,
+          "cheapestSolutionPrice": 5425,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 5285,
+          "cheapestSolutionPricePc": 4970,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -36073,7 +35886,7 @@
       "name": "Ligue 1 & Arkema Première Ligue",
       "description": "Complete these challenges to earn a total of 10 Bronze and 10 Silver Player Items from L1 and Arkema PL.",
       "imagePath": "2027/sbcs/92.png",
-      "endTime": "2026-12-06T18:00:05.573317Z",
+      "endTime": "2026-12-06T18:00:01.143401Z",
       "createdAt": "2026-10-28T18:00:24.804354Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -36094,8 +35907,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 5000,
-      "cost": 6520,
-      "costPc": 6070,
+      "cost": 6070,
+      "costPc": 5860,
       "pool": null,
       "awards": [
         {
@@ -36135,10 +35948,10 @@
             24581
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 3260,
+          "cheapestSolutionPrice": 3035,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 3035,
+          "cheapestSolutionPricePc": 2930,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -36197,10 +36010,10 @@
             24582
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 3260,
+          "cheapestSolutionPrice": 3035,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 3035,
+          "cheapestSolutionPricePc": 2930,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -36331,7 +36144,7 @@
       "name": "Bundesliga & Google Pixel Frauen-Bundesliga",
       "description": "Complete these challenges to earn a total of 10 Bronze and 10 Silver Player Items from BL and GPFBL.",
       "imagePath": "2027/sbcs/91.png",
-      "endTime": "2026-12-06T18:00:05.565306Z",
+      "endTime": "2026-12-06T18:00:01.118092Z",
       "createdAt": "2026-10-28T18:00:20.628465Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -36352,8 +36165,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 5000,
-      "cost": 6520,
-      "costPc": 6070,
+      "cost": 6070,
+      "costPc": 5860,
       "pool": null,
       "awards": [
         {
@@ -36393,10 +36206,10 @@
             24578
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 3260,
+          "cheapestSolutionPrice": 3035,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 3035,
+          "cheapestSolutionPricePc": 2930,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -36455,10 +36268,10 @@
             24579
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 3260,
+          "cheapestSolutionPrice": 3035,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 3035,
+          "cheapestSolutionPricePc": 2930,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -36589,7 +36402,7 @@
       "name": "Intro to Player SBCs",
       "description": "Complete the Intro to Player SBCs to earn Squad Foundations Cristian Espinoza.",
       "imagePath": "2027/sbcs/20.png",
-      "endTime": "2035-08-31T17:00:00.872427Z",
+      "endTime": "2035-08-31T17:00:00.823765Z",
       "createdAt": "2026-09-24T17:00:19.217328Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -36609,8 +36422,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 4000,
-      "cost": 5100,
-      "costPc": 4725,
+      "cost": 4725,
+      "costPc": 4480,
       "pool": null,
       "awards": [
         {
@@ -36937,7 +36750,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 5100,
+            "price": 4725,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -36968,7 +36781,7 @@
               136,
               137
             ],
-            "numberOfEvolutions": 30,
+            "numberOfEvolutions": 29,
             "pointCost": 0,
             "coinCost": 0,
             "playStyleEaIds": [
@@ -37026,10 +36839,10 @@
           "imagePath": "2027/sbcs/challenges/47.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 5100,
+          "cheapestSolutionPrice": 4725,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 4725,
+          "cheapestSolutionPricePc": 4480,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -37386,7 +37199,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 5100,
+            "price": 4725,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -37417,7 +37230,7 @@
               136,
               137
             ],
-            "numberOfEvolutions": 30,
+            "numberOfEvolutions": 29,
             "pointCost": 0,
             "coinCost": 0,
             "playStyleEaIds": [
@@ -37477,7 +37290,7 @@
       "name": "Gold Upgrade",
       "description": "Exchange Gold items for rewards.",
       "imagePath": "2027/sbcs/6.png",
-      "endTime": "2035-08-20T17:00:00.352945Z",
+      "endTime": "2035-08-20T17:00:00.839117Z",
       "createdAt": "2026-09-15T20:13:32.506330Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -37498,7 +37311,7 @@
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
       "cost": 7150,
-      "costPc": 7150,
+      "costPc": 7200,
       "pool": null,
       "awards": [
         {
@@ -37538,9 +37351,9 @@
           "cheapestSolutionId": 7017742,
           "cheapestSolutionPrice": 7150,
           "cheapestSolutionUrl": "/27/squad-builder/a30f622d-0117-454c-97d2-229f7d64f403/",
-          "cheapestSolutionPcId": 7024465,
-          "cheapestSolutionPricePc": 7150,
-          "cheapestSolutionPcUrl": "/27/squad-builder/e49634ca-eb7c-494e-a3b6-216ea1153af8/",
+          "cheapestSolutionPcId": 7026176,
+          "cheapestSolutionPricePc": 7200,
+          "cheapestSolutionPcUrl": "/27/squad-builder/f16bc670-6678-4e68-b913-dc4a6c830b39/",
           "requirementsText": [
             "Quality: Min. Gold"
           ],
@@ -37609,7 +37422,7 @@
       "name": "Silver Upgrade",
       "description": "Exchange Silver items for rewards.",
       "imagePath": "2027/sbcs/5.png",
-      "endTime": "2035-08-20T11:00:01.209410Z",
+      "endTime": "2035-08-20T11:00:01.204606Z",
       "createdAt": "2026-09-15T20:13:29.185429Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -37630,7 +37443,7 @@
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
       "cost": 2200,
-      "costPc": 2250,
+      "costPc": 2200,
       "pool": null,
       "awards": [
         {
@@ -37670,9 +37483,9 @@
           "cheapestSolutionId": 6995046,
           "cheapestSolutionPrice": 2200,
           "cheapestSolutionUrl": "/27/squad-builder/c71d60cf-0567-43ab-888f-b26334b6bb6e/",
-          "cheapestSolutionPcId": 7024634,
-          "cheapestSolutionPricePc": 2250,
-          "cheapestSolutionPcUrl": "/27/squad-builder/14ede5be-d452-44fe-89f8-a2154a64a176/",
+          "cheapestSolutionPcId": 7026160,
+          "cheapestSolutionPricePc": 2200,
+          "cheapestSolutionPcUrl": "/27/squad-builder/e9feb067-f374-48fe-addc-2524ae48212a/",
           "requirementsText": [
             "Quality: Silver only"
           ],
@@ -37741,7 +37554,7 @@
       "name": "Bronze Upgrade",
       "description": "Exchange Bronze items for rewards.",
       "imagePath": "2027/sbcs/4.png",
-      "endTime": "2035-08-20T17:00:00.884745Z",
+      "endTime": "2035-08-20T17:00:01.056184Z",
       "createdAt": "2026-09-15T20:13:25.982246Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -37762,7 +37575,7 @@
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
       "cost": 2200,
-      "costPc": 2200,
+      "costPc": 2600,
       "pool": null,
       "awards": [
         {
@@ -37802,9 +37615,9 @@
           "cheapestSolutionId": 7005178,
           "cheapestSolutionPrice": 2200,
           "cheapestSolutionUrl": "/27/squad-builder/74e598b8-1008-43d8-a883-b5349dffee2d/",
-          "cheapestSolutionPcId": 7023441,
-          "cheapestSolutionPricePc": 2200,
-          "cheapestSolutionPcUrl": "/27/squad-builder/2eb1dd1f-54c6-43c5-ba88-b64a676e86e8/",
+          "cheapestSolutionPcId": 7025086,
+          "cheapestSolutionPricePc": 2600,
+          "cheapestSolutionPcUrl": "/27/squad-builder/b50a3cba-a35f-42c3-8efd-39e2610cb6ac/",
           "requirementsText": [
             "Quality: Bronze only"
           ],
@@ -37873,7 +37686,7 @@
       "name": "League & Nation Advanced",
       "description": "Complete these Puzzle-based challenges to earn rewards.",
       "imagePath": "2027/sbcs/10.png",
-      "endTime": "2035-08-31T17:00:01.393495Z",
+      "endTime": "2035-08-31T17:00:00.729365Z",
       "createdAt": "2026-09-15T20:13:22.599384Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -37896,8 +37709,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
-      "cost": 19350,
-      "costPc": 20200,
+      "cost": 18200,
+      "costPc": 22200,
       "pool": null,
       "awards": [
         {
@@ -37956,9 +37769,9 @@
           "awardsIds": [
             24472
           ],
-          "cheapestSolutionId": 7024508,
-          "cheapestSolutionPrice": 7450,
-          "cheapestSolutionUrl": "/27/squad-builder/e4d8e089-8052-448d-8c25-de8363169d48/",
+          "cheapestSolutionId": 7026192,
+          "cheapestSolutionPrice": 7200,
+          "cheapestSolutionUrl": "/27/squad-builder/52f2860f-ae59-4565-8569-d31b27446583/",
           "cheapestSolutionPcId": 7021556,
           "cheapestSolutionPricePc": 7150,
           "cheapestSolutionPcUrl": "/27/squad-builder/d7dab39d-c8aa-48b5-b498-059e4822f87c/",
@@ -38073,12 +37886,12 @@
           "awardsIds": [
             24473
           ],
-          "cheapestSolutionId": 7024511,
-          "cheapestSolutionPrice": 5350,
-          "cheapestSolutionUrl": "/27/squad-builder/c04050e8-6daf-495b-8965-dc2ad6186260/",
-          "cheapestSolutionPcId": 7021839,
-          "cheapestSolutionPricePc": 5450,
-          "cheapestSolutionPcUrl": "/27/squad-builder/954d6713-b8de-46fb-8a02-448f1ee686ce/",
+          "cheapestSolutionId": 7026193,
+          "cheapestSolutionPrice": 4700,
+          "cheapestSolutionUrl": "/27/squad-builder/d03a67e1-83bf-4c06-a6d3-d7221fdff80c/",
+          "cheapestSolutionPcId": 7026147,
+          "cheapestSolutionPricePc": 7700,
+          "cheapestSolutionPcUrl": "/27/squad-builder/d3e340da-feab-4018-a877-9fa6ed8a697e/",
           "requirementsText": [
             "Leagues: Exactly 4",
             "Nations: Exactly 5",
@@ -38191,11 +38004,11 @@
             24474
           ],
           "cheapestSolutionId": 7024491,
-          "cheapestSolutionPrice": 6550,
+          "cheapestSolutionPrice": 6300,
           "cheapestSolutionUrl": "/27/squad-builder/96085c3f-4c19-4b37-81af-9dd52865441f/",
-          "cheapestSolutionPcId": 7023429,
-          "cheapestSolutionPricePc": 7600,
-          "cheapestSolutionPcUrl": "/27/squad-builder/a4429710-c6ed-4628-8719-91d9504f8c02/",
+          "cheapestSolutionPcId": 7026150,
+          "cheapestSolutionPricePc": 7350,
+          "cheapestSolutionPcUrl": "/27/squad-builder/adb3ebc4-4751-45f1-abf7-189153420168/",
           "requirementsText": [
             "Leagues: Exactly 5",
             "Nations: Exactly 6",
@@ -38409,7 +38222,7 @@
       "name": "Gold Re-Roll",
       "description": "Submit 1,250 Score to earn Rewards.",
       "imagePath": "2027/sbcs/9.png",
-      "endTime": "2035-08-20T17:00:00.859238Z",
+      "endTime": "2035-08-20T17:00:00.805184Z",
       "createdAt": "2026-09-15T20:13:19.292638Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -38541,7 +38354,7 @@
       "name": "Bronze and Silver Re-roll",
       "description": "Submit 500 Score to earn Rewards.",
       "imagePath": "2027/sbcs/8.png",
-      "endTime": "2035-08-20T17:00:00.843130Z",
+      "endTime": "2035-08-20T17:00:00.783989Z",
       "createdAt": "2026-09-15T20:13:16.191134Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -38561,7 +38374,7 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 500,
-      "cost": 2750,
+      "cost": 2605,
       "costPc": 2150,
       "pool": null,
       "awards": [
@@ -38600,7 +38413,7 @@
           "imagePath": "2027/sbcs/challenges/23.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 2750,
+          "cheapestSolutionPrice": 2605,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
           "cheapestSolutionPricePc": 2150,
@@ -38673,7 +38486,7 @@
       "name": "Intro to Streamlined SBCs",
       "description": "Submit any players from your collection to earn rewards",
       "imagePath": "2027/sbcs/7.png",
-      "endTime": "2035-08-20T17:00:00.821290Z",
+      "endTime": "2035-08-20T17:00:00.757449Z",
       "createdAt": "2026-09-15T20:13:11.895287Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -38697,7 +38510,7 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 1000,
-      "cost": 8250,
+      "cost": 8135,
       "costPc": 8250,
       "pool": null,
       "awards": [
@@ -38820,7 +38633,7 @@
             24465
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 1000,
+          "cheapestSolutionPrice": 885,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
           "cheapestSolutionPricePc": 1000,
@@ -39144,7 +38957,7 @@
       "name": "Intro to Upgrade SBCs",
       "description": "Complete these Upgrade-based challenges to earn rewards. ",
       "imagePath": "2027/sbcs/3.png",
-      "endTime": "2035-08-20T17:00:00.806501Z",
+      "endTime": "2035-08-20T17:00:00.498069Z",
       "createdAt": "2026-09-15T20:13:07.545947Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -39166,8 +38979,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
-      "cost": 13250,
-      "costPc": 15100,
+      "cost": 13150,
+      "costPc": 16700,
       "pool": null,
       "awards": [
         {
@@ -39209,9 +39022,9 @@
           "cheapestSolutionId": 7001645,
           "cheapestSolutionPrice": 2200,
           "cheapestSolutionUrl": "/27/squad-builder/16e92367-fa26-4c24-b75e-db263a3baffd/",
-          "cheapestSolutionPcId": 7024611,
+          "cheapestSolutionPcId": 7025873,
           "cheapestSolutionPricePc": 2200,
-          "cheapestSolutionPcUrl": "/27/squad-builder/90d6a363-6315-40eb-a892-a18fcc926a50/",
+          "cheapestSolutionPcUrl": "/27/squad-builder/20f25d7b-1b34-45d9-ae25-6af9de34eef6/",
           "requirementsText": [
             "Quality: Min. 11 Bronze players",
             "Team rating: Max. 64"
@@ -39279,12 +39092,12 @@
           "awardsIds": [
             24460
           ],
-          "cheapestSolutionId": 7024494,
-          "cheapestSolutionPrice": 3850,
-          "cheapestSolutionUrl": "/27/squad-builder/98a79795-aa17-4431-949c-1b6a23f83313/",
-          "cheapestSolutionPcId": 7024647,
-          "cheapestSolutionPricePc": 5650,
-          "cheapestSolutionPcUrl": "/27/squad-builder/6f0e3087-c215-4cd0-8ea1-a8da0de7e785/",
+          "cheapestSolutionId": 7026126,
+          "cheapestSolutionPrice": 3800,
+          "cheapestSolutionUrl": "/27/squad-builder/daf37256-4908-41ba-8dc3-0409c290fe81/",
+          "cheapestSolutionPcId": 7026257,
+          "cheapestSolutionPricePc": 7350,
+          "cheapestSolutionPcUrl": "/27/squad-builder/ed64933f-d18a-41ee-bd60-f1c416804b89/",
           "requirementsText": [
             "Quality: Min. 11 Silver players"
           ],
@@ -39341,12 +39154,12 @@
           "awardsIds": [
             24461
           ],
-          "cheapestSolutionId": 7024495,
-          "cheapestSolutionPrice": 7200,
-          "cheapestSolutionUrl": "/27/squad-builder/fb982098-bc0f-42f8-a7fb-037831887233/",
-          "cheapestSolutionPcId": 7024648,
-          "cheapestSolutionPricePc": 7250,
-          "cheapestSolutionPcUrl": "/27/squad-builder/8507ee59-a8a8-491a-94a4-b313187be3c0/",
+          "cheapestSolutionId": 7026127,
+          "cheapestSolutionPrice": 7150,
+          "cheapestSolutionUrl": "/27/squad-builder/d642e9c1-4e61-4f74-a57f-8c771e9033df/",
+          "cheapestSolutionPcId": 7026221,
+          "cheapestSolutionPricePc": 7150,
+          "cheapestSolutionPcUrl": "/27/squad-builder/b2c29788-b3b3-4216-bc04-b55797ae0607/",
           "requirementsText": [
             "Quality: Min. 11 Gold players",
             "Team rating: Max. 85",
@@ -39518,7 +39331,7 @@
       "name": "Intro to SBCs",
       "description": "Complete these OVR-based challenges to earn rewards. ",
       "imagePath": "2027/sbcs/1.png",
-      "endTime": "2035-08-20T17:00:00.753909Z",
+      "endTime": "2035-08-20T17:00:00.473928Z",
       "createdAt": "2026-09-15T20:13:01.726932Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -39541,8 +39354,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
-      "cost": 4700,
-      "costPc": 5950,
+      "cost": 4550,
+      "costPc": 6300,
       "pool": null,
       "awards": [
         {
@@ -39655,10 +39468,10 @@
             24455
           ],
           "cheapestSolutionId": 6863346,
-          "cheapestSolutionPrice": 850,
+          "cheapestSolutionPrice": 700,
           "cheapestSolutionUrl": "/27/squad-builder/afc78737-927c-441b-941d-a0dd05f503b2/",
           "cheapestSolutionPcId": 6970847,
-          "cheapestSolutionPricePc": 1350,
+          "cheapestSolutionPricePc": 1400,
           "cheapestSolutionPcUrl": "/27/squad-builder/aeee59f9-bf87-4884-8124-bb858b6b294f/",
           "requirementsText": [
             "Rating: Min. 2 players rated 65+",
@@ -39742,7 +39555,7 @@
           "cheapestSolutionPrice": 1050,
           "cheapestSolutionUrl": "/27/squad-builder/c184c8fa-39cf-4d66-a3f8-3973f932d9b9/",
           "cheapestSolutionPcId": 7008140,
-          "cheapestSolutionPricePc": 1800,
+          "cheapestSolutionPricePc": 2100,
           "cheapestSolutionPcUrl": "/27/squad-builder/84035d84-60b3-41fe-986a-0e7dad683803/",
           "requirementsText": [
             "Rating: Min. 3 players rated 65+",
@@ -39825,9 +39638,9 @@
           "cheapestSolutionId": 7005539,
           "cheapestSolutionPrice": 2600,
           "cheapestSolutionUrl": "/27/squad-builder/0f86c222-4246-4a8a-9fca-f08d2091530d/",
-          "cheapestSolutionPcId": 7024671,
+          "cheapestSolutionPcId": 7025104,
           "cheapestSolutionPricePc": 2600,
-          "cheapestSolutionPcUrl": "/27/squad-builder/7f783fa6-7585-4716-9d33-2116c9edc22e/",
+          "cheapestSolutionPcUrl": "/27/squad-builder/842e5c4f-79fc-46b6-bffd-783b0502ab32/",
           "requirementsText": [
             "Rating: Min. 4 players rated 75+",
             "Rating: Min. 4 players rated 84 or lower",
@@ -40011,5 +39824,5 @@
       "repeatRefreshIntervalText": null
     }
   ],
-  "fetchedAt": "2026-11-30T18:05:56.050Z"
+  "fetchedAt": "2026-12-01T01:06:21.326Z"
 }
