@@ -345,6 +345,35 @@ function readResolved() {
     if (special) console.log('SBC积分自愈：未拿到 sbcPoints 的特殊稀有度卡强制重抓详情', special, '条');
   }
 
+  // ---------- 详情六维对账自愈（2026-12-03）----------
+  // 上游详情接口偶发整面污染（如 DEF 六字段临时全 99），列表签名不变 ⇒ 增量管线看不见，
+  // 脏值一旦入库就永久滞留（ABA：上游恢复后终态与基线相同）。workflow 的 Reconcile 步骤
+  // 已提前比对 players_fc27 与 details_fc27 六维，把差值 >=2 的卡写进名单文件。
+  // 这里并入 changedIds ⇒ 走正常重抓详情+写库链路（带 _cb 绕开 fut.gg 边缘缓存脏值）。
+  // 名单缺失/损坏一律跳过（fail-open），不阻断抓取。
+  if (!fullFallback) {
+    try {
+      const recPath = path.resolve(__dirname, '..', 'cloud-data', `fc${VER}`, 'detail_reconcile.json');
+      const rec = JSON.parse(fs.readFileSync(recPath, 'utf8'));
+      const ids = Array.isArray(rec.ids) ? rec.ids.map(String) : [];
+      if (ids.length) {
+        const known = new Set(newIds.concat(changedIds).map(String));
+        let added = 0;
+        for (const it of listRes.items) {
+          const id = String(it.eaId);
+          if (ids.indexOf(id) !== -1 && !known.has(id)) {
+            changedIds.push(it.eaId);
+            known.add(id);
+            added++;
+          }
+        }
+        console.log('详情六维对账自愈：强制重抓', added, '条（名单', ids.length, '条，生成于', rec.generatedAt, '）');
+      }
+    } catch (e) {
+      console.log('详情六维对账：名单不可用，跳过（fail-open）', e.message);
+    }
+  }
+
   // R29k：full 也不再全抓 —— 未变的卡直接跳过详情（原先周日 19,860 条全抓 ≈42min）
   const targets = newIds.concat(changedIds);
 
@@ -361,7 +390,9 @@ function readResolved() {
     async function one(id) {
       for (let attempt = 0; attempt < 3; attempt++) {
         try {
-          const r = await fetch(`${DET}${id}/`, { headers: { Accept: 'application/json' } });
+          // 带随机 _cb 绕开 fut.gg 边缘缓存（2026-12-03）：无 _cb 时 CDN 会把异常值(如 DEF 全99)
+          // 缓存住，上游恢复后仍命中旧脏响应；实测带 _cb 立即返回正确值。
+          const r = await fetch(`${DET}${id}/?_cb=${Date.now()}_${id}_${Math.random().toString(36).slice(2)}`, { headers: { Accept: 'application/json' } });
           if (r.ok) return await r.json();
           if (r.status === 404) return { data: null };
           await sleep(500 * (attempt + 1));

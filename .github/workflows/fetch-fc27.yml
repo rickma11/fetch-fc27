@@ -259,6 +259,19 @@ jobs:
           TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
         run: node scripts/gen_static_lists.js 27
 
+      # 详情六维对账（2026-12-03）：抓详情前先比对 players_fc27 与 details_fc27 六维，
+      # 差值 >=2 的卡写入 detail_reconcile.json，由 fetch_ci.js 并入 changedIds 强制重抓。
+      # 解决「详情接口临时异常→列表签名不变→脏值永久滞留」的 ABA 问题（不依赖具体数值99）。
+      # continue-on-error：对账失败不阻断主抓取（fetch_ci.js 侧名单缺失也会 fail-open 跳过）。
+      - name: Reconcile detail faces (force re-scrape suspicious)
+        if: ${{ steps.mode.outputs.skip_fetch != 'true' && steps.mode.outputs.skip_db != 'true' }}
+        continue-on-error: true
+        env:
+          TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
+          TCB_SECRET_ID: ${{ secrets.TCB_SECRET_ID }}
+          TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
+        run: node scripts/detail_reconcile.js --ver 27
+
       - name: Fetch FC27 via real browser (bypass Cloudflare)
         # no-portrait-only 跳过整个抓取（直接基于云存储已有卡面建无像卡）
         if: ${{ steps.mode.outputs.skip_fetch != 'true' }}
