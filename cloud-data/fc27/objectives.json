@@ -1,21 +1,231 @@
 {
   "ver": 27,
-  "count": 46,
-  "fetchedAt": "2026-12-03T16:13:14.206Z",
+  "count": 47,
+  "fetchedAt": "2026-12-03T18:07:39.391Z",
   "groups": [
     {
-      "id": 2723,
-      "slug": "220-daily-objectives",
-      "name": "每日目标",
+      "id": 2728,
+      "slug": "218-weekly-rush-points",
+      "name": "每周 Rush 积分",
       "category": {
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
-      "description": "游玩并完成每 24 小时刷新一次的每日目标以获取赛季积分！",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
+      "description": "与队友联手完成 Rush 奖励目标，获取 Rush 积分和组合包奖励！所有奖励都不可交易。",
+      "startTime": "2026-12-03T18:00:00Z",
+      "endTime": "2026-12-10T17:59:59Z",
+      "tasksCount": 5,
+      "isNew": true,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "EVENT_TOKEN",
+          "name": "100 PL Barclaysmen Tokens",
+          "count": 1,
+          "eventToken": 100
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13690,
+          "name": "35000 个 Rush 积分",
+          "description": "在 Rush 中通过完成奖励目标获取 35000 个积分。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "60 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 60
+            }
+          ],
+          "nameEn": "35,000 Rush Points",
+          "descriptionEn": "Earn 35,000 points by completing bonuses in Rush."
+        },
+        {
+          "id": 13691,
+          "name": "25000 个 Rush 积分",
+          "description": "在 Rush 中通过完成奖励目标获取 25000 个积分。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "50 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 50
+            }
+          ],
+          "nameEn": "25,000 Rush Points",
+          "descriptionEn": "Earn 25,000 points by completing bonuses in Rush."
+        },
+        {
+          "id": 13692,
+          "name": "20000 个 Rush 积分",
+          "description": "在 Rush 中通过完成奖励目标获取 20000 个积分。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "40 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 40
+            }
+          ],
+          "nameEn": "20,000 Rush Points",
+          "descriptionEn": "Earn 20,000 points by completing bonuses in Rush."
+        },
+        {
+          "id": 13693,
+          "name": "10000 个 Rush 积分",
+          "description": "在 Rush 中通过完成奖励目标获取 10000 个积分。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "30 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 30
+            }
+          ],
+          "nameEn": "10,000 Rush Points",
+          "descriptionEn": "Earn 10,000 points by completing bonuses in Rush."
+        },
+        {
+          "id": 13694,
+          "name": "2500 个 Rush 积分",
+          "description": "在 Rush 中通过完成奖励目标获取 2500 个积分。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "20 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 20
+            }
+          ],
+          "nameEn": "2,500 Rush Points",
+          "descriptionEn": "Earn 2,500 points by completing bonuses in Rush."
+        }
+      ],
+      "nameEn": "Weekly Rush Points",
+      "descriptionEn": "Complete Rush Bonuses alongside your teammates to earn Rush Points and pack rewards! All rewards are untradeable."
+    },
+    {
+      "id": 2729,
+      "slug": "269-daily-fixings",
+      "name": "每日配菜",
+      "category": {
+        "slug": "campaigns",
+        "name": "Campaigns"
+      },
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
+      "description": "完成这些目标以获取奖励。所有奖励都不可交易。",
+      "startTime": "2026-12-03T18:00:00Z",
+      "endTime": "2026-12-10T17:59:59Z",
+      "tasksCount": 4,
+      "isNew": true,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "PACK",
+          "name": "10X 78+ Gold Players Pack",
+          "count": 1,
+          "pack": {
+            "name": "10x 78+ Gold Players Pack",
+            "description": "Contains 10 Gold Player Items, rated 78 or higher. Does not include TOTW or campaign items."
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13695,
+          "name": "踢 10 场",
+          "description": "进行 10 场 Rush、Rivals、冠军赛、实时赛事或难度不低于半职业的 Squad Battles 比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "10X 75-82 Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "10x 75-82 Gold Players Pack",
+                "description": "Contains 10 Gold Player Items, rated 75-82. Does not include TOTW or campaign items."
+              }
+            }
+          ],
+          "nameEn": "Play 10",
+          "descriptionEn": "Play 10 matches in Squad Battles on min. Semi-Pro difficulty (or Rush/Rivals/Champions/Live Events)."
+        },
+        {
+          "id": 13696,
+          "name": "参加 7 场比赛",
+          "description": "进行 7 场 Rush、Rivals、冠军赛、实时赛事或难度不低于半职业的 Squad Battles 比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "10X 75-82 Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "10x 75-82 Gold Players Pack",
+                "description": "Contains 10 Gold Player Items, rated 75-82. Does not include TOTW or campaign items."
+              }
+            }
+          ],
+          "nameEn": "Play 7",
+          "descriptionEn": "Play 7 matches in Squad Battles on min. Semi-Pro difficulty (or Rush/Rivals/Champions/Live Events)."
+        },
+        {
+          "id": 13697,
+          "name": "踢 5 场",
+          "description": "进行 5 场 Rush、Rivals、冠军赛、实时赛事或难度不低于半职业的 Squad Battles 比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "5X 75-82 Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "5x 75-82 Gold Players Pack",
+                "description": "Contains 5 Gold Player Items, rated 75-82. Does not include TOTW or campaign items."
+              }
+            }
+          ],
+          "nameEn": "Play 5",
+          "descriptionEn": "Play 5 matches in Squad Battles on min. Semi-Pro difficulty (or Rush/Rivals/Champions/Live Events)."
+        },
+        {
+          "id": 13698,
+          "name": "参加 3 场比赛",
+          "description": "进行 3 场 Rush、Rivals、冠军赛、实时赛事或难度不低于半职业的 Squad Battles 比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "5X 75-82 Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "5x 75-82 Gold Players Pack",
+                "description": "Contains 5 Gold Player Items, rated 75-82. Does not include TOTW or campaign items."
+              }
+            }
+          ],
+          "nameEn": "Play 3",
+          "descriptionEn": "Play 3 matches in Squad Battles on min. Semi-Pro difficulty (or Rush/Rivals/Champions/Live Events)."
+        }
+      ],
+      "nameEn": "Daily Fixings",
+      "descriptionEn": "Complete these objectives to earn rewards. All rewards are untradeable."
+    },
+    {
+      "id": 2724,
+      "slug": "227-weekly-objectives",
+      "name": "每周目标",
+      "category": {
+        "slug": "seasonal",
+        "name": "Seasonal"
+      },
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
+      "description": "完成每周目标以获取赛季积分！",
       "startTime": "2026-12-03T08:00:00Z",
       "endTime": "2026-12-10T17:59:59Z",
-      "tasksCount": 2,
+      "tasksCount": 5,
       "isNew": true,
       "isExpired": false,
       "isPermanent": false,
@@ -23,45 +233,183 @@
       "awards": [
         {
           "type": "XP",
-          "name": "10 SP",
+          "name": "250 SP",
           "count": 1,
-          "xp": 10
+          "xp": 250
         }
       ],
       "objectives": [
         {
-          "id": 13672,
-          "name": "踢 1 场",
-          "description": "参加 1 场任意 FUT 游戏模式比赛。",
+          "id": 13674,
+          "name": "攻入 10 球",
+          "description": "在任意 FUT 游戏模式中使用曼联球员（英超）打进 10 球。",
           "awards": [
             {
               "type": "XP",
-              "name": "10 SP",
+              "name": "50 SP",
               "count": 1,
-              "xp": 10
+              "xp": 50
             }
           ],
-          "nameEn": "Play 1",
-          "descriptionEn": "Play 1 match in any FUT game mode."
+          "nameEn": "Score 10",
+          "descriptionEn": "Score 10 goals in any FUT game mode using a player from Manchester United (Premier League)."
         },
         {
-          "id": 13673,
-          "name": "成功破门",
-          "description": "在任意 FUT 游戏模式中攻入 2 球。",
+          "id": 13675,
+          "name": "赢 10 场",
+          "description": "赢得 10 场 Rivals、冠军赛、实时赛事、Rush 或难度不低于半职业的 Squad Battles 比赛。",
           "awards": [
             {
               "type": "XP",
-              "name": "10 SP",
+              "name": "50 SP",
               "count": 1,
-              "xp": 10
+              "xp": 50
             }
           ],
-          "nameEn": "Scoring Success",
-          "descriptionEn": "Score 2 goals in any FUT game mode."
+          "nameEn": "Win 10",
+          "descriptionEn": "Win 10 matches in Squad Battles on min. Semi-Pro difficulty (or Rivals/Champions/Live Events/Rush)."
+        },
+        {
+          "id": 13676,
+          "name": "踢 10 场",
+          "description": "参加 10 场 Rush、Rivals 或任意难度的 Squad Battles 比赛。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "50 SP",
+              "count": 1,
+              "xp": 50
+            }
+          ],
+          "nameEn": "Play 10",
+          "descriptionEn": "Play 10 matches in Squad Battles on any difficulty (or Rush/Rivals)."
+        },
+        {
+          "id": 13677,
+          "name": "购买 10 名球员",
+          "description": "使用“立即购买”从转会市场中购买 10 件球员物品。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "50 SP",
+              "count": 1,
+              "xp": 50
+            }
+          ],
+          "nameEn": "Buy 10",
+          "descriptionEn": "Buy 10 Player Items using Buy Now in the Transfer Market."
+        },
+        {
+          "id": 13678,
+          "name": "挂牌出售 10 名球员",
+          "description": "在转会市场上挂牌出售 10 名球员。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "50 SP",
+              "count": 1,
+              "xp": 50
+            }
+          ],
+          "nameEn": "List 10",
+          "descriptionEn": "List 10 player items in the Transfer Market."
         }
       ],
-      "nameEn": "Daily Objectives",
-      "descriptionEn": "Play, complete and earn SP from daily objective every 24 hours!"
+      "nameEn": "Weekly Objectives",
+      "descriptionEn": "Complete Weekly Objectives to earn SP!"
+    },
+    {
+      "id": 2726,
+      "slug": "264-london-blues",
+      "name": "伦敦蓝军",
+      "category": {
+        "slug": "seasonal",
+        "name": "Seasonal"
+      },
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
+      "description": "庆祝切尔西在时代之初的统治地位，获取专属奖励！所有奖励均不可交易。",
+      "startTime": "2026-12-03T08:00:00Z",
+      "endTime": "2027-01-14T07:59:59Z",
+      "tasksCount": 3,
+      "isNew": true,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "PLAYER_ITEM",
+          "name": "Frank Lampard (Loan)",
+          "count": 1,
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/ja/27-83891551.5fd152b751632df86a39c8d51de7825132a570b57bd87f3f094b701b7c1e7195.webp",
+          "playerItem": {
+            "name": "Frank Lampard",
+            "eaId": 83891551,
+            "rating": 0,
+            "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-83891551.1f841c8edc28b0f30f10b78a7fe67ac03dc62f196deb83decbe9ecc3c1ad9804.webp"
+          }
+        },
+        {
+          "type": "EVENT_TOKEN",
+          "name": "300 PL Barclaysmen Tokens",
+          "count": 1,
+          "eventToken": 300
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13682,
+          "name": "年度最佳球员",
+          "description": "在英超 Barclaysmen 实时赛事中使用英格兰球员以直塞球助攻至少 2 个进球。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "100 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 100
+            }
+          ],
+          "descriptionEn": "Assist at least 2 goals in the PL Barclaysmen Live Event with a through ball using a player from England.",
+          "nameEn": "POTY"
+        },
+        {
+          "id": 13683,
+          "name": "冠军",
+          "description": "在英超 Barclaysmen 实时赛事中完成 10 场比赛，首发 11 人中需包含至少 1 名切尔西男足球员。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "100 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 100
+            },
+            {
+              "type": "ITEM",
+              "name": "Badge",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/ut-placeholder.png"
+            }
+          ],
+          "nameEn": "Champions",
+          "descriptionEn": "Play 10 matches in the PL Barclaysmen Live Event with min. 1 Men’s Chelsea player in your starting 11."
+        },
+        {
+          "id": 13684,
+          "name": "金靴奖",
+          "description": "在英超 Barclaysmen 实时赛事中使用法国球员打进 5 球。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "100 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 100
+            }
+          ],
+          "nameEn": "Golden Boot",
+          "descriptionEn": "Score 5 goals in the PL Barclaysmen Live Event with a player from France."
+        }
+      ],
+      "nameEn": "London Blues",
+      "descriptionEn": "Celebrate Chelsea's dominance at the start of the era and earn exclusive rewards! All rewards are untradable."
     },
     {
       "id": 2727,
@@ -71,7 +419,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "在英超 Barclaysmen 实时赛事中赚取积分。排名越高，在 1 月 14 日目标组结束时获得的奖励就越好！所有奖励均不可交易。",
       "startTime": "2026-12-03T08:00:00Z",
       "endTime": "2027-01-14T07:59:59Z",
@@ -80,7 +428,23 @@
       "isExpired": false,
       "isPermanent": false,
       "isLocked": false,
-      "awards": [],
+      "awards": [
+        {
+          "type": "EVENT_TOKEN",
+          "name": "250 PL Barclaysmen Tokens",
+          "count": 1,
+          "eventToken": 250
+        },
+        {
+          "type": "PACK",
+          "name": "4X 85+ Gold Players Pack",
+          "count": 1,
+          "pack": {
+            "name": "4x 85+ Gold Players Pack",
+            "description": "Contains 4 Gold Player Items, rated 85 or higher."
+          }
+        }
+      ],
       "objectives": [
         {
           "id": 13685,
@@ -185,204 +549,6 @@
       "descriptionEn": "Earn points in the PL Barclaysmen Live Event. The higher you rank, the better your reward will be when the Objective Group ends on January 14th! All rewards are untradable."
     },
     {
-      "id": 2726,
-      "slug": "264-london-blues",
-      "name": "伦敦蓝军",
-      "category": {
-        "slug": "seasonal",
-        "name": "Seasonal"
-      },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
-      "description": "庆祝切尔西在时代之初的统治地位，获取专属奖励！所有奖励均不可交易。",
-      "startTime": "2026-12-03T08:00:00Z",
-      "endTime": "2027-01-14T07:59:59Z",
-      "tasksCount": 3,
-      "isNew": true,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "PLAYER_ITEM",
-          "name": "Frank Lampard (Loan)",
-          "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/ja/27-83891551.5fd152b751632df86a39c8d51de7825132a570b57bd87f3f094b701b7c1e7195.webp",
-          "playerItem": {
-            "name": "Frank Lampard",
-            "eaId": 83891551,
-            "rating": 0,
-            "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-83891551.1f841c8edc28b0f30f10b78a7fe67ac03dc62f196deb83decbe9ecc3c1ad9804.webp"
-          }
-        },
-        {
-          "type": "EVENT_TOKEN",
-          "name": "300 PL Barclaysmen Tokens",
-          "count": 1,
-          "eventToken": 300
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13682,
-          "name": "年度最佳球员",
-          "description": "在英超 Barclaysmen 实时赛事中使用英格兰球员以直塞球助攻至少 2 个进球。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "100 PL Barclaysmen Tokens",
-              "count": 1,
-              "eventToken": 100
-            }
-          ],
-          "descriptionEn": "Assist at least 2 goals in the PL Barclaysmen Live Event with a through ball using a player from England.",
-          "nameEn": "POTY"
-        },
-        {
-          "id": 13683,
-          "name": "冠军",
-          "description": "在英超 Barclaysmen 实时赛事中完成 10 场比赛，首发 11 人中需包含至少 1 名切尔西男足球员。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "100 PL Barclaysmen Tokens",
-              "count": 1,
-              "eventToken": 100
-            },
-            {
-              "type": "ITEM",
-              "name": "Badge",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/ut-placeholder.png"
-            }
-          ],
-          "nameEn": "Champions",
-          "descriptionEn": "Play 10 matches in the PL Barclaysmen Live Event with min. 1 Men’s Chelsea player in your starting 11."
-        },
-        {
-          "id": 13684,
-          "name": "金靴奖",
-          "description": "在英超 Barclaysmen 实时赛事中使用法国球员打进 5 球。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "100 PL Barclaysmen Tokens",
-              "count": 1,
-              "eventToken": 100
-            }
-          ],
-          "nameEn": "Golden Boot",
-          "descriptionEn": "Score 5 goals in the PL Barclaysmen Live Event with a player from France."
-        }
-      ],
-      "nameEn": "London Blues",
-      "descriptionEn": "Celebrate Chelsea's dominance at the start of the era and earn exclusive rewards! All rewards are untradable."
-    },
-    {
-      "id": 2724,
-      "slug": "227-weekly-objectives",
-      "name": "每周目标",
-      "category": {
-        "slug": "seasonal",
-        "name": "Seasonal"
-      },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
-      "description": "完成每周目标以获取赛季积分！",
-      "startTime": "2026-12-03T08:00:00Z",
-      "endTime": "2026-12-10T17:59:59Z",
-      "tasksCount": 5,
-      "isNew": true,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "XP",
-          "name": "250 SP",
-          "count": 1,
-          "xp": 250
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13674,
-          "name": "攻入 10 球",
-          "description": "在任意 FUT 游戏模式中使用曼联球员（英超）打进 10 球。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "50 SP",
-              "count": 1,
-              "xp": 50
-            }
-          ],
-          "nameEn": "Score 10",
-          "descriptionEn": "Score 10 goals in any FUT game mode using a player from Manchester United (Premier League)."
-        },
-        {
-          "id": 13675,
-          "name": "赢 10 场",
-          "description": "赢得 10 场 Rivals、冠军赛、实时赛事、Rush 或难度不低于半职业的 Squad Battles 比赛。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "50 SP",
-              "count": 1,
-              "xp": 50
-            }
-          ],
-          "nameEn": "Win 10",
-          "descriptionEn": "Win 10 matches in Squad Battles on min. Semi-Pro difficulty (or Rivals/Champions/Live Events/Rush)."
-        },
-        {
-          "id": 13676,
-          "name": "踢 10 场",
-          "description": "参加 10 场 Rush、Rivals 或任意难度的 Squad Battles 比赛。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "50 SP",
-              "count": 1,
-              "xp": 50
-            }
-          ],
-          "nameEn": "Play 10",
-          "descriptionEn": "Play 10 matches in Squad Battles on any difficulty (or Rush/Rivals)."
-        },
-        {
-          "id": 13677,
-          "name": "购买 10 名球员",
-          "description": "使用“立即购买”从转会市场中购买 10 件球员物品。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "50 SP",
-              "count": 1,
-              "xp": 50
-            }
-          ],
-          "nameEn": "Buy 10",
-          "descriptionEn": "Buy 10 Player Items using Buy Now in the Transfer Market."
-        },
-        {
-          "id": 13678,
-          "name": "挂牌出售 10 名球员",
-          "description": "在转会市场上挂牌出售 10 名球员。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "50 SP",
-              "count": 1,
-              "xp": 50
-            }
-          ],
-          "nameEn": "List 10",
-          "descriptionEn": "List 10 player items in the Transfer Market."
-        }
-      ],
-      "nameEn": "Weekly Objectives",
-      "descriptionEn": "Complete Weekly Objectives to earn SP!"
-    },
-    {
       "id": 2725,
       "slug": "246-welcome-to-premier-league-barclaysmen",
       "name": "欢迎来到英超 Barclaysmen",
@@ -390,7 +556,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "欢迎来到英超 Barclaysmen！完成此目标以获取奖励。所有奖励都不可交易。",
       "startTime": "2026-12-03T08:00:00Z",
       "endTime": "2027-01-14T07:59:59Z",
@@ -464,6 +630,66 @@
       "descriptionEn": "Welcome to Premier League Barclaysmen! Complete this objective to earn rewards. All rewards are untradeable."
     },
     {
+      "id": 2723,
+      "slug": "220-daily-objectives",
+      "name": "每日目标",
+      "category": {
+        "slug": "seasonal",
+        "name": "Seasonal"
+      },
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
+      "description": "游玩并完成每 24 小时刷新一次的每日目标以获取赛季积分！",
+      "startTime": "2026-12-03T08:00:00Z",
+      "endTime": "2026-12-10T17:59:59Z",
+      "tasksCount": 2,
+      "isNew": true,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "XP",
+          "name": "10 SP",
+          "count": 1,
+          "xp": 10
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13672,
+          "name": "踢 1 场",
+          "description": "参加 1 场任意 FUT 游戏模式比赛。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "10 SP",
+              "count": 1,
+              "xp": 10
+            }
+          ],
+          "nameEn": "Play 1",
+          "descriptionEn": "Play 1 match in any FUT game mode."
+        },
+        {
+          "id": 13673,
+          "name": "成功破门",
+          "description": "在任意 FUT 游戏模式中攻入 2 球。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "10 SP",
+              "count": 1,
+              "xp": 10
+            }
+          ],
+          "nameEn": "Scoring Success",
+          "descriptionEn": "Score 2 goals in any FUT game mode."
+        }
+      ],
+      "nameEn": "Daily Objectives",
+      "descriptionEn": "Play, complete and earn SP from daily objective every 24 hours!"
+    },
+    {
       "id": 2722,
       "slug": "240-thunderstruck-mystery-ball",
       "name": "雷霆出击神秘球",
@@ -471,12 +697,12 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "参加雷霆出击神秘球赛事以获取雷霆出击代币！",
       "startTime": "2026-12-02T18:00:00Z",
       "endTime": "2026-12-04T17:59:59Z",
       "tasksCount": 2,
-      "isNew": true,
+      "isNew": false,
       "isExpired": false,
       "isPermanent": false,
       "isLocked": false,
@@ -531,7 +757,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "完成此目标以获取英格兰足球超级联赛 Barclaysmen 时代主场球衣！所有奖励都不可交易。",
       "startTime": "2026-12-01T18:00:00Z",
       "endTime": "2026-12-31T17:59:59Z",
@@ -579,7 +805,7 @@
         "slug": "fc-pro",
         "name": "FC Pro"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "在 Twitch/EASPORTSFC 或 YouTube/EASPORTSFCPRO 上收看 FC Pro 公开赛直播，感受激情并获取观赛奖励！所有奖励都不可交易。",
       "startTime": "2026-11-28T18:00:00Z",
       "endTime": "2026-12-08T17:59:59Z",
@@ -677,6 +903,51 @@
       "descriptionEn": "Join in on the action of the FC Pro Open Broadcast at Twitch/EASPORTSFC or YouTube/EASPORTSFCPRO to earn your viewership rewards! All rewards are untradeable."
     },
     {
+      "id": 2712,
+      "slug": "202-ultimate-weekly-play-objective-week-3",
+      "name": "终极每周参赛目标第 3 周",
+      "category": {
+        "slug": "campaigns",
+        "name": "Campaigns"
+      },
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
+      "description": "在任意 FUT 游戏模式中进行比赛，推进“终极每周参赛达成者”进度。",
+      "startTime": "2026-11-27T18:00:00Z",
+      "endTime": "2026-12-04T17:59:59Z",
+      "tasksCount": 1,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "ITEM",
+          "name": "Shadow",
+          "count": 1,
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003113.png"
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13644,
+          "name": "踢 2 场",
+          "description": "参加 2 场任意游戏模式比赛。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "Hunter",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003111.png"
+            }
+          ],
+          "nameEn": "Play 2",
+          "descriptionEn": "Play 2 matches in any game mode."
+        }
+      ],
+      "nameEn": "Ultimate Weekly Play Objective Week 3",
+      "descriptionEn": "Play matches in any FUT game mode to make progress in the Ultimate Weekly Play Completionist."
+    },
+    {
       "id": 2713,
       "slug": "245-thunder-storm",
       "name": "雷霆风暴",
@@ -684,7 +955,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "为雷霆出击引爆全场！完成 5 项挑战中的 3 项以获取奖励。所有奖励都不可交易。",
       "startTime": "2026-11-27T18:00:00Z",
       "endTime": "2026-12-04T17:59:59Z",
@@ -806,51 +1077,6 @@
       "descriptionEn": "Bring the boom for Thunderstruck! Complete 3 of the 5 available challenges to earn your reward. All rewards are untradeable."
     },
     {
-      "id": 2712,
-      "slug": "202-ultimate-weekly-play-objective-week-3",
-      "name": "终极每周参赛目标第 3 周",
-      "category": {
-        "slug": "campaigns",
-        "name": "Campaigns"
-      },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
-      "description": "在任意 FUT 游戏模式中进行比赛，推进“终极每周参赛达成者”进度。",
-      "startTime": "2026-11-27T18:00:00Z",
-      "endTime": "2026-12-04T17:59:59Z",
-      "tasksCount": 1,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "ITEM",
-          "name": "Shadow",
-          "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003113.png"
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13644,
-          "name": "踢 2 场",
-          "description": "参加 2 场任意游戏模式比赛。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "Hunter",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003111.png"
-            }
-          ],
-          "nameEn": "Play 2",
-          "descriptionEn": "Play 2 matches in any game mode."
-        }
-      ],
-      "nameEn": "Ultimate Weekly Play Objective Week 3",
-      "descriptionEn": "Play matches in any FUT game mode to make progress in the Ultimate Weekly Play Completionist."
-    },
-    {
       "id": 2711,
       "slug": "252-storm-supplies",
       "name": "风暴补给",
@@ -858,7 +1084,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "完成目标以获取组合包，为风暴做好准备，强化您的阵容以迎接后续内容。所有奖励都不可交易。",
       "startTime": "2026-11-27T14:00:00Z",
       "endTime": "2026-12-04T17:59:59Z",
@@ -1008,7 +1234,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "完成雷霆出击实时赛事完美主义者以获取雷霆出击代币！",
       "startTime": "2026-11-26T18:00:00Z",
       "endTime": "2026-12-04T17:59:59Z",
@@ -1091,129 +1317,6 @@
       "descriptionEn": "Complete the Thunderstruck Live Event Completionist to earn Thunderstruck Tokens!"
     },
     {
-      "id": 2705,
-      "slug": "153-weekly-rush-points",
-      "name": "每周 Rush 积分",
-      "category": {
-        "slug": "seasonal",
-        "name": "Seasonal"
-      },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
-      "description": "与队友联手完成 Rush 奖励目标，获取 Rush 积分和组合包奖励！所有奖励都不可交易。",
-      "startTime": "2026-11-24T18:00:00Z",
-      "endTime": "2026-12-03T17:59:59Z",
-      "tasksCount": 5,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "PACK",
-          "name": "2X 84+ Gold Players Pack",
-          "count": 1,
-          "pack": {
-            "name": "2x 84+ Gold Players Pack",
-            "description": "Contains 2 Gold Player Items, rated 84 or higher."
-          }
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13619,
-          "name": "35000 个 Rush 积分",
-          "description": "在 Rush 中通过完成奖励目标获取 35000 个积分。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "83+ Gold Player Pack",
-              "count": 1,
-              "pack": {
-                "name": "83+ Gold Player Pack",
-                "description": "Contains 1 Gold Player Item, rated 83 or higher."
-              }
-            }
-          ],
-          "nameEn": "35,000 Rush Points",
-          "descriptionEn": "Earn 35,000 points by completing bonuses in Rush."
-        },
-        {
-          "id": 13620,
-          "name": "25000 个 Rush 积分",
-          "description": "在 Rush 中通过完成奖励目标获取 25000 个积分。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "2X 82+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "2x 82+ Gold Players Pack",
-                "description": "Contains 2 Gold Player Items, rated 82 or higher."
-              }
-            }
-          ],
-          "nameEn": "25,000 Rush Points",
-          "descriptionEn": "Earn 25,000 points by completing bonuses in Rush."
-        },
-        {
-          "id": 13621,
-          "name": "20000 个 Rush 积分",
-          "description": "在 Rush 中通过完成奖励目标获取 20000 个积分。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "2X 80+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "2x 80+ Gold Players Pack",
-                "description": "Contains 2 Gold Player Items, rated 80 or higher."
-              }
-            }
-          ],
-          "nameEn": "20,000 Rush Points",
-          "descriptionEn": "Earn 20,000 points by completing bonuses in Rush."
-        },
-        {
-          "id": 13622,
-          "name": "10000 个 Rush 积分",
-          "description": "在 Rush 中通过完成奖励目标获取 10000 个积分。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "3X 78+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "3x 78+ Gold Players Pack",
-                "description": "Contains 3 Gold Player Items, rated 78 or higher."
-              }
-            }
-          ],
-          "nameEn": "10,000 Rush Points",
-          "descriptionEn": "Earn 10,000 points by completing bonuses in Rush."
-        },
-        {
-          "id": 13623,
-          "name": "2500 个 Rush 积分",
-          "description": "在 Rush 中通过完成奖励目标获取 2500 个积分。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "3X 77+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "3x 77+ Gold Players Pack",
-                "description": "Contains 3 Gold Player Items, rated 77 or higher."
-              }
-            }
-          ],
-          "nameEn": "2,500 Rush Points",
-          "descriptionEn": "Earn 2,500 points by completing bonuses in Rush."
-        }
-      ],
-      "nameEn": "Weekly Rush Points",
-      "descriptionEn": "Complete Rush Bonuses alongside your teammates to earn Rush Points and pack rewards! All rewards are untradeable."
-    },
-    {
       "id": 2704,
       "slug": "198-fc-pro-teams",
       "name": "FC Pro 战队",
@@ -1221,7 +1324,7 @@
         "slug": "fc-pro",
         "name": "FC Pro"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "通过完成目标收集 FC Pro 战队队徽和球衣。所有奖励都不可交易。",
       "startTime": "2026-11-23T18:00:00Z",
       "endTime": "2027-09-30T17:59:59Z",
@@ -1547,7 +1650,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "完成雷霆出击每日参赛目标以获取奖励！所有奖励都不可交易。",
       "startTime": "2026-11-20T18:00:00Z",
       "endTime": "2026-12-04T17:59:59Z",
@@ -1718,7 +1821,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "在任意 Football Ultimate Team 游戏模式中完成 3 项目标中的 1 项，即可每 24 小时获取奖励！所有奖励都不可交易。",
       "startTime": "2026-11-20T18:00:00Z",
       "endTime": "2026-12-04T17:59:59Z",
@@ -1793,7 +1896,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "稳定发挥就是您的制胜武器。按照自己的节奏征服追风者，一路完成各项挑战，解锁一系列专为助力阵容更上一层楼而设计的特殊奖励。所有奖励均不可交易。",
       "startTime": "2026-11-20T18:00:00Z",
       "endTime": "2026-12-04T17:59:59Z",
@@ -1946,7 +2049,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "完成每日登录升级 SBC 完美主义者以获取额外奖励！所有奖励都不可交易。",
       "startTime": "2026-11-20T18:00:00Z",
       "endTime": "2026-12-04T18:00:00Z",
@@ -2120,7 +2223,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "在FUT 名人堂：觉醒收藏馆藏集中取得进展，获取专属装饰物品奖励！",
       "startTime": "2026-11-13T18:00:00Z",
       "endTime": "2026-12-11T17:59:59Z",
@@ -2231,7 +2334,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "完成终极每周参赛完美主义者以获取额外奖励！所有奖励都不可交易。",
       "startTime": "2026-11-13T18:00:00Z",
       "endTime": "2026-12-11T17:59:59Z",
@@ -2332,7 +2435,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "了解收藏馆的基本玩法！为藏集评级并完成藏集，达到 S 级，并在探索收藏馆各项内容的过程中逐步提升收藏馆等级。所有奖励均不可交易。",
       "startTime": "2026-09-25T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -2455,7 +2558,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "完成此目标并从下列阵容基础球员物品中选择 1 件获取：Miley（英超）、Moi Gómez（EA SPORTS 西甲）、Banzuzi（德甲）或 Danois（法甲）。所有奖励均不可交易。",
       "startTime": "2026-09-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -2499,7 +2602,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "完成以 AFC 里士满及其经理 Ted Lasso 为主题的挑战，获取专属奖励！所有奖励均不可交易。",
       "startTime": "2026-09-11T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -2637,7 +2740,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "终极技术考验在 Division Rivals 中等待着您。与对手一决高下并夺取胜利。",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -2722,7 +2825,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "挑战已然开启。踏上 Squad Battles 赛场，一路过关斩将。",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -2815,7 +2918,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "熟悉实时赛事比赛。",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -2894,7 +2997,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "运筹帷幄，成为转会市场大师！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -2977,93 +3080,6 @@
       "descriptionEn": "Wheel and deal your way to Transfer Market Mastery!"
     },
     {
-      "id": 2585,
-      "slug": "53-rivals-mastery",
-      "name": "Rivals 大师",
-      "category": {
-        "slug": "mastery",
-        "name": "Mastery"
-      },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
-      "description": "击败您的 Rivals 对手，证明自己才是史上最佳！",
-      "startTime": "2026-08-17T17:00:00Z",
-      "endTime": "2031-10-01T16:59:59Z",
-      "tasksCount": 3,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "PACK",
-          "name": "Large Gold Players Pack",
-          "count": 1,
-          "pack": {
-            "name": "Large Gold Players Pack",
-            "description": "Includes 12 Gold Player Items, with 2 guaranteed to be rated 82 or higher."
-          }
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13089,
-          "name": "赢 100 场",
-          "description": "赢得 100 场 Rivals 比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "Giant Gold Pack",
-              "count": 1,
-              "pack": {
-                "name": "Giant Gold Pack",
-                "description": "Contains 30 Gold Items, including at least 10 Player Items with 1 guaranteed to be 82+ and 4 guaranteed to be 75-82."
-              }
-            }
-          ],
-          "nameEn": "Win 100",
-          "descriptionEn": "Win 100 Rivals matches."
-        },
-        {
-          "id": 13090,
-          "name": "赢 50 场",
-          "description": "赢得 50 场 Rivals 比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "10X 78+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "10x 78+ Gold Players Pack",
-                "description": "Contains 10 Gold Player Items, rated 78 or higher."
-              }
-            }
-          ],
-          "nameEn": "Win 50",
-          "descriptionEn": "Win 50 Rivals matches."
-        },
-        {
-          "id": 13091,
-          "name": "赢 25 场",
-          "description": "赢得 25 场 Rivals 比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "Large Gold Pack",
-              "count": 1,
-              "pack": {
-                "name": "Large Gold Pack",
-                "description": "Contains 12 gold items, including at least 3 player items, with 2 guaranteed to be 75-82."
-              }
-            }
-          ],
-          "nameEn": "Win 25",
-          "descriptionEn": "Win 25 Rivals matches."
-        }
-      ],
-      "nameEn": "Rivals Mastery",
-      "descriptionEn": "Beat your Rivals to prove you are the G.O.A.T!"
-    },
-    {
       "id": 2568,
       "slug": "45-draft-milestone",
       "name": "Draft 里程碑",
@@ -3071,7 +3087,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "游玩 Draft 模式，开辟辉煌之路！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3160,7 +3176,7 @@
         "slug": "foundations",
         "name": "Foundations"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "PVE Live Events offer a new way to play. Compete, earn and upgrade your way to the top. All rewards are untradeable.",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3295,6 +3311,101 @@
       ]
     },
     {
+      "id": 2569,
+      "slug": "46-co-op-milestone",
+      "name": "合作模式里程碑",
+      "category": {
+        "slug": "milestones",
+        "name": "Milestones"
+      },
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
+      "description": "与好友组队，开始合作模式之旅！",
+      "startTime": "2026-08-17T17:00:00Z",
+      "endTime": "2031-10-01T16:59:59Z",
+      "tasksCount": 3,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "COINS",
+          "name": "5,000 Coins",
+          "count": 1,
+          "coins": 5000
+        },
+        {
+          "type": "PACK",
+          "name": "80+ Gold Player Pack",
+          "count": 1,
+          "pack": {
+            "name": "80+ Gold Player Pack",
+            "description": "Contains 1 Gold Player Item, rated 80 or higher."
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13029,
+          "name": "踢 50 场",
+          "description": "参加 50 场合作模式比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "75+ Gold Player Pack",
+              "count": 1,
+              "pack": {
+                "name": "75+ Gold Player Pack",
+                "description": "Contains 1 Gold Player Item, rated 75 or higher."
+              }
+            },
+            {
+              "type": "PACK",
+              "name": "X2 Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "x2 Players Pack",
+                "description": "Includes 2 Player Items."
+              }
+            }
+          ],
+          "nameEn": "Play 50",
+          "descriptionEn": "Play 50 Co-Op matches."
+        },
+        {
+          "id": 13030,
+          "name": "踢 10 场",
+          "description": "参加 10 场合作模式比赛。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "1 Of 2 78+ Gold Player Pick",
+              "count": 1
+            }
+          ],
+          "nameEn": "Play 10",
+          "descriptionEn": "Play 10 Co-Op matches."
+        },
+        {
+          "id": 13031,
+          "name": "踢 5 场",
+          "description": "参加 5 场合作模式比赛。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "Coin Boost",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004066.png"
+            }
+          ],
+          "nameEn": "Play 5",
+          "descriptionEn": "Play 5 Co-Op matches."
+        }
+      ],
+      "nameEn": "Co-Op Milestone",
+      "descriptionEn": "Team up with Friends to embark on the Co-op journey!"
+    },
+    {
       "id": 2570,
       "slug": "50-rush-milestone",
       "name": "Rush 里程碑",
@@ -3302,7 +3413,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "组队并与其他玩家一同完成 Rush 奖励目标，力争在 Rush 中称王称霸！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3437,7 +3548,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "完成时刻挑战以获取星星，展现您的足球统治力！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3527,7 +3638,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "构建您自己的道路，成为阵容创建大师！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3610,7 +3721,7 @@
         "slug": "foundations",
         "name": "Foundations"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "Prove your worth by completing each of the Foundation Objectives groups to earn big rewards. All rewards are untradeable.",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3717,7 +3828,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "舞台已经搭好！向所有人证明您有实力成为黄金史上最佳！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3807,7 +3918,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "提升您的收藏馆评分，达到新等级并获取奖励，打造终极俱乐部展览！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3914,7 +4025,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "使用一手球员（通过组合包、目标和 SBC 获得）组建一支阵容并达成这些里程碑！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4004,7 +4115,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "积累进球和助攻，成为进球/助攻大师！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4175,7 +4286,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "构建您自己的道路，成为阵容创建大师！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4274,7 +4385,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "运筹帷幄，成为转会市场大师！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4433,7 +4544,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "参加实时赛事比赛，感受胜利喜悦！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4520,7 +4631,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "持续奋战一整年，证明自己是 Squad Battles 专家！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4600,6 +4711,93 @@
       "descriptionEn": "Keep battling over the year to prove you are a Squad Battles Master!"
     },
     {
+      "id": 2585,
+      "slug": "53-rivals-mastery",
+      "name": "Rivals 大师",
+      "category": {
+        "slug": "mastery",
+        "name": "Mastery"
+      },
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
+      "description": "击败您的 Rivals 对手，证明自己才是史上最佳！",
+      "startTime": "2026-08-17T17:00:00Z",
+      "endTime": "2031-10-01T16:59:59Z",
+      "tasksCount": 3,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "PACK",
+          "name": "Large Gold Players Pack",
+          "count": 1,
+          "pack": {
+            "name": "Large Gold Players Pack",
+            "description": "Includes 12 Gold Player Items, with 2 guaranteed to be rated 82 or higher."
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13089,
+          "name": "赢 100 场",
+          "description": "赢得 100 场 Rivals 比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "Giant Gold Pack",
+              "count": 1,
+              "pack": {
+                "name": "Giant Gold Pack",
+                "description": "Contains 30 Gold Items, including at least 10 Player Items with 1 guaranteed to be 82+ and 4 guaranteed to be 75-82."
+              }
+            }
+          ],
+          "nameEn": "Win 100",
+          "descriptionEn": "Win 100 Rivals matches."
+        },
+        {
+          "id": 13090,
+          "name": "赢 50 场",
+          "description": "赢得 50 场 Rivals 比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "10X 78+ Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "10x 78+ Gold Players Pack",
+                "description": "Contains 10 Gold Player Items, rated 78 or higher."
+              }
+            }
+          ],
+          "nameEn": "Win 50",
+          "descriptionEn": "Win 50 Rivals matches."
+        },
+        {
+          "id": 13091,
+          "name": "赢 25 场",
+          "description": "赢得 25 场 Rivals 比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "Large Gold Pack",
+              "count": 1,
+              "pack": {
+                "name": "Large Gold Pack",
+                "description": "Contains 12 gold items, including at least 3 player items, with 2 guaranteed to be 75-82."
+              }
+            }
+          ],
+          "nameEn": "Win 25",
+          "descriptionEn": "Win 25 Rivals matches."
+        }
+      ],
+      "nameEn": "Rivals Mastery",
+      "descriptionEn": "Beat your Rivals to prove you are the G.O.A.T!"
+    },
+    {
       "id": 2586,
       "slug": "52-champions-mastery",
       "name": "冠军赛大师",
@@ -4607,7 +4805,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "舞台已经搭好！向所有人证明您有实力成为黄金史上最佳！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4712,7 +4910,7 @@
         "slug": "foundations",
         "name": "Foundations"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "All good clubs need polishing on and off the pitch. Complete these maintenance objectives to earn rewards. All rewards are untradeable.",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4861,7 +5059,7 @@
         "slug": "foundations",
         "name": "Foundations"
       },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
+      "_fetchedAt": "2026-12-03T18:07:39.391Z",
       "description": "Complete these Squad Building Challenges to earn rewards and improve your squad. All rewards are untradeable.",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4956,101 +5154,6 @@
           "descriptionEn": "Complete the \"Intro to Streamlined SBCs\" Squad Building Challenge group."
         }
       ]
-    },
-    {
-      "id": 2569,
-      "slug": "46-co-op-milestone",
-      "name": "合作模式里程碑",
-      "category": {
-        "slug": "milestones",
-        "name": "Milestones"
-      },
-      "_fetchedAt": "2026-12-03T16:13:14.206Z",
-      "description": "与好友组队，开始合作模式之旅！",
-      "startTime": "2026-08-17T17:00:00Z",
-      "endTime": "2031-10-01T16:59:59Z",
-      "tasksCount": 3,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "COINS",
-          "name": "5,000 Coins",
-          "count": 1,
-          "coins": 5000
-        },
-        {
-          "type": "PACK",
-          "name": "80+ Gold Player Pack",
-          "count": 1,
-          "pack": {
-            "name": "80+ Gold Player Pack",
-            "description": "Contains 1 Gold Player Item, rated 80 or higher."
-          }
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13029,
-          "name": "踢 50 场",
-          "description": "参加 50 场合作模式比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "75+ Gold Player Pack",
-              "count": 1,
-              "pack": {
-                "name": "75+ Gold Player Pack",
-                "description": "Contains 1 Gold Player Item, rated 75 or higher."
-              }
-            },
-            {
-              "type": "PACK",
-              "name": "X2 Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "x2 Players Pack",
-                "description": "Includes 2 Player Items."
-              }
-            }
-          ],
-          "nameEn": "Play 50",
-          "descriptionEn": "Play 50 Co-Op matches."
-        },
-        {
-          "id": 13030,
-          "name": "踢 10 场",
-          "description": "参加 10 场合作模式比赛。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "1 Of 2 78+ Gold Player Pick",
-              "count": 1
-            }
-          ],
-          "nameEn": "Play 10",
-          "descriptionEn": "Play 10 Co-Op matches."
-        },
-        {
-          "id": 13031,
-          "name": "踢 5 场",
-          "description": "参加 5 场合作模式比赛。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "Coin Boost",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004066.png"
-            }
-          ],
-          "nameEn": "Play 5",
-          "descriptionEn": "Play 5 Co-Op matches."
-        }
-      ],
-      "nameEn": "Co-Op Milestone",
-      "descriptionEn": "Team up with Friends to embark on the Co-op journey!"
     }
   ]
 }
