@@ -1,7 +1,8 @@
 // FC27 任务（Objectives）抓取 + 精简 → 本地静态产物 cloud-data/fc27/objectives.json
 //
 // 数据源：fut.gg 公开 API /api/fut/objectives/{ver}/groups?page=N（无需登录、无鉴权）。
-//   信封：{ currentPage, next, totalPages, data:[group] }；page 从 1 起，totalPages 已知。
+//   信封：{ currentPage, next, totalPages, data:[group], labels? }；page 从 1 起，totalPages 已知。
+//   2026-12-03：带 Accept-Language: zh-CN 抓，响应 labels 即 fut.gg 官方简中（组名/组介绍/任务名/任务描述）。
 // 抓取走 curl 子进程（node fetch 不读代理，fut.gg 按出口 IP 拦机房；CI 直连、本机走 FUTGG_PROXY）。
 //
 // 产出供 gen_static_lists.js 作为 objectives 本地源，与其余列表（sbc/evo）统一发布到云存储。
@@ -16,6 +17,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFile } = require('child_process');
+const futggZh = require('./futgg_zh_labels.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const VER = Number(process.argv[2] || process.env.FC_VER || 27);
@@ -33,11 +35,13 @@ function proxyArgs() {
 }
 
 // curl 子进程抓 JSON，带退避重试（fut.gg 偶发抖动）
-function curlJSON(url, tries) {
+function curlJSON(url, tries, withZh) {
   tries = tries || 4;
   return new Promise(function (resolve, reject) {
     function attempt(n) {
-      const args = ['-sL', '--compressed', '--max-time', '60', '-A', UA].concat(proxyArgs(), [url]);
+      const args = ['-sL', '--compressed', '--max-time', '60', '-A', UA]
+        .concat(withZh ? ['-H', 'Accept-Language: zh-CN,zh;q=0.9'] : [])
+        .concat(proxyArgs(), [url]);
       execFile('curl', args, { maxBuffer: 64 * 1024 * 1024, encoding: 'utf8' }, function (err, stdout) {
         if (err) {
           if (n < tries) return setTimeout(function () { attempt(n + 1); }, 1000 * n);
@@ -84,15 +88,18 @@ function parseIndexSlugs(html) {
   return out;
 }
 
+// 2026-12-03：带 Accept-Language 抓，逐页合并响应里的 labels（fut.gg 官方简中标签）
 async function fetchAll() {
-  const first = await curlJSON(BASE + '?page=1');
+  const first = await curlJSON(BASE + '?page=1', 4, true);
   const pages = Number(first.totalPages) || 1;
   let all = Array.isArray(first.data) ? first.data : [];
+  const labels = Object.assign({}, first.labels || {});
   for (let p = 2; p <= pages; p++) {
-    const r = await curlJSON(BASE + '?page=' + p);
+    const r = await curlJSON(BASE + '?page=' + p, 4, true);
     all = all.concat(Array.isArray(r.data) ? r.data : []);
+    Object.assign(labels, r.labels || {});
   }
-  return all;
+  return { groups: all, labels: labels, lang: first.labelsLanguage || '' };
 }
 
 // 单条奖励精简：只保留端上展示所需；结构化字段便于端上渲染图标
@@ -117,7 +124,7 @@ function slimAward(a) {
 }
 
 function slimGroup(g, fetchedAt) {
-  return {
+  const out = {
     id: g.id,
     slug: g.slug,
     name: g.name,
@@ -132,21 +139,54 @@ function slimGroup(g, fetchedAt) {
     isPermanent: !!g.isPermanent,
     isLocked: !!g.isLocked,
     awards: (g.awards || []).map(slimAward).filter(Boolean),
-    objectives: (g.objectives || []).map(function (o) {
-      return {
-        id: o.id,
-        name: o.name,
-        description: o.description || '',
-        awards: (o.awards || []).map(slimAward).filter(Boolean)
-      };
-    })
+    objectives: []
   };
+  // 英文原文留档（fut.gg 官方中文 / LLM 机翻命中时写入，便于审计与回退）
+  if (g.nameEn) out.nameEn = g.nameEn;
+  if (g.descriptionEn) out.descriptionEn = g.descriptionEn;
+  out.objectives = (g.objectives || []).map(function (o) {
+    const t = {
+      id: o.id,
+      name: o.name,
+      description: o.description || '',
+      awards: (o.awards || []).map(slimAward).filter(Boolean)
+    };
+    if (o.nameEn) t.nameEn = o.nameEn;
+    if (o.descriptionEn) t.descriptionEn = o.descriptionEn;
+    return t;
+  });
+  return out;
+}
+
+// fut.gg 官方简中（2026-12-03）：按 eaId 精确命中，且标签里的英文必须与当前英文原文一致才应用，
+// 防止 fut.gg 文案变更导致硬套错译。命中后原文存 nameEn/descriptionEn；未命中保留英文交给后续翻译链。
+// 译名优先级：fut.gg 官方中文 > 现有 LLM/机翻（用户 2026-12-03 确认）。
+function applyFutggZh(raw, labels) {
+  const c = { groupName: 0, groupDesc: 0, taskName: 0, taskDesc: 0 };
+  (raw || []).forEach(function (g) {
+    if (!g) return;
+    const gid = g.eaId != null ? g.eaId : g.id;
+    let zh = futggZh.lookup(labels, 'objectiveGroup', gid, g.name);
+    if (zh) { g.nameEn = g.nameEn || g.name; g.name = zh; c.groupName++; }
+    zh = futggZh.lookup(labels, 'objectiveGroupDescription', gid, g.description);
+    if (zh) { g.descriptionEn = g.descriptionEn || g.description; g.description = zh; c.groupDesc++; }
+    (g.objectives || []).forEach(function (o) {
+      const oid = o.eaId != null ? o.eaId : o.id;
+      let t = futggZh.lookup(labels, 'objective', oid, o.name);
+      if (t) { o.nameEn = o.nameEn || o.name; o.name = t; c.taskName++; }
+      t = futggZh.lookup(labels, 'objectiveDescription', oid, o.description);
+      if (t) { o.descriptionEn = o.descriptionEn || o.description; o.description = t; c.taskDesc++; }
+    });
+  });
+  return c;
 }
 
 async function run() {
   console.log('[gen_objectives] 抓取 FC' + VER + ' objectives groups ...');
-  const raw = await fetchAll();
+  const fetched = await fetchAll();
+  const raw = fetched.groups;
   console.log('  原始 group 数:', raw.length);
+  console.log('  fut.gg 官方中文标签: ' + Object.keys(fetched.labels).length + ' 条（lang=' + (fetched.lang || '?') + '）');
   if (!raw.length) { console.error('未抓到任何 group，终止'); process.exit(4); }
 
   // ① 去重：fut.gg 分页重叠（同 id 会出现在相邻两页）→ 按 id 保留首次，避免重复计数/重复卡片
@@ -174,7 +214,8 @@ async function run() {
     for (let i = 0; i < missing.length; i++) {
       const s = missing[i].slug;
       try {
-        const r = await curlJSON(BASE + '/' + s, 3);
+        const r = await curlJSON(BASE + '/' + s, 3, true);
+        if (r && r.labels) Object.assign(fetched.labels, r.labels);
         const g = r && (r.data || r);
         if (g && g.id && g.name) {
           uniq.push(g);
@@ -193,6 +234,11 @@ async function run() {
   }
   console.log('  最终 group 数: ' + uniq.length + '（其中补全 ' + filled + ' 条）');
 
+  // fut.gg 官方简中优先（组介绍 description 也用中文，用户 2026-12-03 选 A）
+  const zhStat = applyFutggZh(uniq, fetched.labels);
+  console.log('  fut.gg 官方中文命中: 组名 ' + zhStat.groupName + ' | 组介绍 ' + zhStat.groupDesc +
+    ' | 任务名 ' + zhStat.taskName + ' | 任务描述 ' + zhStat.taskDesc);
+
   const fetchedAt = new Date().toISOString();   // 批次抓取时间：注入每条 group._fetchedAt（供端上「数据更新于」取 max）
   const groups = uniq.map(function (g) { return slimGroup(g, fetchedAt); }).filter(Boolean);
   // 默认按 startTime 倒序（从新到旧）；无 startTime 的排末尾
@@ -202,9 +248,9 @@ async function run() {
     return tb - ta;
   });
 
-  // 翻译条件标题+正文（2026-10-31 方案①+②双链）：name/description 直接中译（nameEn/descriptionEn 留原文），
-  // 组介绍 group.description 不翻（用户要求保持英文）。增量缓存：命中绝不重翻 ⇒ 译文永不漂移；
-  // LLM(DeepSeek→Qwen) 全挂落机翻，再挂保留英文（零回归）。LLM_API_KEY 缺失时 LLM 跳过、仅剩机翻兜底。
+  // 翻译条件标题+正文（2026-12-03 起）：fut.gg 官方中文已在上一步写入 name/description（含组介绍），
+  // 未命中的条目才走原翻译链（2026-10-31 方案①+②双链：增量缓存 → LLM → 机翻，全挂保留英文）。
+  // nameEn/descriptionEn 留原文供审计。缓存命中绝不重翻 ⇒ 译文永不漂移。
   try {
     const tr = require('./translate_objectives.js');
     const stat = await tr.translateGroups(groups, { ver: VER });
@@ -237,4 +283,4 @@ if (require.main === module) {
   run().catch(function (e) { console.error('失败:', e); process.exit(1); });
 }
 
-module.exports = { slimGroup: slimGroup, slimAward: slimAward, fetchAll: fetchAll, BASE: BASE };
+module.exports = { slimGroup: slimGroup, slimAward: slimAward, fetchAll: fetchAll, applyFutggZh: applyFutggZh, BASE: BASE };

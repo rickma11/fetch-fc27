@@ -19,6 +19,8 @@
 //     ＝ miniapp-dictionaries.json#{TAC,PLAYER_REVIEW,TLIB}，沿用云函数里的白名单/开关解析
 //   · tags（代币/活动角标等标签文案，值即最终完整文案）＝ miniapp-dictionaries.json#TAG
 //     （2026-11-27：端上三处文案函数 TAG 优先、硬编码兜底，改 Gitee 即热刷不用发版）
+//   · fut.gg 官方简体中文（2026-12-03）＝ futgg_zh_labels.js 抓全局 labels + objectives/SBC 接口中文头；
+//     仅补 Gitee 缺口（basic.map / evolutions.map 已有键一律不动）：SBC/任务/进化描述进 basic，进化名进 evolutions
 //
 // 校验闸门（与云函数一致，防把词典写坏）：basic<10 / evolutions<10 / names 四类合计<50 ⇒ 本次拒绝发布（保留上次好文件）。
 // 幂等：内容哈希未变 ⇒ 跳过上传（不浪费存储操作、不 bump forceVersion）。
@@ -277,6 +279,32 @@ async function latestRawUrl(url) {
   }
 }
 
+// ---------- fut.gg 官方简体中文补缺（2026-12-03）----------
+// Gitee 优先、fut.gg 补缺：basic.map / evolutions.map 已有的键一律不动，保留运营手工译名
+// （例：Claim and Contain 保留 Gitee「夺球与协防」，不被 fut.gg「抢断与遏制」覆盖）。
+// 任一源失败只警告不抛错：本次词典退回纯 Gitee 口径，不影响正常发布。
+async function mergeFutggZh(basic, evoMap) {
+  let fetched, maps;
+  try {
+    const z = require('./futgg_zh_labels.js');
+    fetched = await z.fetchAll(VER);
+    maps = z.toDictMaps(fetched);
+  } catch (e) {
+    console.warn('[gen_dict_static] fut.gg 中文标签不可用，跳过补缺（Gitee 词典照常发布）: ' + ((e && e.message) || e));
+    return null;
+  }
+  let nb = 0, ne = 0;
+  Object.keys(maps.basic).forEach(function (k) { if (!(k in basic)) { basic[k] = maps.basic[k]; nb++; } });
+  Object.keys(maps.evolutions).forEach(function (k) { if (!(k in evoMap)) { evoMap[k] = maps.evolutions[k]; ne++; } });
+  const st = fetched.stats || {};
+  console.log('[gen_dict_static] fut.gg 官方中文补缺: basic +' + nb + ' / evolutions +' + ne +
+    '（全局 ' + (st.global || 0) + '，任务 ' + (st.objLabels || 0) + '，SBC ' + (st.sbcLabels || 0) + '；Gitee 已有词条不动）');
+  const errs = ['globalError', 'objError', 'sbcError'].filter(function (k) { return st[k]; })
+    .map(function (k) { return k + '=' + st[k]; });
+  if (errs.length) console.warn('[gen_dict_static] fut.gg 部分源失败: ' + errs.join(' | '));
+  return { basicAdded: nb, evoAdded: ne, stats: st };
+}
+
 // ---------- 组装词典（返回合并对象，含六段）----------
 async function buildDict() {
   let srcText, miniappText, evoText;
@@ -339,6 +367,10 @@ async function buildDict() {
   const evoMap = extractEvolutions(evoText);
   const evoSource = extractEvoSourceMap(evoText);
   const evolutions = { map: evoMap, sourceMap: evoSource, count: Object.keys(evoMap).length };
+  // fut.gg 补缺：Gitee 已有键不动；--from-local 是确定性夹具模式，不走网络
+  if (LOCAL_DIR) console.log('[gen_dict_static] --from-local：跳过 fut.gg 补缺');
+  else await mergeFutggZh(basic, evoMap);
+  evolutions.count = Object.keys(evoMap).length;
 
   // ④ tac（阵型战术推荐文章链接，白名单校验）
   const tacRaw = String((extractCategory(miniappJson, 'TAC')[TAC_KEY]) || '').trim();
