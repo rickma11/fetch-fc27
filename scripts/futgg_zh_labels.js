@@ -149,4 +149,20 @@ function toDictMaps(fetched) {
   return { basic: basic, evolutions: evolutions, stats: stats };
 }
 
-module.exports = { fetchAll: fetchAll, lookup: lookup, toDictMaps: toDictMaps, curlJSON: curlJSON };
+// 奖励名对照（2026-12-04）：从全局标签表提取 pack.* / item.* 的「英文奖励名 → 中文」，
+// 供 gen_dict_static.js 的 AWARDS 段补缺。种子表已在 Gitee miniapp-dictionaries.json#AWARDS，
+// 合并时 Gitee 已有键不动、这里只补新出现的奖励名（Gitee 优先、fut.gg 补缺，同 12-03 口径）。
+function toAwardsMap(fetched) {
+  fetched = fetched || {};
+  const awards = {};
+  const stats = {};
+  ['pack', 'item'].forEach(function (prefix) {
+    const m = en2zh(fetched.global, prefix);
+    stats[prefix] = Object.keys(m).length;
+    Object.keys(m).forEach(function (k) { if (!(k in awards)) awards[k] = m[k]; });
+  });
+  stats.total = Object.keys(awards).length;
+  return { awards: awards, stats: stats };
+}
+
+module.exports = { fetchAll: fetchAll, lookup: lookup, toDictMaps: toDictMaps, toAwardsMap: toAwardsMap, curlJSON: curlJSON };

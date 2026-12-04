@@ -21,6 +21,8 @@
 //     （2026-11-27：端上三处文案函数 TAG 优先、硬编码兜底，改 Gitee 即热刷不用发版）
 //   · fut.gg 官方简体中文（2026-12-03）＝ futgg_zh_labels.js 抓全局 labels + objectives/SBC 接口中文头；
 //     仅补 Gitee 缺口（basic.map / evolutions.map 已有键一律不动）：SBC/任务/进化描述进 basic，进化名进 evolutions
+//   · rewards（2026-12-04）＝ Gitee miniapp-dictionaries.json#AWARDS（全量奖励名种子表，940 条）
+//     ＋ fut.gg 全局 pack.*/item.* 补缺（端上 awardZh 优先查这里，回落 basic 词典）
 //
 // 校验闸门（与云函数一致，防把词典写坏）：basic<10 / evolutions<10 / names 四类合计<50 ⇒ 本次拒绝发布（保留上次好文件）。
 // 幂等：内容哈希未变 ⇒ 跳过上传（不浪费存储操作、不 bump forceVersion）。
@@ -283,26 +285,32 @@ async function latestRawUrl(url) {
 // Gitee 优先、fut.gg 补缺：basic.map / evolutions.map 已有的键一律不动，保留运营手工译名
 // （例：Claim and Contain 保留 Gitee「夺球与协防」，不被 fut.gg「抢断与遏制」覆盖）。
 // 任一源失败只警告不抛错：本次词典退回纯 Gitee 口径，不影响正常发布。
-async function mergeFutggZh(basic, evoMap) {
-  let fetched, maps;
+async function mergeFutggZh(basic, evoMap, awardsMap) {
+  let fetched, maps, awardsMaps;
   try {
     const z = require('./futgg_zh_labels.js');
     fetched = await z.fetchAll(VER);
     maps = z.toDictMaps(fetched);
+    awardsMaps = z.toAwardsMap(fetched);
   } catch (e) {
     console.warn('[gen_dict_static] fut.gg 中文标签不可用，跳过补缺（Gitee 词典照常发布）: ' + ((e && e.message) || e));
     return null;
   }
-  let nb = 0, ne = 0;
+  let nb = 0, ne = 0, na = 0;
   Object.keys(maps.basic).forEach(function (k) { if (!(k in basic)) { basic[k] = maps.basic[k]; nb++; } });
   Object.keys(maps.evolutions).forEach(function (k) { if (!(k in evoMap)) { evoMap[k] = maps.evolutions[k]; ne++; } });
+  if (awardsMap) {
+    Object.keys(awardsMaps.awards).forEach(function (k) { if (!(k in awardsMap)) { awardsMap[k] = awardsMaps.awards[k]; na++; } });
+  }
   const st = fetched.stats || {};
-  console.log('[gen_dict_static] fut.gg 官方中文补缺: basic +' + nb + ' / evolutions +' + ne +
-    '（全局 ' + (st.global || 0) + '，任务 ' + (st.objLabels || 0) + '，SBC ' + (st.sbcLabels || 0) + '；Gitee 已有词条不动）');
+  const ast = awardsMaps.stats || {};
+  console.log('[gen_dict_static] fut.gg 官方中文补缺: basic +' + nb + ' / evolutions +' + ne + ' / awards +' + na +
+    '（全局 ' + (st.global || 0) + '，任务 ' + (st.objLabels || 0) + '，SBC ' + (st.sbcLabels || 0) +
+    '，pack ' + (ast.pack || 0) + '，item ' + (ast.item || 0) + '；Gitee 已有词条不动）');
   const errs = ['globalError', 'objError', 'sbcError'].filter(function (k) { return st[k]; })
     .map(function (k) { return k + '=' + st[k]; });
   if (errs.length) console.warn('[gen_dict_static] fut.gg 部分源失败: ' + errs.join(' | '));
-  return { basicAdded: nb, evoAdded: ne, stats: st };
+  return { basicAdded: nb, evoAdded: ne, awardsAdded: na, stats: st };
 }
 
 // ---------- 组装词典（返回合并对象，含六段）----------
@@ -367,10 +375,14 @@ async function buildDict() {
   const evoMap = extractEvolutions(evoText);
   const evoSource = extractEvoSourceMap(evoText);
   const evolutions = { map: evoMap, sourceMap: evoSource, count: Object.keys(evoMap).length };
-  // fut.gg 补缺：Gitee 已有键不动；--from-local 是确定性夹具模式，不走网络
+  // ⑦b awards（全量奖励名 英文→中文）：Gitee miniapp-dictionaries.json#AWARDS 为种子真源，
+  //    与 basic/evolutions 同口径在模块加载时抽取；fut.gg 全局 pack.*/item.* 只补 Gitee 缺口。
+  //    ⚠️ 与 basic 分开存储：奖励名是独立业务分类，改它不碰稀有度/短语译名；端上 awardZh 优先查本段。
+  const awardsMap = extractCategory(miniappJson, 'AWARDS');
   if (LOCAL_DIR) console.log('[gen_dict_static] --from-local：跳过 fut.gg 补缺');
-  else await mergeFutggZh(basic, evoMap);
+  else await mergeFutggZh(basic, evoMap, awardsMap);
   evolutions.count = Object.keys(evoMap).length;
+  const awards = { map: awardsMap, count: Object.keys(awardsMap).length };
 
   // ④ tac（阵型战术推荐文章链接，白名单校验）
   const tacRaw = String((extractCategory(miniappJson, 'TAC')[TAC_KEY]) || '').trim();
@@ -448,6 +460,7 @@ async function buildDict() {
     player_review: player_review,
     fcut: fcut,
     tags: tags,
+    awards: awards,
     tlib: tlib
   };
   return dict;
@@ -458,7 +471,7 @@ function contentSig(dict) {
   const pick = {
     basic: dict.basic, names: dict.names, evolutions: dict.evolutions,
     tac: dict.tac, player_review: dict.player_review, fcut: dict.fcut,
-    tags: dict.tags, tlib: dict.tlib
+    tags: dict.tags, awards: dict.awards, tlib: dict.tlib
   };
   return crypto.createHash('md5').update(JSON.stringify(pick)).digest('hex');
 }
@@ -512,7 +525,7 @@ async function publishDict(app, dict) {
     console.log('[gen_dict_static] --no-upload：已组装 dict（' + (jsonStr.length / 1024).toFixed(1) + 'KB），未写云');
     console.log('  basic=' + Object.keys(dict.basic.map).length +
       ' names(league/club/nation)=' + dict.names.counts.league + '/' + dict.names.counts.club + '/' + dict.names.counts.nation +
-      ' evo=' + dict.evolutions.count +
+      ' evo=' + dict.evolutions.count + ' awards=' + (dict.awards && dict.awards.count || 0) +
       ' tac.enabled=' + dict.tac.enabled + ' player_review=' + dict.player_review.count + ' fcut=' + dict.fcut.count +
       ' tags=' + Object.keys(dict.tags || {}).length + ' tlib.on=' + dict.tlib.on);
     return { skipped: true, sig: sig };
