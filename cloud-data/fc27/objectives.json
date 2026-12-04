@@ -1,8 +1,311 @@
 {
   "ver": 27,
-  "count": 47,
-  "fetchedAt": "2026-12-04T17:09:52.363Z",
+  "count": 41,
+  "fetchedAt": "2026-12-04T18:07:43.746Z",
   "groups": [
+    {
+      "id": 2730,
+      "slug": "203-ultimate-weekly-play-objective-week-4",
+      "name": "终极每周参赛目标第 4 周",
+      "category": {
+        "slug": "campaigns",
+        "name": "Campaigns"
+      },
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "在任意 FUT 游戏模式中进行比赛，推进“终极每周参赛达成者”进度。",
+      "startTime": "2026-12-04T18:00:00Z",
+      "endTime": "2026-12-11T17:59:59Z",
+      "tasksCount": 1,
+      "isNew": true,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "ITEM",
+          "name": "Shadow",
+          "count": 1,
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003113.png"
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13699,
+          "name": "踢 2 场",
+          "description": "参加 2 场任意游戏模式比赛。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "Hunter",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003111.png"
+            }
+          ],
+          "nameEn": "Play 2",
+          "descriptionEn": "Play 2 matches in any game mode."
+        }
+      ],
+      "nameEn": "Ultimate Weekly Play Objective Week 4",
+      "descriptionEn": "Play matches in any FUT game mode to make progress in the Ultimate Weekly Play Completionist."
+    },
+    {
+      "id": 2732,
+      "slug": "273-play-3",
+      "name": "参加 3 场比赛",
+      "category": {
+        "slug": "campaigns",
+        "name": "Campaigns"
+      },
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "完成这些目标以获取奖励。所有奖励都不可交易。",
+      "startTime": "2026-12-04T18:00:00Z",
+      "endTime": "2027-01-14T07:59:59Z",
+      "tasksCount": 1,
+      "isNew": true,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "PACK",
+          "name": "4X 85+ Gold Players Pack",
+          "count": 1,
+          "pack": {
+            "name": "4x 85+ Gold Players Pack",
+            "description": "Contains 4 Gold Player Items, rated 85 or higher."
+          }
+        },
+        {
+          "type": "EVENT_TOKEN",
+          "name": "250 PL Barclaysmen Tokens",
+          "count": 1,
+          "eventToken": 250
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13710,
+          "name": "参加 3 场比赛",
+          "description": "参加 3 场任意 FUT 游戏模式比赛。",
+          "awards": [
+            {
+              "type": "COINS",
+              "name": "100 Coins",
+              "count": 1,
+              "coins": 100
+            }
+          ],
+          "nameEn": "Play 3",
+          "descriptionEn": "Play 3 matches in any FUT game mode."
+        }
+      ],
+      "nameEn": "Play 3",
+      "descriptionEn": "Complete these objectives to earn rewards. All rewards are untradeable."
+    },
+    {
+      "id": 2731,
+      "slug": "247-ultimate-gauntlet-5",
+      "name": "终极试炼 5",
+      "category": {
+        "slug": "campaigns",
+        "name": "Campaigns"
+      },
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "挑战终极试炼 5，完成 10 项挑战中的 8 项以获取专属奖励！所有奖励均不可交易。",
+      "startTime": "2026-12-04T18:00:00Z",
+      "endTime": "2026-12-11T17:59:59Z",
+      "tasksCount": 10,
+      "isNew": true,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "EVENT_TOKEN",
+          "name": "250 PL Barclaysmen Tokens",
+          "count": 1,
+          "eventToken": 250
+        },
+        {
+          "type": "PACK",
+          "name": "4X 85+ Gold Players Pack",
+          "count": 1,
+          "pack": {
+            "name": "4x 85+ Gold Players Pack",
+            "description": "Contains 4 Gold Player Items, rated 85 or higher."
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13700,
+          "name": "在 14 场比赛中进球",
+          "description": "在 14 场终极试炼 5 比赛中每场各打进至少 1 球。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "4X 82+ Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "4x 82+ Gold Players Pack",
+                "description": "Contains 4 Gold Player Items, rated 82 or higher."
+              }
+            }
+          ],
+          "nameEn": "Score in 14",
+          "descriptionEn": "Score at least 1 goal in 14 separate matches in the Ultimate Gauntlet 5."
+        },
+        {
+          "id": 13701,
+          "name": "在 10 场比赛中进球",
+          "description": "在 10 场终极试炼 5 比赛中每场各打进至少 1 球。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "4X 82+ Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "4x 82+ Gold Players Pack",
+                "description": "Contains 4 Gold Player Items, rated 82 or higher."
+              }
+            }
+          ],
+          "nameEn": "Score in 10",
+          "descriptionEn": "Score at least 1 goal in 10 separate matches in the Ultimate Gauntlet 5."
+        },
+        {
+          "id": 13702,
+          "name": "双重完美",
+          "description": "两次在单个终极试炼 5 轮次中赢下全部 3 场比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "4X 84+ Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "4x 84+ Gold Players Pack",
+                "description": "Contains 4 Gold Player Items, rated 84 or higher."
+              }
+            }
+          ],
+          "nameEn": "Double Perfect",
+          "descriptionEn": "Win all 3 matches in a single Ultimate Gauntlet 5 round, twice."
+        },
+        {
+          "id": 13703,
+          "name": "完美轮次",
+          "description": "在单个终极试炼 5 轮次中赢下全部 3 场比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "4X 83+ Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "4x 83+ Gold Players Pack",
+                "description": "Contains 4 Gold Player Items, rated 83 or higher."
+              }
+            }
+          ],
+          "nameEn": "Perfect Round",
+          "descriptionEn": "Win all 3 matches in a single Ultimate Gauntlet 5 round."
+        },
+        {
+          "id": 13704,
+          "name": "好事成双",
+          "description": "两次在单个终极试炼 5 轮次中赢下至少 2 场比赛。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "130 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 130
+            }
+          ],
+          "nameEn": "A Pair of Doubles",
+          "descriptionEn": "Win at least 2 matches in a single Ultimate Gauntlet 5 round, twice."
+        },
+        {
+          "id": 13705,
+          "name": "双重胜利",
+          "description": "在单个终极试炼 5 轮次中赢下至少 2 场比赛。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "100 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 100
+            }
+          ],
+          "nameEn": "Doubles",
+          "descriptionEn": "Win at least 2 matches in a single Ultimate Gauntlet 5 round."
+        },
+        {
+          "id": 13706,
+          "name": "赢 3 场",
+          "description": "在终极试炼 5 中赢下 3 场比赛。",
+          "awards": [
+            {
+              "type": "EVO_UNLOCK",
+              "name": "Tiki Taka+",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
+            }
+          ],
+          "nameEn": "Win 3",
+          "descriptionEn": "Win 3 matches in the Ultimate Gauntlet 5."
+        },
+        {
+          "id": 13707,
+          "name": "赢 1 场",
+          "description": "在终极试炼 5 中赢下 1 场比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "10X 78+ Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "10x 78+ Gold Players Pack",
+                "description": "Contains 10 Gold Player Items, rated 78 or higher."
+              }
+            }
+          ],
+          "nameEn": "Win 1",
+          "descriptionEn": "Win 1 match in the Ultimate Gauntlet 5."
+        },
+        {
+          "id": 13708,
+          "name": "在 4 场比赛中进球",
+          "description": "在 4 场终极试炼 5 比赛中每场各打进至少 1 球。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "130 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 130
+            }
+          ],
+          "nameEn": "Score in 4",
+          "descriptionEn": "Score at least 1 goal in 4 separate matches in the Ultimate Gauntlet 5."
+        },
+        {
+          "id": 13709,
+          "name": "入 1 球",
+          "description": "在终极试炼 5 中打进 1 个进球。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "100 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 100
+            }
+          ],
+          "nameEn": "Score 1",
+          "descriptionEn": "Score 1 goal in the Ultimate Gauntlet 5."
+        }
+      ],
+      "nameEn": "Ultimate Gauntlet 5",
+      "descriptionEn": "Complete 8 of 10 challenges in the Ultimate Gauntlet 5 and earn exclusive rewards! All rewards are untradable."
+    },
     {
       "id": 2728,
       "slug": "218-weekly-rush-points",
@@ -11,12 +314,12 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
       "description": "与队友联手完成 Rush 奖励目标，获取 Rush 积分和组合包奖励！所有奖励都不可交易。",
       "startTime": "2026-12-03T18:00:00Z",
       "endTime": "2026-12-10T17:59:59Z",
       "tasksCount": 5,
-      "isNew": true,
+      "isNew": false,
       "isExpired": false,
       "isPermanent": false,
       "isLocked": false,
@@ -116,12 +419,12 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
       "description": "完成这些目标以获取奖励。所有奖励都不可交易。",
       "startTime": "2026-12-03T18:00:00Z",
       "endTime": "2026-12-10T17:59:59Z",
       "tasksCount": 4,
-      "isNew": true,
+      "isNew": false,
       "isExpired": false,
       "isPermanent": false,
       "isLocked": false,
@@ -214,6 +517,191 @@
       "descriptionEn": "Complete these objectives to earn rewards. All rewards are untradeable."
     },
     {
+      "id": 2727,
+      "slug": "270-season-3-pl-barclaysmen-tiered-objective",
+      "name": "第 3 赛季英超 Barclaysmen 层级目标",
+      "category": {
+        "slug": "campaigns",
+        "name": "Campaigns"
+      },
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "在英超 Barclaysmen 实时赛事中赚取积分。排名越高，在 1 月 14 日目标组结束时获得的奖励就越好！所有奖励均不可交易。",
+      "startTime": "2026-12-03T08:00:00Z",
+      "endTime": "2027-01-14T07:59:59Z",
+      "tasksCount": 5,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [],
+      "objectives": [
+        {
+          "id": 13685,
+          "name": "层级 5",
+          "description": "在英超 Barclaysmen 实时赛事中达到 150,000 积分。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "1 Of 3 88+ Pl Barclaysmen Player Pick",
+              "count": 1
+            },
+            {
+              "type": "EVO_UNLOCK",
+              "name": "PL Barclaysmen: Still Got It",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
+            }
+          ],
+          "nameEn": "Tier 5",
+          "descriptionEn": "Reach 150,000 Points in the Premier League Barclaysmen Live Event."
+        },
+        {
+          "id": 13686,
+          "name": "层级 4",
+          "description": "在英超 Barclaysmen 实时赛事中达到 130,000 积分。",
+          "awards": [
+            {
+              "type": "EVO_UNLOCK",
+              "name": "PL Barclaysmen: Still Got It",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
+            },
+            {
+              "type": "ITEM",
+              "name": "1 Of 3 Pl Barclaysmen Player Pick",
+              "count": 1
+            }
+          ],
+          "nameEn": "Tier 4",
+          "descriptionEn": "Reach 130,000 Points in the Premier League Barclaysmen Live Event."
+        },
+        {
+          "id": 13687,
+          "name": "层级 3",
+          "description": "在英超 Barclaysmen 实时赛事中达到 110,000 积分。",
+          "awards": [
+            {
+              "type": "EVO_UNLOCK",
+              "name": "PL Barclaysmen: Still Got It",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
+            },
+            {
+              "type": "ITEM",
+              "name": "1 Of 2 Pl Barclaysmen Player Pick",
+              "count": 1
+            }
+          ],
+          "nameEn": "Tier 3",
+          "descriptionEn": "Reach 110,000 Points in the Premier League Barclaysmen Live Event."
+        },
+        {
+          "id": 13688,
+          "name": "层级 2",
+          "description": "在英超 Barclaysmen 实时赛事中达到 40,000 积分。",
+          "awards": [
+            {
+              "type": "EVO_UNLOCK",
+              "name": "PL Barclaysmen: Still Got It",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
+            },
+            {
+              "type": "PACK",
+              "name": "Pl Barclaysmen Guarantee Pack",
+              "count": 1,
+              "pack": {
+                "name": "PL Barclaysmen Guarantee Pack",
+                "description": "Contains 1 Premier League Barclaysmen Player Item."
+              }
+            }
+          ],
+          "nameEn": "Tier 2",
+          "descriptionEn": "Reach 40,000 Points in the Premier League Barclaysmen Live Event."
+        },
+        {
+          "id": 13689,
+          "name": "层级 1",
+          "description": "在英超 Barclaysmen 实时赛事中达到 17,500 积分。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "Max. 89 Pl Barclaysmen Guarantee Pack",
+              "count": 1,
+              "pack": {
+                "name": "Max. 89 PL Barclaysmen Guarantee Pack",
+                "description": "Contains 1 Premier League Barclaysmen Player Item, rated 89 or lower."
+              }
+            }
+          ],
+          "nameEn": "Tier 1",
+          "descriptionEn": "Reach 17,500 Points in the Premier League Barclaysmen Live Event."
+        }
+      ],
+      "nameEn": "Season 3 PL Barclaysmen Tiered Objective",
+      "descriptionEn": "Earn points in the PL Barclaysmen Live Event. The higher you rank, the better your reward will be when the Objective Group ends on January 14th! All rewards are untradable."
+    },
+    {
+      "id": 2723,
+      "slug": "220-daily-objectives",
+      "name": "每日目标",
+      "category": {
+        "slug": "seasonal",
+        "name": "Seasonal"
+      },
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "游玩并完成每 24 小时刷新一次的每日目标以获取赛季积分！",
+      "startTime": "2026-12-03T08:00:00Z",
+      "endTime": "2026-12-10T17:59:59Z",
+      "tasksCount": 2,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "XP",
+          "name": "10 SP",
+          "count": 1,
+          "xp": 10
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13672,
+          "name": "踢 1 场",
+          "description": "参加 1 场任意 FUT 游戏模式比赛。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "10 SP",
+              "count": 1,
+              "xp": 10
+            }
+          ],
+          "nameEn": "Play 1",
+          "descriptionEn": "Play 1 match in any FUT game mode."
+        },
+        {
+          "id": 13673,
+          "name": "成功破门",
+          "description": "在任意 FUT 游戏模式中攻入 2 球。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "10 SP",
+              "count": 1,
+              "xp": 10
+            }
+          ],
+          "nameEn": "Scoring Success",
+          "descriptionEn": "Score 2 goals in any FUT game mode."
+        }
+      ],
+      "nameEn": "Daily Objectives",
+      "descriptionEn": "Play, complete and earn SP from daily objective every 24 hours!"
+    },
+    {
       "id": 2724,
       "slug": "227-weekly-objectives",
       "name": "每周目标",
@@ -221,7 +709,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
       "description": "完成每周目标以获取赛季积分！",
       "startTime": "2026-12-03T08:00:00Z",
       "endTime": "2026-12-10T17:59:59Z",
@@ -319,6 +807,87 @@
       "descriptionEn": "Complete Weekly Objectives to earn SP!"
     },
     {
+      "id": 2725,
+      "slug": "246-welcome-to-premier-league-barclaysmen",
+      "name": "欢迎来到英超 Barclaysmen",
+      "category": {
+        "slug": "seasonal",
+        "name": "Seasonal"
+      },
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "欢迎来到英超 Barclaysmen！完成此目标以获取奖励。所有奖励都不可交易。",
+      "startTime": "2026-12-03T08:00:00Z",
+      "endTime": "2027-01-14T07:59:59Z",
+      "tasksCount": 3,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "PACK",
+          "name": "Premier League Starting Xi Pack",
+          "count": 1,
+          "pack": {
+            "name": "Premier League Starting XI Pack",
+            "description": "Contains 1 GK, 4 Defenders, 3 Midfielders and 3 Attackers, rated 75 or higher, all from the Premier League. All items untradeable."
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13679,
+          "name": "踢 5 场",
+          "description": "在任意 FUT 游戏模式中完成 5 场比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "82+ Premier League Gold Player Pack",
+              "count": 1,
+              "pack": {
+                "name": "82+ Premier League Gold Player Pack",
+                "description": "Contains 1 Premier League Gold Player Item, rated 82 or higher."
+              }
+            }
+          ],
+          "nameEn": "Play 5",
+          "descriptionEn": "Play 5 matches in any FUT game mode."
+        },
+        {
+          "id": 13680,
+          "name": "参加 3 场比赛",
+          "description": "参加 3 场任意 FUT 游戏模式比赛。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "Coin Boost",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004069.png"
+            }
+          ],
+          "nameEn": "Play 3",
+          "descriptionEn": "Play 3 matches in any FUT game mode."
+        },
+        {
+          "id": 13681,
+          "name": "进行 1 比赛",
+          "description": "在任意 FUT 游戏模式中进行 1 场比赛。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "Coin Boost",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004066.png"
+            }
+          ],
+          "nameEn": "Play 1",
+          "descriptionEn": "Play 1 match in any FUT game mode."
+        }
+      ],
+      "nameEn": "Welcome to Premier League Barclaysmen",
+      "descriptionEn": "Welcome to Premier League Barclaysmen! Complete this objective to earn rewards. All rewards are untradeable."
+    },
+    {
       "id": 2726,
       "slug": "264-london-blues",
       "name": "伦敦蓝军",
@@ -326,7 +895,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
       "description": "庆祝切尔西在时代之初的统治地位，获取专属奖励！所有奖励均不可交易。",
       "startTime": "2026-12-03T08:00:00Z",
       "endTime": "2027-01-14T07:59:59Z",
@@ -412,332 +981,6 @@
       "descriptionEn": "Celebrate Chelsea's dominance at the start of the era and earn exclusive rewards! All rewards are untradable."
     },
     {
-      "id": 2727,
-      "slug": "270-season-3-pl-barclaysmen-tiered-objective",
-      "name": "第 3 赛季英超 Barclaysmen 层级目标",
-      "category": {
-        "slug": "campaigns",
-        "name": "Campaigns"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "在英超 Barclaysmen 实时赛事中赚取积分。排名越高，在 1 月 14 日目标组结束时获得的奖励就越好！所有奖励均不可交易。",
-      "startTime": "2026-12-03T08:00:00Z",
-      "endTime": "2027-01-14T07:59:59Z",
-      "tasksCount": 5,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [],
-      "objectives": [
-        {
-          "id": 13685,
-          "name": "层级 5",
-          "description": "在英超 Barclaysmen 实时赛事中达到 150,000 积分。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "1 Of 3 88+ Pl Barclaysmen Player Pick",
-              "count": 1
-            },
-            {
-              "type": "EVO_UNLOCK",
-              "name": "Evo Unlock",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
-            }
-          ],
-          "nameEn": "Tier 5",
-          "descriptionEn": "Reach 150,000 Points in the Premier League Barclaysmen Live Event."
-        },
-        {
-          "id": 13686,
-          "name": "层级 4",
-          "description": "在英超 Barclaysmen 实时赛事中达到 130,000 积分。",
-          "awards": [
-            {
-              "type": "EVO_UNLOCK",
-              "name": "Evo Unlock",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
-            },
-            {
-              "type": "ITEM",
-              "name": "1 Of 3 Pl Barclaysmen Player Pick",
-              "count": 1
-            }
-          ],
-          "nameEn": "Tier 4",
-          "descriptionEn": "Reach 130,000 Points in the Premier League Barclaysmen Live Event."
-        },
-        {
-          "id": 13687,
-          "name": "层级 3",
-          "description": "在英超 Barclaysmen 实时赛事中达到 110,000 积分。",
-          "awards": [
-            {
-              "type": "EVO_UNLOCK",
-              "name": "Evo Unlock",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
-            },
-            {
-              "type": "ITEM",
-              "name": "1 Of 2 Pl Barclaysmen Player Pick",
-              "count": 1
-            }
-          ],
-          "nameEn": "Tier 3",
-          "descriptionEn": "Reach 110,000 Points in the Premier League Barclaysmen Live Event."
-        },
-        {
-          "id": 13688,
-          "name": "层级 2",
-          "description": "在英超 Barclaysmen 实时赛事中达到 40,000 积分。",
-          "awards": [
-            {
-              "type": "EVO_UNLOCK",
-              "name": "Evo Unlock",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
-            },
-            {
-              "type": "PACK",
-              "name": "Pl Barclaysmen Guarantee Pack",
-              "count": 1,
-              "pack": {
-                "name": "PL Barclaysmen Guarantee Pack",
-                "description": "Contains 1 Premier League Barclaysmen Player Item."
-              }
-            }
-          ],
-          "nameEn": "Tier 2",
-          "descriptionEn": "Reach 40,000 Points in the Premier League Barclaysmen Live Event."
-        },
-        {
-          "id": 13689,
-          "name": "层级 1",
-          "description": "在英超 Barclaysmen 实时赛事中达到 17,500 积分。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "Max. 89 Pl Barclaysmen Guarantee Pack",
-              "count": 1,
-              "pack": {
-                "name": "Max. 89 PL Barclaysmen Guarantee Pack",
-                "description": "Contains 1 Premier League Barclaysmen Player Item, rated 89 or lower."
-              }
-            }
-          ],
-          "nameEn": "Tier 1",
-          "descriptionEn": "Reach 17,500 Points in the Premier League Barclaysmen Live Event."
-        }
-      ],
-      "nameEn": "Season 3 PL Barclaysmen Tiered Objective",
-      "descriptionEn": "Earn points in the PL Barclaysmen Live Event. The higher you rank, the better your reward will be when the Objective Group ends on January 14th! All rewards are untradable."
-    },
-    {
-      "id": 2725,
-      "slug": "246-welcome-to-premier-league-barclaysmen",
-      "name": "欢迎来到英超 Barclaysmen",
-      "category": {
-        "slug": "seasonal",
-        "name": "Seasonal"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "欢迎来到英超 Barclaysmen！完成此目标以获取奖励。所有奖励都不可交易。",
-      "startTime": "2026-12-03T08:00:00Z",
-      "endTime": "2027-01-14T07:59:59Z",
-      "tasksCount": 3,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "PACK",
-          "name": "Premier League Starting Xi Pack",
-          "count": 1,
-          "pack": {
-            "name": "Premier League Starting XI Pack",
-            "description": "Contains 1 GK, 4 Defenders, 3 Midfielders and 3 Attackers, rated 75 or higher, all from the Premier League. All items untradeable."
-          }
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13679,
-          "name": "踢 5 场",
-          "description": "在任意 FUT 游戏模式中完成 5 场比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "82+ Premier League Gold Player Pack",
-              "count": 1,
-              "pack": {
-                "name": "82+ Premier League Gold Player Pack",
-                "description": "Contains 1 Premier League Gold Player Item, rated 82 or higher."
-              }
-            }
-          ],
-          "nameEn": "Play 5",
-          "descriptionEn": "Play 5 matches in any FUT game mode."
-        },
-        {
-          "id": 13680,
-          "name": "参加 3 场比赛",
-          "description": "参加 3 场任意 FUT 游戏模式比赛。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "Coin Boost",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004069.png"
-            }
-          ],
-          "nameEn": "Play 3",
-          "descriptionEn": "Play 3 matches in any FUT game mode."
-        },
-        {
-          "id": 13681,
-          "name": "进行 1 比赛",
-          "description": "在任意 FUT 游戏模式中进行 1 场比赛。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "Coin Boost",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004066.png"
-            }
-          ],
-          "nameEn": "Play 1",
-          "descriptionEn": "Play 1 match in any FUT game mode."
-        }
-      ],
-      "nameEn": "Welcome to Premier League Barclaysmen",
-      "descriptionEn": "Welcome to Premier League Barclaysmen! Complete this objective to earn rewards. All rewards are untradeable."
-    },
-    {
-      "id": 2723,
-      "slug": "220-daily-objectives",
-      "name": "每日目标",
-      "category": {
-        "slug": "seasonal",
-        "name": "Seasonal"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "游玩并完成每 24 小时刷新一次的每日目标以获取赛季积分！",
-      "startTime": "2026-12-03T08:00:00Z",
-      "endTime": "2026-12-10T17:59:59Z",
-      "tasksCount": 2,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "XP",
-          "name": "10 SP",
-          "count": 1,
-          "xp": 10
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13672,
-          "name": "踢 1 场",
-          "description": "参加 1 场任意 FUT 游戏模式比赛。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "10 SP",
-              "count": 1,
-              "xp": 10
-            }
-          ],
-          "nameEn": "Play 1",
-          "descriptionEn": "Play 1 match in any FUT game mode."
-        },
-        {
-          "id": 13673,
-          "name": "成功破门",
-          "description": "在任意 FUT 游戏模式中攻入 2 球。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "10 SP",
-              "count": 1,
-              "xp": 10
-            }
-          ],
-          "nameEn": "Scoring Success",
-          "descriptionEn": "Score 2 goals in any FUT game mode."
-        }
-      ],
-      "nameEn": "Daily Objectives",
-      "descriptionEn": "Play, complete and earn SP from daily objective every 24 hours!"
-    },
-    {
-      "id": 2722,
-      "slug": "240-thunderstruck-mystery-ball",
-      "name": "雷霆出击神秘球",
-      "category": {
-        "slug": "campaigns",
-        "name": "Campaigns"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "参加雷霆出击神秘球赛事以获取雷霆出击代币！",
-      "startTime": "2026-12-02T18:00:00Z",
-      "endTime": "2026-12-04T17:59:59Z",
-      "tasksCount": 2,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "EVENT_TOKEN",
-          "name": "150 Thunderstruck Tokens",
-          "count": 1,
-          "eventToken": 150
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13670,
-          "name": "在 3 场比赛中进球",
-          "description": "在 3 场雷霆出击神秘球赛事比赛中每场各打进至少 1 球。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "50 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 50
-            }
-          ],
-          "nameEn": "Score in 3",
-          "descriptionEn": "Score at least 1 goal in 3 separate matches in the Thunderstruck Mystery Ball Event."
-        },
-        {
-          "id": 13671,
-          "name": "赢 1 场",
-          "description": "在雷霆出击神秘球赛事中赢下 1 场比赛。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "20 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 20
-            }
-          ],
-          "nameEn": "Win 1",
-          "descriptionEn": "Win 1 match in the Thunderstruck Mystery Ball Event."
-        }
-      ],
-      "nameEn": "Thunderstruck Mystery Ball",
-      "descriptionEn": "Compete in the Thunderstruck Mystery Ball event to earn Thunderstruck Tokens!"
-    },
-    {
       "id": 2721,
       "slug": "244-premier-league-barclaysmen-era-home-kit",
       "name": "英格兰足球超级联赛 Barclaysmen 时代主场球衣",
@@ -745,7 +988,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
       "description": "完成此目标以获取英格兰足球超级联赛 Barclaysmen 时代主场球衣！所有奖励都不可交易。",
       "startTime": "2026-12-01T18:00:00Z",
       "endTime": "2026-12-31T17:59:59Z",
@@ -793,7 +1036,7 @@
         "slug": "fc-pro",
         "name": "FC Pro"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
       "description": "在 Twitch/EASPORTSFC 或 YouTube/EASPORTSFCPRO 上收看 FC Pro 公开赛直播，感受激情并获取观赛奖励！所有奖励都不可交易。",
       "startTime": "2026-11-28T18:00:00Z",
       "endTime": "2026-12-08T17:59:59Z",
@@ -891,420 +1134,6 @@
       "descriptionEn": "Join in on the action of the FC Pro Open Broadcast at Twitch/EASPORTSFC or YouTube/EASPORTSFCPRO to earn your viewership rewards! All rewards are untradeable."
     },
     {
-      "id": 2712,
-      "slug": "202-ultimate-weekly-play-objective-week-3",
-      "name": "终极每周参赛目标第 3 周",
-      "category": {
-        "slug": "campaigns",
-        "name": "Campaigns"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "在任意 FUT 游戏模式中进行比赛，推进“终极每周参赛达成者”进度。",
-      "startTime": "2026-11-27T18:00:00Z",
-      "endTime": "2026-12-04T17:59:59Z",
-      "tasksCount": 1,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "ITEM",
-          "name": "Shadow",
-          "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003113.png"
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13644,
-          "name": "踢 2 场",
-          "description": "参加 2 场任意游戏模式比赛。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "Hunter",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003111.png"
-            }
-          ],
-          "nameEn": "Play 2",
-          "descriptionEn": "Play 2 matches in any game mode."
-        }
-      ],
-      "nameEn": "Ultimate Weekly Play Objective Week 3",
-      "descriptionEn": "Play matches in any FUT game mode to make progress in the Ultimate Weekly Play Completionist."
-    },
-    {
-      "id": 2713,
-      "slug": "245-thunder-storm",
-      "name": "雷霆风暴",
-      "category": {
-        "slug": "campaigns",
-        "name": "Campaigns"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "为雷霆出击引爆全场！完成 5 项挑战中的 3 项以获取奖励。所有奖励都不可交易。",
-      "startTime": "2026-11-27T18:00:00Z",
-      "endTime": "2026-12-04T17:59:59Z",
-      "tasksCount": 5,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "EVENT_TOKEN",
-          "name": "100 Thunderstruck Tokens",
-          "count": 1,
-          "eventToken": 100
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13645,
-          "name": "轰鸣降临",
-          "description": "在转会市场中挂牌出售 5 名球员。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "Award",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/ut-placeholder.png"
-            }
-          ],
-          "nameEn": "Here Comes The Boom",
-          "descriptionEn": "List 5 players on the Transfer Market."
-        },
-        {
-          "id": 13646,
-          "name": "SBC 惊雷",
-          "description": "完成 5 个 SBC。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "Award",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/ut-placeholder.png"
-            }
-          ],
-          "nameEn": "SBC Thunderclap",
-          "descriptionEn": "Complete 5 SBCs."
-        },
-        {
-          "id": 13647,
-          "name": "电光四射",
-          "description": "在 1 场 Division Rivals 比赛中完成助攻。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "Engine",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003105.png"
-            },
-            {
-              "type": "ITEM",
-              "name": "Architect",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003102.png"
-            },
-            {
-              "type": "ITEM",
-              "name": "Catalyst",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003112.png"
-            }
-          ],
-          "nameEn": "Sparked Out",
-          "descriptionEn": "Assist in 1 Division Rivals match."
-        },
-        {
-          "id": 13648,
-          "name": "震慑全场",
-          "description": "在 2 场难度不低于半职业级的 Squad Battles 比赛中打进 1 个推射进球。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "Award",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/ut-placeholder.png"
-            },
-            {
-              "type": "ITEM",
-              "name": "Award",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/ut-placeholder.png"
-            },
-            {
-              "type": "ITEM",
-              "name": "Award",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/ut-placeholder.png"
-            }
-          ],
-          "nameEn": "Shock and Awe",
-          "descriptionEn": "Score a finesse goal in 2 separate matches in Squad Battles on min. Semi-Pro difficulty."
-        },
-        {
-          "id": 13649,
-          "name": "闪电",
-          "description": "在任意 FUT 游戏模式的 1 场比赛中完成助攻。",
-          "awards": [
-            {
-              "type": "EVO_UNLOCK",
-              "name": "Thunderstruck Regular Badge",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
-            }
-          ],
-          "nameEn": "Lightning Bolt",
-          "descriptionEn": "Assist in 1 match in any FUT game mode."
-        }
-      ],
-      "nameEn": "Thunder Storm",
-      "descriptionEn": "Bring the boom for Thunderstruck! Complete 3 of the 5 available challenges to earn your reward. All rewards are untradeable."
-    },
-    {
-      "id": 2711,
-      "slug": "252-storm-supplies",
-      "name": "风暴补给",
-      "category": {
-        "slug": "campaigns",
-        "name": "Campaigns"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "完成目标以获取组合包，为风暴做好准备，强化您的阵容以迎接后续内容。所有奖励都不可交易。",
-      "startTime": "2026-11-27T14:00:00Z",
-      "endTime": "2026-12-04T17:59:59Z",
-      "tasksCount": 6,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "PACK",
-          "name": "10X 80+ Gold Players Pack",
-          "count": 1,
-          "pack": {
-            "name": "10x 80+ Gold Players Pack",
-            "description": "Contains 10 Gold Player Items, rated 80 or higher."
-          }
-        },
-        {
-          "type": "PACK",
-          "name": "10X 84-86 Gold Players Pack",
-          "count": 1,
-          "pack": {
-            "name": "10x 84-86 Gold Players Pack",
-            "description": "Contains 10 Gold Player Items, rated 84-86."
-          }
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13638,
-          "name": "进行 30 场比赛",
-          "description": "进行 30 场 Rush、Rivals、冠军赛、实时赛事或难度不低于半职业的 Squad Battles 比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "20X 78+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "20x 78+ Gold Players Pack",
-                "description": "Contains 20 Gold Player Items, rated 78 or higher."
-              }
-            }
-          ],
-          "nameEn": "Play 30",
-          "descriptionEn": "Play 30 matches in Squad Battles on min. Semi-Pro difficulty (or Rush/Rivals/Champions/Live Events)."
-        },
-        {
-          "id": 13639,
-          "name": "踢 20 场",
-          "description": "进行 20 场 Rush、Rivals、冠军赛、实时赛事或难度不低于半职业的 Squad Battles 比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "15X 78+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "15x 78+ Gold Players Pack",
-                "description": "Contains 15 Gold Player Items, rated 78 or higher."
-              }
-            }
-          ],
-          "nameEn": "Play 20",
-          "descriptionEn": "Play 20 matches in Squad Battles on min. Semi-Pro difficulty (or Rush/Rivals/Champions/Live Events)."
-        },
-        {
-          "id": 13640,
-          "name": "踢 15 场",
-          "description": "进行 15 场 Rush、Rivals、冠军赛、实时赛事或难度不低于半职业的 Squad Battles 比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "10X 78+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "10x 78+ Gold Players Pack",
-                "description": "Contains 10 Gold Player Items, rated 78 or higher."
-              }
-            }
-          ],
-          "nameEn": "Play 15",
-          "descriptionEn": "Play 15 matches in Squad Battles on min. Semi-Pro difficulty (or Rush/Rivals/Champions/Live Events)."
-        },
-        {
-          "id": 13641,
-          "name": "参加 10 场比赛",
-          "description": "进行 10 场 Rush、Rivals、冠军赛、实时赛事或难度不低于半职业的 Squad Battles 比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "5X 78+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "5x 78+ Gold Players Pack",
-                "description": "Contains 5 Gold Player Items, rated 78 or higher."
-              }
-            }
-          ],
-          "nameEn": "Play 10",
-          "descriptionEn": "Play 10 matches in Squad Battles on min. Semi-Pro difficulty (or Rush/Rivals/Champions/Live Events)."
-        },
-        {
-          "id": 13642,
-          "name": "踢 5 场",
-          "description": "进行 5 场 Rush、Rivals、冠军赛、实时赛事或难度不低于半职业的 Squad Battles 比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "3X 78+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "3x 78+ Gold Players Pack",
-                "description": "Contains 3 Gold Player Items, rated 78 or higher."
-              }
-            }
-          ],
-          "nameEn": "Play 5",
-          "descriptionEn": "Play 5 matches in Squad Battles on min. Semi-Pro difficulty (or Rush/Rivals/Champions/Live Events)."
-        },
-        {
-          "id": 13643,
-          "name": "参加 3 场比赛",
-          "description": "进行 3 场 Rush、Rivals、冠军赛、实时赛事或难度不低于半职业的 Squad Battles 比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "2X 75+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "2x 75+ Gold Players Pack",
-                "description": "Contains 2 Gold Player Items, rated 75 or higher."
-              }
-            }
-          ],
-          "nameEn": "Play 3",
-          "descriptionEn": "Play 3 matches in Squad Battles on min. Semi-Pro difficulty (or Rush/Rivals/Champions/Live Events)."
-        }
-      ],
-      "nameEn": "Storm Supplies",
-      "descriptionEn": "Get ready for the Storm by completing objectives to earn packs and gear up your squad for what’s coming next. All rewards are untradeable."
-    },
-    {
-      "id": 2709,
-      "slug": "234-thunderstruck-live-event-completionist",
-      "name": "雷霆出击实时赛事完美主义者",
-      "category": {
-        "slug": "campaigns",
-        "name": "Campaigns"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "完成雷霆出击实时赛事完美主义者以获取雷霆出击代币！",
-      "startTime": "2026-11-26T18:00:00Z",
-      "endTime": "2026-12-04T17:59:59Z",
-      "tasksCount": 4,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "EVENT_TOKEN",
-          "name": "275 Thunderstruck Tokens",
-          "count": 1,
-          "eventToken": 275
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13632,
-          "name": "雷霆出击神秘球",
-          "description": "完成雷霆出击神秘球赛事目标。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "50 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 50
-            }
-          ],
-          "nameEn": "Thunderstruck Mystery Ball",
-          "descriptionEn": "Complete the Thunderstruck Mystery Ball Event Objective."
-        },
-        {
-          "id": 13633,
-          "name": "白银每日淘汰锦标赛",
-          "description": "完成雷霆出击白银每日淘汰锦标赛目标。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "50 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 50
-            }
-          ],
-          "nameEn": "Silvers Daily Knockout Tournament",
-          "descriptionEn": "Complete the Thunderstruck Silvers Daily Knockout Tournament Objective."
-        },
-        {
-          "id": 13634,
-          "name": "雷霆出击点球大战",
-          "description": "完成雷霆出击点球大战目标。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "50 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 50
-            }
-          ],
-          "nameEn": "Thunderstruck Penalty Shootout",
-          "descriptionEn": "Complete the Thunderstruck Penalty Shootout Objective."
-        },
-        {
-          "id": 13635,
-          "name": "雷霆出击先进 2 球赛事",
-          "description": "完成雷霆出击先进 2 球赛事目标。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "50 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 50
-            }
-          ],
-          "nameEn": "Thunderstruck First to 2 Event",
-          "descriptionEn": "Complete the Thunderstruck First to 2 Event Objective."
-        }
-      ],
-      "nameEn": "Thunderstruck Live Event Completionist",
-      "descriptionEn": "Complete the Thunderstruck Live Event Completionist to earn Thunderstruck Tokens!"
-    },
-    {
       "id": 2704,
       "slug": "198-fc-pro-teams",
       "name": "FC Pro 战队",
@@ -1312,7 +1141,7 @@
         "slug": "fc-pro",
         "name": "FC Pro"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
       "description": "通过完成目标收集 FC Pro 战队队徽和球衣。所有奖励都不可交易。",
       "startTime": "2026-11-23T18:00:00Z",
       "endTime": "2027-09-30T17:59:59Z",
@@ -1631,577 +1460,105 @@
       "descriptionEn": "Build your collection of FC Pro Team Crests and Kits by completing the objective. All rewards are untradeable."
     },
     {
-      "id": 2701,
-      "slug": "233-thunderstruck-daily-play-completionist",
-      "name": "雷霆出击每日参赛完美主义者",
+      "id": 2691,
+      "slug": "208-ultimate-weekly-play-completionist",
+      "name": "终极每周参赛完美主义者",
       "category": {
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "完成雷霆出击每日参赛目标以获取奖励！所有奖励都不可交易。",
-      "startTime": "2026-11-20T18:00:00Z",
-      "endTime": "2026-12-04T17:59:59Z",
-      "tasksCount": 8,
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "完成终极每周参赛完美主义者以获取额外奖励！所有奖励都不可交易。",
+      "startTime": "2026-11-13T18:00:00Z",
+      "endTime": "2026-12-11T17:59:59Z",
+      "tasksCount": 4,
       "isNew": false,
       "isExpired": false,
       "isPermanent": false,
       "isLocked": false,
       "awards": [
         {
-          "type": "EVENT_TOKEN",
-          "name": "100 Thunderstruck Tokens",
-          "count": 1,
-          "eventToken": 100
-        },
-        {
-          "type": "EVO_UNLOCK",
-          "name": "Thunderstruck Premium Badge",
-          "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
+          "type": "ITEM",
+          "name": "1 Of 3 Hall Of Fut Unleashed Guarantee Pp",
+          "count": 1
         }
       ],
       "objectives": [
         {
-          "id": 13590,
-          "name": "完成 10 次",
-          "description": "完成雷霆出击每日参赛目标 10 次。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "30 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 30
-            }
-          ],
-          "nameEn": "Complete 10",
-          "descriptionEn": "Complete the Thunderstruck Daily Play Objective 10 times."
-        },
-        {
-          "id": 13591,
-          "name": "完成 9 次",
-          "description": "完成雷霆出击每日参赛目标 9 次。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "20 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 20
-            }
-          ],
-          "nameEn": "Complete 9",
-          "descriptionEn": "Complete the Thunderstruck Daily Play Objective 9 times."
-        },
-        {
-          "id": 13592,
-          "name": "完成 7 组 SBC",
-          "description": "完成雷霆出击每日参赛目标 7 次。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "20 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 20
-            }
-          ],
-          "nameEn": "Complete 7",
-          "descriptionEn": "Complete the Thunderstruck Daily Play Objective 7 times."
-        },
-        {
-          "id": 13593,
-          "name": "完成 5 项挑战",
-          "description": "完成雷霆出击每日参赛目标 5 次。",
-          "awards": [
-            {
-              "type": "EVO_UNLOCK",
-              "name": "Zero to Sixty",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
-            },
-            {
-              "type": "EVO_UNLOCK",
-              "name": "Yellow Lightning",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
-            }
-          ],
-          "nameEn": "Complete 5",
-          "descriptionEn": "Complete the Thunderstruck Daily Play Objective 5 times."
-        },
-        {
-          "id": 13594,
-          "name": "完成 4 项挑战",
-          "description": "完成雷霆出击每日参赛目标 4 次。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "15 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 15
-            }
-          ],
-          "nameEn": "Complete 4",
-          "descriptionEn": "Complete the Thunderstruck Daily Play Objective 4 times."
-        },
-        {
-          "id": 13595,
-          "name": "完成 3 项挑战",
-          "description": "完成雷霆出击每日参赛目标 3 次。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "15 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 15
-            }
-          ],
-          "nameEn": "Complete 3",
-          "descriptionEn": "Complete the Thunderstruck Daily Play Objective 3 times."
-        },
-        {
-          "id": 13596,
-          "name": "完成 2 项挑战",
-          "description": "完成雷霆出击每日参赛目标 2 次。",
+          "id": 13540,
+          "name": "完成终极每周参赛完美主义者第 4 周",
+          "description": "完成终极每周参赛完美主义者第 4 周。",
           "awards": [
             {
               "type": "PACK",
-              "name": "Consumables Pack",
+              "name": "3X 85+ Gold Players Pack",
               "count": 1,
               "pack": {
-                "name": "Consumables Pack",
-                "description": "Includes 12 Gold Consumable Items."
+                "name": "3x 85+ Gold Players Pack",
+                "description": "Contains 3 Gold Player Items, rated 85 or higher."
               }
-            },
-            {
-              "type": "EVENT_TOKEN",
-              "name": "15 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 15
             }
           ],
-          "nameEn": "Complete 2",
-          "descriptionEn": "Complete the Thunderstruck Daily Play Objective 2 times."
+          "nameEn": "Complete Ultimate Weekly Play Completionist Week 4",
+          "descriptionEn": "Complete the Ultimate Weekly Play Completionist Week 4"
         },
         {
-          "id": 13597,
-          "name": "完成 1 项挑战",
-          "description": "完成雷霆出击每日参赛目标 1 次。",
+          "id": 13541,
+          "name": "完成终极每周参赛完美主义者第 3 周",
+          "description": "完成终极每周参赛完美主义者第 3 周。",
           "awards": [
             {
-              "type": "EVENT_TOKEN",
-              "name": "25 Thunderstruck Tokens",
+              "type": "PACK",
+              "name": "5X 84+ Gold Players Pack",
               "count": 1,
-              "eventToken": 25
-            }
-          ],
-          "nameEn": "Complete 1",
-          "descriptionEn": "Complete the Thunderstruck Daily Play Objective 1 time."
-        }
-      ],
-      "nameEn": "Thunderstruck Daily Play Completionist",
-      "descriptionEn": "Complete the Thunderstruck Daily Play objectives to earn rewards! All rewards are untradeable."
-    },
-    {
-      "id": 2697,
-      "slug": "209-thunderstruck-daily-play",
-      "name": "雷霆出击每日参赛",
-      "category": {
-        "slug": "campaigns",
-        "name": "Campaigns"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "在任意 Football Ultimate Team 游戏模式中完成 3 项目标中的 1 项，即可每 24 小时获取奖励！所有奖励都不可交易。",
-      "startTime": "2026-11-20T18:00:00Z",
-      "endTime": "2026-12-04T17:59:59Z",
-      "tasksCount": 3,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "EVENT_TOKEN",
-          "name": "15 Thunderstruck Tokens",
-          "count": 1,
-          "eventToken": 15
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13562,
-          "name": "完成 3 个 SBC",
-          "description": "完成 3 个 SBC。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "Engine",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003105.png"
-            }
-          ],
-          "nameEn": "Complete 3 SBCs",
-          "descriptionEn": "Complete 3 SBCS."
-        },
-        {
-          "id": 13563,
-          "name": "踢 3 场",
-          "description": "参加 3 场任意 FUT 游戏模式比赛。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "Hunter",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003111.png"
-            }
-          ],
-          "nameEn": "Play 3",
-          "descriptionEn": "Play 3 matches in any FUT game mode."
-        },
-        {
-          "id": 13564,
-          "name": "赢 1 场",
-          "description": "在任意 FUT 游戏模式中赢下 1 场比赛。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "Shadow",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003113.png"
-            }
-          ],
-          "nameEn": "Win 1",
-          "descriptionEn": "Win 1 match in any FUT game mode."
-        }
-      ],
-      "nameEn": "Thunderstruck Daily Play",
-      "descriptionEn": "Complete 1 of 3 objectives in any Football Ultimate Team game mode to earn rewards every 24 hours! All rewards are untradeable."
-    },
-    {
-      "id": 2699,
-      "slug": "211-storm-chaser",
-      "name": "追风者",
-      "category": {
-        "slug": "campaigns",
-        "name": "Campaigns"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "稳定发挥就是您的制胜武器。按照自己的节奏征服追风者，一路完成各项挑战，解锁一系列专为助力阵容更上一层楼而设计的特殊奖励。所有奖励均不可交易。",
-      "startTime": "2026-11-20T18:00:00Z",
-      "endTime": "2026-12-04T17:59:59Z",
-      "tasksCount": 7,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "EVENT_TOKEN",
-          "name": "200 Thunderstruck Tokens",
-          "count": 1,
-          "eventToken": 200
-        },
-        {
-          "type": "EVO_UNLOCK",
-          "name": "Thunderstruck Premium Badge",
-          "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13575,
-          "name": "大力低射",
-          "description": "在 15 场 Rush、Rivals、冠军赛、实时赛事或难度不低于半职业的 Squad Battles 比赛中每场打进 1 个低平球。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "50 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 50
-            },
-            {
-              "type": "EVO_UNLOCK",
-              "name": "Slick Operator",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
-            }
-          ],
-          "nameEn": "Low Driven",
-          "descriptionEn": "Score a low driven goal in 15 separate matches in Squad Battles on min. Semi-Pro difficulty (or Rush/Rivals/Champions/Live Events)."
-        },
-        {
-          "id": 13576,
-          "name": "地面直塞球",
-          "description": "在 15 场 Rush、Rivals、冠军赛、实时赛事或难度不低于半职业的 Squad Battles 比赛中每场以地面直塞球完成助攻。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "50 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 50
-            }
-          ],
-          "nameEn": "Ground Through Balls",
-          "descriptionEn": "Assist with a ground through ball in 15 separate matches in Squad Battles on min. Semi-Pro difficulty (or Rush/Rivals/Champions/Live Events)."
-        },
-        {
-          "id": 13577,
-          "name": "防守风范",
-          "description": "在 10 场 Rush、Rivals、冠军赛、实时赛事或难度不低于半职业的 Squad Battles 比赛中每场失球少于 3 个。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "50 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 50
-            }
-          ],
-          "nameEn": "Defensive Class",
-          "descriptionEn": "Concede less than 3 goals in 10 separate matches in Squad Battles on min. Semi-Pro difficulty (or Rush/Rivals/Champions/Live Events)."
-        },
-        {
-          "id": 13578,
-          "name": "过顶直塞球",
-          "description": "在任意 FUT 游戏模式中以过顶直塞球完成 25 次助攻。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "25 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 25
-            },
-            {
-              "type": "EVO_UNLOCK",
-              "name": "Field General",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
-            }
-          ],
-          "nameEn": "Lofted Through Balls",
-          "descriptionEn": "Assist 25 goals with a lofted through ball in any FUT game mode."
-        },
-        {
-          "id": 13579,
-          "name": "推射",
-          "description": "在任意 FUT 游戏模式中以推射打进 25 球。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "25 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 25
-            }
-          ],
-          "nameEn": "Finesses",
-          "descriptionEn": "Score 25 finesse goals in any FUT game mode."
-        },
-        {
-          "id": 13580,
-          "name": "助攻手",
-          "description": "在任意 FUT 游戏模式中完成 50 次助攻。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "25 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 25
-            }
-          ],
-          "nameEn": "Assister",
-          "descriptionEn": "Assist 50 goals in any FUT game mode."
-        },
-        {
-          "id": 13581,
-          "name": "攻入 50 球",
-          "description": "在任意 FUT 游戏模式中打进 50 球。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "25 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 25
-            }
-          ],
-          "nameEn": "Score 50",
-          "descriptionEn": "Score 50 goals in any FUT game mode."
-        }
-      ],
-      "nameEn": "Storm Chaser",
-      "descriptionEn": "Consistency is your best weapon. Conquer the Storm Chaser at your own pace, complete each challenge along the way, and unlock a wave of special rewards designed to take your squad to the next level. All rewards are untradable."
-    },
-    {
-      "id": 2700,
-      "slug": "219-daily-login-upgrade-sbc-completionist",
-      "name": "每日登录升级 SBC 完美主义者",
-      "category": {
-        "slug": "campaigns",
-        "name": "Campaigns"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "完成每日登录升级 SBC 完美主义者以获取额外奖励！所有奖励都不可交易。",
-      "startTime": "2026-11-20T18:00:00Z",
-      "endTime": "2026-12-04T18:00:00Z",
-      "tasksCount": 8,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "EVENT_TOKEN",
-          "name": "100 Thunderstruck Tokens",
-          "count": 1,
-          "eventToken": 100
-        },
-        {
-          "type": "EVO_UNLOCK",
-          "name": "Thunderstruck Premium Badge",
-          "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13582,
-          "name": "完成 10 次",
-          "description": "完成 10 次雷霆出击每日登录 SBC。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "50 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 50
-            }
-          ],
-          "nameEn": "Complete 10",
-          "descriptionEn": "Complete the Thunderstruck Daily Log in SBC 10 times."
-        },
-        {
-          "id": 13583,
-          "name": "完成 9 次",
-          "description": "完成 9 次雷霆出击每日登录 SBC。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "30 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 30
-            }
-          ],
-          "nameEn": "Complete 9",
-          "descriptionEn": "Complete the Thunderstruck Daily Log in SBC 9 times."
-        },
-        {
-          "id": 13584,
-          "name": "完成 7 组 SBC",
-          "description": "完成 7 次雷霆出击每日登录 SBC。",
-          "awards": [
-            {
-              "type": "EVO_UNLOCK",
-              "name": "Pink Lightning",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
-            }
-          ],
-          "nameEn": "Complete 7",
-          "descriptionEn": "Complete the Thunderstruck Daily Log in SBC 7 times."
-        },
-        {
-          "id": 13585,
-          "name": "完成 5 项挑战",
-          "description": "完成 5 次雷霆出击每日登录 SBC。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "30 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 30
-            }
-          ],
-          "nameEn": "Complete 5",
-          "descriptionEn": "Complete the Thunderstruck Daily Log in SBC 5 times."
-        },
-        {
-          "id": 13586,
-          "name": "完成 4 项挑战",
-          "description": "完成 4 次雷霆出击每日登录 SBC。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "15 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 15
-            }
-          ],
-          "nameEn": "Complete 4",
-          "descriptionEn": "Complete the Thunderstruck Daily Log in SBC 4 times."
-        },
-        {
-          "id": 13587,
-          "name": "完成 3 项挑战",
-          "description": "完成 3 次雷霆出击每日登录 SBC。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "15 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 15
-            }
-          ],
-          "nameEn": "Complete 3",
-          "descriptionEn": "Complete the Thunderstruck Daily Log in SBC 3 times."
-        },
-        {
-          "id": 13588,
-          "name": "完成 2 项挑战",
-          "description": "完成 2 次雷霆出击每日登录 SBC。",
-          "awards": [
-            {
-              "type": "PLAYER_ITEM",
-              "name": "Warren Zaïre-Emery (Loan)",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/ja/27-50602321.64450623b9474161d2f279f6e1a84dd3454187a4fe97ed353ac25f6913ccb8d7.webp",
-              "playerItem": {
-                "name": "Warren Zaïre-Emery",
-                "eaId": 50602321,
-                "rating": 0,
-                "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-50602321.a33a9edaae75ed669169ae55ee92a55a0015615a137c0cfc4a89d6c8a0d9f70f.webp"
+              "pack": {
+                "name": "5x 84+ Gold Players Pack",
+                "description": "Contains 5 Gold Player Items, rated 84 or higher."
               }
-            },
-            {
-              "type": "EVENT_TOKEN",
-              "name": "25 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 25
             }
           ],
-          "nameEn": "Complete 2",
-          "descriptionEn": "Complete the Thunderstruck Daily Log in SBC 2 times."
+          "nameEn": "Complete Ultimate Weekly Play Completionist Week 3",
+          "descriptionEn": "Complete the Ultimate Weekly Play Completionist Week 3"
         },
         {
-          "id": 13589,
-          "name": "完成 1 项挑战",
-          "description": "完成 1 次雷霆出击每日登录 SBC。",
+          "id": 13542,
+          "name": "完成终极每周参赛完美主义者第 2 周",
+          "description": "完成终极每周参赛完美主义者第 2 周。",
           "awards": [
             {
-              "type": "EVO_UNLOCK",
-              "name": "Thunderstruck Regular Badge",
+              "type": "PACK",
+              "name": "10X 80+ Gold Players Pack",
               "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
-            },
-            {
-              "type": "EVENT_TOKEN",
-              "name": "25 Thunderstruck Tokens",
-              "count": 1,
-              "eventToken": 25
+              "pack": {
+                "name": "10x 80+ Gold Players Pack",
+                "description": "Contains 10 Gold Player Items, rated 80 or higher."
+              }
             }
           ],
-          "nameEn": "Complete 1",
-          "descriptionEn": "Complete the Thunderstruck Daily Log in SBC 1 time."
+          "nameEn": "Complete Ultimate Weekly Play Completionist Week 2",
+          "descriptionEn": "Complete the Ultimate Weekly Play Completionist Week 2"
+        },
+        {
+          "id": 13543,
+          "name": "完成终极每周参赛完美主义者第 1 周",
+          "description": "完成终极每周参赛完美主义者第 1 周。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "5X 80+ Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "5x 80+ Gold Players Pack",
+                "description": "Contains 5 Gold Player Items, rated 80 or higher."
+              }
+            }
+          ],
+          "nameEn": "Complete Ultimate Weekly Play Completionist Week 1",
+          "descriptionEn": "Complete the Ultimate Weekly Play Completionist Week 1"
         }
       ],
-      "nameEn": "Daily Login Upgrade SBC Completionist",
-      "descriptionEn": "Complete the Daily Login Upgrade SBC Completionist to earn additional rewards! All rewards are untradeable."
+      "nameEn": "Ultimate Weekly Play Completionist",
+      "descriptionEn": "Complete the Ultimate Weekly Play Completionist to earn bonus rewards! All rewards are untradeable."
     },
     {
       "id": 2688,
@@ -2211,7 +1568,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
       "description": "在FUT 名人堂：觉醒收藏馆藏集中取得进展，获取专属装饰物品奖励！",
       "startTime": "2026-11-13T18:00:00Z",
       "endTime": "2026-12-11T17:59:59Z",
@@ -2315,107 +1672,6 @@
       "descriptionEn": "Make progress in the Hall of FUT: Unleashed Gallery Set and earn exclusive vanity rewards!"
     },
     {
-      "id": 2691,
-      "slug": "208-ultimate-weekly-play-completionist",
-      "name": "终极每周参赛完美主义者",
-      "category": {
-        "slug": "campaigns",
-        "name": "Campaigns"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "完成终极每周参赛完美主义者以获取额外奖励！所有奖励都不可交易。",
-      "startTime": "2026-11-13T18:00:00Z",
-      "endTime": "2026-12-11T17:59:59Z",
-      "tasksCount": 4,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "ITEM",
-          "name": "1 Of 3 Hall Of Fut Unleashed Guarantee Pp",
-          "count": 1
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13540,
-          "name": "完成终极每周参赛完美主义者第 4 周",
-          "description": "完成终极每周参赛完美主义者第 4 周。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "3X 85+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "3x 85+ Gold Players Pack",
-                "description": "Contains 3 Gold Player Items, rated 85 or higher."
-              }
-            }
-          ],
-          "nameEn": "Complete Ultimate Weekly Play Completionist Week 4",
-          "descriptionEn": "Complete the Ultimate Weekly Play Completionist Week 4"
-        },
-        {
-          "id": 13541,
-          "name": "完成终极每周参赛完美主义者第 3 周",
-          "description": "完成终极每周参赛完美主义者第 3 周。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "5X 84+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "5x 84+ Gold Players Pack",
-                "description": "Contains 5 Gold Player Items, rated 84 or higher."
-              }
-            }
-          ],
-          "nameEn": "Complete Ultimate Weekly Play Completionist Week 3",
-          "descriptionEn": "Complete the Ultimate Weekly Play Completionist Week 3"
-        },
-        {
-          "id": 13542,
-          "name": "完成终极每周参赛完美主义者第 2 周",
-          "description": "完成终极每周参赛完美主义者第 2 周。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "10X 80+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "10x 80+ Gold Players Pack",
-                "description": "Contains 10 Gold Player Items, rated 80 or higher."
-              }
-            }
-          ],
-          "nameEn": "Complete Ultimate Weekly Play Completionist Week 2",
-          "descriptionEn": "Complete the Ultimate Weekly Play Completionist Week 2"
-        },
-        {
-          "id": 13543,
-          "name": "完成终极每周参赛完美主义者第 1 周",
-          "description": "完成终极每周参赛完美主义者第 1 周。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "5X 80+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "5x 80+ Gold Players Pack",
-                "description": "Contains 5 Gold Player Items, rated 80 or higher."
-              }
-            }
-          ],
-          "nameEn": "Complete Ultimate Weekly Play Completionist Week 1",
-          "descriptionEn": "Complete the Ultimate Weekly Play Completionist Week 1"
-        }
-      ],
-      "nameEn": "Ultimate Weekly Play Completionist",
-      "descriptionEn": "Complete the Ultimate Weekly Play Completionist to earn bonus rewards! All rewards are untradeable."
-    },
-    {
       "id": 2607,
       "slug": "123-gallery-foundations",
       "name": "收藏馆基础",
@@ -2423,7 +1679,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
       "description": "了解收藏馆的基本玩法！为藏集评级并完成藏集，达到 S 级，并在探索收藏馆各项内容的过程中逐步提升收藏馆等级。所有奖励均不可交易。",
       "startTime": "2026-09-25T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -2546,7 +1802,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
       "description": "完成此目标并从下列阵容基础球员物品中选择 1 件获取：Miley（英超）、Moi Gómez（EA SPORTS 西甲）、Banzuzi（德甲）或 Danois（法甲）。所有奖励均不可交易。",
       "startTime": "2026-09-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -2590,7 +1846,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
       "description": "完成以 AFC 里士满及其经理 Ted Lasso 为主题的挑战，获取专属奖励！所有奖励均不可交易。",
       "startTime": "2026-09-11T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -2721,18 +1977,18 @@
       "descriptionEn": "Complete challenges celebrating manager Ted Lasso and AFC Richmond to earn exclusive rewards! All rewards are untradeable."
     },
     {
-      "id": 2576,
-      "slug": "43-rivals-milestone",
-      "name": "Rivals 里程碑",
+      "id": 2564,
+      "slug": "27-rising-through-the-ranks",
+      "name": "Rising Through the Ranks",
       "category": {
-        "slug": "milestones",
-        "name": "Milestones"
+        "slug": "foundations",
+        "name": "Foundations"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "终极技术考验在 Division Rivals 中等待着您。与对手一决高下并夺取胜利。",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "All good clubs need polishing on and off the pitch. Complete these maintenance objectives to earn rewards. All rewards are untradeable.",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
-      "tasksCount": 3,
+      "tasksCount": 5,
       "isNew": false,
       "isExpired": false,
       "isPermanent": false,
@@ -2740,163 +1996,134 @@
       "awards": [
         {
           "type": "PACK",
-          "name": "2X 82+ Gold Players Pack",
+          "name": "2X 80-83 Premier League Gold Players Pack",
           "count": 1,
           "pack": {
-            "name": "2x 82+ Gold Players Pack",
-            "description": "Contains 2 Gold Player Items, rated 82 or higher."
+            "name": "2x 80-83 Premier League Gold Players Pack",
+            "description": "Contains 2 Premier League Gold Player Items, rated between 80 and 83."
           }
+        },
+        {
+          "type": "AWARD",
+          "name": "Transfer Market Access",
+          "count": 1
         }
       ],
       "objectives": [
         {
-          "id": 13054,
-          "name": "踢 15 场",
-          "description": "参加 15 场 Rivals 比赛。",
+          "id": 13008,
+          "name": "消耗品 热潮",
+          "description": "应用消耗品 项目。",
           "awards": [
+            {
+              "type": "PACK",
+              "name": "Small Silver Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "Small Silver Players Pack",
+                "description": "Includes 6 Silver Player Items."
+              }
+            },
             {
               "type": "COINS",
-              "name": "5,000 Coins",
+              "name": "200 Coins",
               "count": 1,
-              "coins": 5000
-            },
-            {
-              "type": "PACK",
-              "name": "75+ Gold Player Pack",
-              "count": 1,
-              "pack": {
-                "name": "75+ Gold Player Pack",
-                "description": "Contains 1 Gold Player Item, rated 75 or higher."
-              }
+              "coins": 200
             }
           ],
-          "nameEn": "Play 15",
-          "descriptionEn": "Play 15 Rivals matches."
+          "nameEn": "Consumable Craze",
+          "descriptionEn": "Apply a Consumable item."
         },
         {
-          "id": 13055,
-          "name": "踢 10 场",
-          "description": "参加 10 场 Rivals 比赛。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "1 Of 2 78+ Gold Player Pick",
-              "count": 1
-            }
-          ],
-          "nameEn": "Play 10",
-          "descriptionEn": "Play 10 Rivals matches."
-        },
-        {
-          "id": 13056,
-          "name": "踢 5 场",
-          "description": "参加 5 场 Rivals 比赛。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "1 Of 2 77+ Gold Player Pick",
-              "count": 1
-            }
-          ],
-          "nameEn": "Play 5",
-          "descriptionEn": "Play 5 Rivals matches."
-        }
-      ],
-      "nameEn": "Rivals Milestone",
-      "descriptionEn": "The ultimate test of skill awaits in Division Rivals. Battle against the competition and emerge victorious."
-    },
-    {
-      "id": 2575,
-      "slug": "42-squad-battles-milestone",
-      "name": "Squad Battles 里程碑",
-      "category": {
-        "slug": "milestones",
-        "name": "Milestones"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "挑战已然开启。踏上 Squad Battles 赛场，一路过关斩将。",
-      "startTime": "2026-08-17T17:00:00Z",
-      "endTime": "2031-10-01T16:59:59Z",
-      "tasksCount": 3,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "PACK",
-          "name": "Large Gold Pack",
-          "count": 1,
-          "pack": {
-            "name": "Large Gold Pack",
-            "description": "Contains 12 gold items, including at least 3 player items, with 2 guaranteed to be 75-82."
-          }
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13051,
-          "name": "踢 15 场",
-          "description": "参加 15 场任意难度的 Squad Battles 比赛。",
+          "id": 13009,
+          "name": "款式和材质",
+          "description": "应用化学风格 项目。",
           "awards": [
             {
               "type": "PACK",
-              "name": "75+ Gold Player Pack",
+              "name": "Consumables Pack",
               "count": 1,
               "pack": {
-                "name": "75+ Gold Player Pack",
-                "description": "Contains 1 Gold Player Item, rated 75 or higher."
+                "name": "Consumables Pack",
+                "description": "Includes 12 Gold Consumable Items."
               }
             },
             {
-              "type": "PACK",
-              "name": "X2 Players Pack",
+              "type": "COINS",
+              "name": "200 Coins",
               "count": 1,
-              "pack": {
-                "name": "x2 Players Pack",
-                "description": "Includes 2 Player Items."
-              }
+              "coins": 200
             }
           ],
-          "nameEn": "Play 15",
-          "descriptionEn": "Play 15 Squad Battles Matches on any difficulty."
+          "nameEn": "Style and Substance",
+          "descriptionEn": "Apply a Chemistry Style item."
         },
         {
-          "id": 13052,
-          "name": "踢 10 场",
-          "description": "参加 10 场任意难度的 Squad Battles 比赛。",
+          "id": 13010,
+          "name": "修身設計",
+          "description": "更改你的俱乐部阵型。",
           "awards": [
             {
               "type": "PACK",
-              "name": "75+ Gold Player Pack",
+              "name": "Small Silver Players Pack",
               "count": 1,
               "pack": {
-                "name": "75+ Gold Player Pack",
-                "description": "Contains 1 Gold Player Item, rated 75 or higher."
+                "name": "Small Silver Players Pack",
+                "description": "Includes 6 Silver Player Items."
               }
+            },
+            {
+              "type": "COINS",
+              "name": "200 Coins",
+              "count": 1,
+              "coins": 200
             }
           ],
-          "nameEn": "Play 10",
-          "descriptionEn": "Play 10 Squad Battles Matches on any difficulty."
+          "nameEn": "Form Fitting",
+          "descriptionEn": "Change your Club's Formation."
         },
         {
-          "id": 13053,
-          "name": "踢 5 场",
-          "description": "参加 5 场任意难度的 Squad Battles 比赛。",
+          "id": 13011,
+          "name": "对于Club和Crest",
+          "description": "更改你的名字",
           "awards": [
             {
               "type": "ITEM",
-              "name": "Coin Boost",
+              "name": "Sentinel",
               "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004066.png"
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003106.png"
+            },
+            {
+              "type": "COINS",
+              "name": "200 Coins",
+              "count": 1,
+              "coins": 200
             }
           ],
-          "nameEn": "Play 5",
-          "descriptionEn": "Play 5 Squad Battles Matches on any difficulty."
+          "nameEn": "For Club and Crest",
+          "descriptionEn": "Change your Club name."
+        },
+        {
+          "id": 13012,
+          "name": "进行1场",
+          "description": "在任意 FUT 游戏模式中进行一场比赛。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "1 Of 2 79+ Premier League Gold Player Pick",
+              "count": 1
+            },
+            {
+              "type": "XP",
+              "name": "250 SP",
+              "count": 1,
+              "xp": 250
+            }
+          ],
+          "nameEn": "Play 1",
+          "descriptionEn": "Play a match in any FUT game mode."
         }
-      ],
-      "nameEn": "Squad Battles Milestone",
-      "descriptionEn": "The challenge is set. Take to the pitch in Squad Battles and battle through the competition."
+      ]
     },
     {
       "id": 2574,
@@ -2906,7 +2133,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
       "description": "熟悉实时赛事比赛。",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -2978,185 +2205,6 @@
       "descriptionEn": "Get acquainted with Live Events matches."
     },
     {
-      "id": 2573,
-      "slug": "47-transfer-market-milestone",
-      "name": "转会市场里程碑",
-      "category": {
-        "slug": "milestones",
-        "name": "Milestones"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "运筹帷幄，成为转会市场大师！",
-      "startTime": "2026-08-17T17:00:00Z",
-      "endTime": "2031-10-01T16:59:59Z",
-      "tasksCount": 4,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "ITEM",
-          "name": "Coin Boost",
-          "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004068.png"
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13044,
-          "name": "挂牌出售 50 名球员",
-          "description": "在转会市场中挂牌出售 50 名球员。",
-          "awards": [
-            {
-              "type": "COINS",
-              "name": "5,000 Coins",
-              "count": 1,
-              "coins": 5000
-            }
-          ],
-          "nameEn": "List 50",
-          "descriptionEn": "List 50 players on the Transfer Market."
-        },
-        {
-          "id": 13045,
-          "name": "挂牌出售 25 名球员",
-          "description": "在转会市场中挂牌出售 25 名球员。",
-          "awards": [
-            {
-              "type": "COINS",
-              "name": "2,500 Coins",
-              "count": 1,
-              "coins": 2500
-            }
-          ],
-          "nameEn": "List 25",
-          "descriptionEn": "List 25 players on the Transfer Market."
-        },
-        {
-          "id": 13046,
-          "name": "50 次立即购买",
-          "description": "使用“立即购买”从转会市场中购买 50 名球员。",
-          "awards": [
-            {
-              "type": "COINS",
-              "name": "5,000 Coins",
-              "count": 1,
-              "coins": 5000
-            }
-          ],
-          "nameEn": "50 Buy Now",
-          "descriptionEn": "Buy 50 players using Buy Now on the Transfer Market."
-        },
-        {
-          "id": 13047,
-          "name": "25 次立即购买",
-          "description": "使用“立即购买”从转会市场中购买 25 名球员。",
-          "awards": [
-            {
-              "type": "COINS",
-              "name": "2,500 Coins",
-              "count": 1,
-              "coins": 2500
-            }
-          ],
-          "nameEn": "25 Buy Now",
-          "descriptionEn": "Buy 25 players using Buy Now on the Transfer Market."
-        }
-      ],
-      "nameEn": "Transfer Market Milestone",
-      "descriptionEn": "Wheel and deal your way to Transfer Market Mastery!"
-    },
-    {
-      "id": 2568,
-      "slug": "45-draft-milestone",
-      "name": "Draft 里程碑",
-      "category": {
-        "slug": "milestones",
-        "name": "Milestones"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "游玩 Draft 模式，开辟辉煌之路！",
-      "startTime": "2026-08-17T17:00:00Z",
-      "endTime": "2031-10-01T16:59:59Z",
-      "tasksCount": 3,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "PACK",
-          "name": "Large Gold Pack",
-          "count": 1,
-          "pack": {
-            "name": "Large Gold Pack",
-            "description": "Contains 12 gold items, including at least 3 player items, with 2 guaranteed to be 75-82."
-          }
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13026,
-          "name": "踢 15 场",
-          "description": "参加 15 场 Draft 比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "75+ Gold Player Pack",
-              "count": 1,
-              "pack": {
-                "name": "75+ Gold Player Pack",
-                "description": "Contains 1 Gold Player Item, rated 75 or higher."
-              }
-            },
-            {
-              "type": "PACK",
-              "name": "X2 Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "x2 Players Pack",
-                "description": "Includes 2 Player Items."
-              }
-            }
-          ],
-          "nameEn": "Play 15",
-          "descriptionEn": "Play 15 Draft matches."
-        },
-        {
-          "id": 13027,
-          "name": "踢 10 场",
-          "description": "参加 10 场 Draft 比赛。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "1 Of 2 78+ Gold Player Pick",
-              "count": 1
-            }
-          ],
-          "nameEn": "Play 10",
-          "descriptionEn": "Play 10 Draft matches."
-        },
-        {
-          "id": 13028,
-          "name": "踢 5 场",
-          "description": "参加 5 场 Draft 比赛。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "Coin Boost",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004066.png"
-            }
-          ],
-          "nameEn": "Play 5",
-          "descriptionEn": "Play 5 Draft matches."
-        }
-      ],
-      "nameEn": "Draft Milestone",
-      "descriptionEn": "Draft your path to greatness!"
-    },
-    {
       "id": 2566,
       "slug": "25-the-journey-begins",
       "name": "The Journey Begins",
@@ -3164,7 +2212,7 @@
         "slug": "foundations",
         "name": "Foundations"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
       "description": "PVE Live Events offer a new way to play. Compete, earn and upgrade your way to the top. All rewards are untradeable.",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3299,15 +2347,15 @@
       ]
     },
     {
-      "id": 2569,
-      "slug": "46-co-op-milestone",
-      "name": "合作模式里程碑",
+      "id": 2585,
+      "slug": "53-rivals-mastery",
+      "name": "Rivals 大师",
       "category": {
-        "slug": "milestones",
-        "name": "Milestones"
+        "slug": "mastery",
+        "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "与好友组队，开始合作模式之旅！",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "击败您的 Rivals 对手，证明自己才是史上最佳！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
       "tasksCount": 3,
@@ -3317,317 +2365,84 @@
       "isLocked": false,
       "awards": [
         {
-          "type": "COINS",
-          "name": "5,000 Coins",
-          "count": 1,
-          "coins": 5000
-        },
-        {
           "type": "PACK",
-          "name": "80+ Gold Player Pack",
+          "name": "Large Gold Players Pack",
           "count": 1,
           "pack": {
-            "name": "80+ Gold Player Pack",
-            "description": "Contains 1 Gold Player Item, rated 80 or higher."
+            "name": "Large Gold Players Pack",
+            "description": "Includes 12 Gold Player Items, with 2 guaranteed to be rated 82 or higher."
           }
         }
       ],
       "objectives": [
         {
-          "id": 13029,
-          "name": "踢 50 场",
-          "description": "参加 50 场合作模式比赛。",
+          "id": 13089,
+          "name": "赢 100 场",
+          "description": "赢得 100 场 Rivals 比赛。",
           "awards": [
             {
               "type": "PACK",
-              "name": "75+ Gold Player Pack",
+              "name": "Giant Gold Pack",
               "count": 1,
               "pack": {
-                "name": "75+ Gold Player Pack",
-                "description": "Contains 1 Gold Player Item, rated 75 or higher."
+                "name": "Giant Gold Pack",
+                "description": "Contains 30 Gold Items, including at least 10 Player Items with 1 guaranteed to be 82+ and 4 guaranteed to be 75-82."
               }
-            },
+            }
+          ],
+          "nameEn": "Win 100",
+          "descriptionEn": "Win 100 Rivals matches."
+        },
+        {
+          "id": 13090,
+          "name": "赢 50 场",
+          "description": "赢得 50 场 Rivals 比赛。",
+          "awards": [
             {
               "type": "PACK",
-              "name": "X2 Players Pack",
+              "name": "10X 78+ Gold Players Pack",
               "count": 1,
               "pack": {
-                "name": "x2 Players Pack",
-                "description": "Includes 2 Player Items."
+                "name": "10x 78+ Gold Players Pack",
+                "description": "Contains 10 Gold Player Items, rated 78 or higher."
               }
             }
           ],
-          "nameEn": "Play 50",
-          "descriptionEn": "Play 50 Co-Op matches."
+          "nameEn": "Win 50",
+          "descriptionEn": "Win 50 Rivals matches."
         },
         {
-          "id": 13030,
-          "name": "踢 10 场",
-          "description": "参加 10 场合作模式比赛。",
+          "id": 13091,
+          "name": "赢 25 场",
+          "description": "赢得 25 场 Rivals 比赛。",
           "awards": [
             {
-              "type": "ITEM",
-              "name": "1 Of 2 78+ Gold Player Pick",
-              "count": 1
-            }
-          ],
-          "nameEn": "Play 10",
-          "descriptionEn": "Play 10 Co-Op matches."
-        },
-        {
-          "id": 13031,
-          "name": "踢 5 场",
-          "description": "参加 5 场合作模式比赛。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "Coin Boost",
+              "type": "PACK",
+              "name": "Large Gold Pack",
               "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004066.png"
+              "pack": {
+                "name": "Large Gold Pack",
+                "description": "Contains 12 gold items, including at least 3 player items, with 2 guaranteed to be 75-82."
+              }
             }
           ],
-          "nameEn": "Play 5",
-          "descriptionEn": "Play 5 Co-Op matches."
+          "nameEn": "Win 25",
+          "descriptionEn": "Win 25 Rivals matches."
         }
       ],
-      "nameEn": "Co-Op Milestone",
-      "descriptionEn": "Team up with Friends to embark on the Co-op journey!"
+      "nameEn": "Rivals Mastery",
+      "descriptionEn": "Beat your Rivals to prove you are the G.O.A.T!"
     },
     {
-      "id": 2570,
-      "slug": "50-rush-milestone",
-      "name": "Rush 里程碑",
+      "id": 2568,
+      "slug": "45-draft-milestone",
+      "name": "Draft 里程碑",
       "category": {
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "组队并与其他玩家一同完成 Rush 奖励目标，力争在 Rush 中称王称霸！",
-      "startTime": "2026-08-17T17:00:00Z",
-      "endTime": "2031-10-01T16:59:59Z",
-      "tasksCount": 6,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "ITEM",
-          "name": "1 Of 2 78+ Gold Player Pick",
-          "count": 1
-        },
-        {
-          "type": "ITEM",
-          "name": "Coin Boost",
-          "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004066.png"
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13032,
-          "name": "攻入 20 球",
-          "description": "在 Rush 比赛中全队累计攻入 20 球。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "Small Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "Small Gold Players Pack",
-                "description": "Includes 6 Gold Player Items."
-              }
-            }
-          ],
-          "nameEn": "Score 20",
-          "descriptionEn": "Score 20 goals as a team in Rush."
-        },
-        {
-          "id": 13033,
-          "name": "完成 20 个奖励目标",
-          "description": "完成 20 个 Rush 奖励目标。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "2x 75+ Gold Player Pack",
-              "count": 2,
-              "pack": {
-                "name": "75+ Gold Player Pack",
-                "description": "Contains 1 Gold Player Item, rated 75 or higher."
-              }
-            }
-          ],
-          "nameEn": "Complete 20 Bonuses",
-          "descriptionEn": "Complete 20 Rush bonuses."
-        },
-        {
-          "id": 13034,
-          "name": "完成 10 个奖励目标",
-          "description": "完成 10 个 Rush 奖励目标。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "75+ Gold Player Pack",
-              "count": 1,
-              "pack": {
-                "name": "75+ Gold Player Pack",
-                "description": "Contains 1 Gold Player Item, rated 75 or higher."
-              }
-            }
-          ],
-          "nameEn": "Complete 10 Bonuses",
-          "descriptionEn": "Complete 10 Rush bonuses."
-        },
-        {
-          "id": 13035,
-          "name": "踢 15 场",
-          "description": "参加 15 场 Rush 比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "Jumbo Gold Pack",
-              "count": 1,
-              "pack": {
-                "name": "Jumbo Gold Pack",
-                "description": "Contains 24 Gold Items, including at least 7 Player Items with 6 guaranteed to be 75-82."
-              }
-            }
-          ],
-          "nameEn": "Play 15",
-          "descriptionEn": "Play 15 Rush matches."
-        },
-        {
-          "id": 13036,
-          "name": "踢 10 场",
-          "description": "参加 10 场 Rush 比赛。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "1 Of 2 78+ Gold Player Pick",
-              "count": 1
-            }
-          ],
-          "nameEn": "Play 10",
-          "descriptionEn": "Play 10 Rush matches."
-        },
-        {
-          "id": 13037,
-          "name": "踢 5 场",
-          "description": "参加 5 场 Rush 比赛。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "1 Of 2 78+ Gold Player Pick",
-              "count": 1
-            }
-          ],
-          "nameEn": "Play 5",
-          "descriptionEn": "Play 5 Rush matches."
-        }
-      ],
-      "nameEn": "Rush Milestone",
-      "descriptionEn": "Squad up and complete Rush bonuses alongside other players as you try to reign supreme in Rush!"
-    },
-    {
-      "id": 2571,
-      "slug": "51-moments-stars-milestone",
-      "name": "时刻星星里程碑",
-      "category": {
-        "slug": "milestones",
-        "name": "Milestones"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "完成时刻挑战以获取星星，展现您的足球统治力！",
-      "startTime": "2026-08-17T17:00:00Z",
-      "endTime": "2031-10-01T16:59:59Z",
-      "tasksCount": 3,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "ITEM",
-          "name": "Coin Boost",
-          "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004069.png"
-        },
-        {
-          "type": "COINS",
-          "name": "5,000 Coins",
-          "count": 1,
-          "coins": 5000
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13038,
-          "name": "60 颗星星",
-          "description": "完成时刻挑战，获取 60 颗星星。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "Small Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "Small Gold Players Pack",
-                "description": "Includes 6 Gold Player Items."
-              }
-            }
-          ],
-          "nameEn": "60 Stars",
-          "descriptionEn": "Complete Moments challenges to earn 60 Stars."
-        },
-        {
-          "id": 13039,
-          "name": "30 颗星星",
-          "description": "完成时刻挑战，获取 30 颗星星。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "Large Silver Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "Large Silver Players Pack",
-                "description": "Includes 12 Silver Player Items."
-              }
-            }
-          ],
-          "nameEn": "30 Stars",
-          "descriptionEn": "Complete Moments challenges to earn 30 Stars."
-        },
-        {
-          "id": 13040,
-          "name": "15 颗星星",
-          "description": "完成时刻挑战，获取 15 颗星星。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "Large Bronze Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "Large Bronze Players Pack",
-                "description": "Includes 12 Bronze Player Items."
-              }
-            }
-          ],
-          "nameEn": "15 Stars",
-          "descriptionEn": "Complete Moments challenges to earn 15 Stars."
-        }
-      ],
-      "nameEn": "Moments Stars Milestone",
-      "descriptionEn": "Complete Moments challenges and earn stars to show your football dominance!"
-    },
-    {
-      "id": 2572,
-      "slug": "49-squad-building-milestone",
-      "name": "阵容创建里程碑",
-      "category": {
-        "slug": "milestones",
-        "name": "Milestones"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "构建您自己的道路，成为阵容创建大师！",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "游玩 Draft 模式，开辟辉煌之路！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
       "tasksCount": 3,
@@ -3648,388 +2463,96 @@
       ],
       "objectives": [
         {
-          "id": 13041,
-          "name": "25 组 SBC",
-          "description": "完成 25 组阵容创建挑战。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "Small Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "Small Gold Players Pack",
-                "description": "Includes 6 Gold Player Items."
-              }
-            }
-          ],
-          "nameEn": "25 SBCs",
-          "descriptionEn": "Complete 25 Squad Building Challenge groups."
-        },
-        {
-          "id": 13042,
-          "name": "10 组 SBC",
-          "description": "完成 10 组阵容创建挑战。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "Jumbo Gold Pack",
-              "count": 1,
-              "pack": {
-                "name": "Jumbo Gold Pack",
-                "description": "Contains 24 Gold Items, including at least 7 Player Items with 6 guaranteed to be 75-82."
-              }
-            }
-          ],
-          "nameEn": "10 SBCs",
-          "descriptionEn": "Complete 10 Squad Building Challenge groups."
-        },
-        {
-          "id": 13043,
-          "name": "5 组 SBC",
-          "description": "完成 5 组阵容创建挑战。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "1 Of 3 79+ Gold Player Pick",
-              "count": 1
-            }
-          ],
-          "nameEn": "5 SBCs",
-          "descriptionEn": "Complete 5 Squad Building Challenge groups."
-        }
-      ],
-      "nameEn": "Squad Building Milestone",
-      "descriptionEn": "Build your way up to become a Squad Building Master!"
-    },
-    {
-      "id": 2563,
-      "slug": "28-total-football",
-      "name": "Total Football",
-      "category": {
-        "slug": "foundations",
-        "name": "Foundations"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "Prove your worth by completing each of the Foundation Objectives groups to earn big rewards. All rewards are untradeable.",
-      "startTime": "2026-08-17T17:00:00Z",
-      "endTime": "2031-10-01T16:59:59Z",
-      "tasksCount": 3,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "PACK",
-          "name": "Gold Players Pack",
-          "count": 1,
-          "pack": {
-            "name": "Gold Players Pack",
-            "description": "Includes 12 Gold Player Items."
-          }
-        },
-        {
-          "type": "PLAYER_ITEM",
-          "name": "Charalampos Kostoulas",
-          "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/ja/27-50405533.3b86e6703ccd8f21afaaa56937040d61f9bb8aff6661f672603595f4203005e2.webp",
-          "playerItem": {
-            "name": "Charalampos Kostoulas",
-            "eaId": 50405533,
-            "rating": 0,
-            "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-50405533.505390a2f34ced8a6eefa4bc0493861c79aba83e40117a157dc9a50926c1581b.webp"
-          }
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13005,
-          "name": "完成“扶摇直上”",
-          "description": "完全完成“扶摇直上”任务目标分组。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "82+ Gold Player Pack",
-              "count": 1,
-              "pack": {
-                "name": "82+ Gold Player Pack",
-                "description": "Contains 1 Gold Player Item, rated 82 or higher."
-              }
-            },
-            {
-              "type": "XP",
-              "name": "100 SP",
-              "count": 1,
-              "xp": 100
-            }
-          ],
-          "nameEn": "Complete 'Rising Through the Ranks'",
-          "descriptionEn": "Fully complete the 'Rising Through the Ranks' Objectives Group."
-        },
-        {
-          "id": 13006,
-          "name": "完成“线队梦想”",
-          "description": "完全完成“线队梦想”任务目标分组。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "1 Of 3 80+ Gold Player Pick",
-              "count": 1
-            },
-            {
-              "type": "XP",
-              "name": "100 SP",
-              "count": 1,
-              "xp": 100
-            }
-          ],
-          "nameEn": "Complete 'First Team Dreams'",
-          "descriptionEn": "Fully complete the 'First Team Dreams' Objectives Group."
-        },
-        {
-          "id": 13007,
-          "name": "完成“踏上征程”",
-          "description": "完全完成“踏上征程”任务目标分组。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "1 Of 3 75+ Gold Player Pick",
-              "count": 1
-            },
-            {
-              "type": "XP",
-              "name": "100 SP",
-              "count": 1,
-              "xp": 100
-            }
-          ],
-          "nameEn": "Complete 'The Journey Begins'",
-          "descriptionEn": "Fully complete the 'The Journey Begins' Objectives Group."
-        }
-      ]
-    },
-    {
-      "id": 2577,
-      "slug": "44-champions-milestone",
-      "name": "冠军赛里程碑",
-      "category": {
-        "slug": "milestones",
-        "name": "Milestones"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "舞台已经搭好！向所有人证明您有实力成为黄金史上最佳！",
-      "startTime": "2026-08-17T17:00:00Z",
-      "endTime": "2031-10-01T16:59:59Z",
-      "tasksCount": 3,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "COINS",
-          "name": "5,000 Coins",
-          "count": 1,
-          "coins": 5000
-        },
-        {
-          "type": "PACK",
-          "name": "81+ Gold Player Pack",
-          "count": 1,
-          "pack": {
-            "name": "81+ Gold Player Pack",
-            "description": "Contains 1 Gold Player Item, rated 81 or higher."
-          }
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13057,
+          "id": 13026,
           "name": "踢 15 场",
-          "description": "参加 15 场冠军赛比赛。",
+          "description": "参加 15 场 Draft 比赛。",
           "awards": [
             {
               "type": "PACK",
-              "name": "4X 81+ Gold Players Pack",
+              "name": "75+ Gold Player Pack",
               "count": 1,
               "pack": {
-                "name": "4x 81+ Gold Players Pack",
-                "description": "Contains 4 Gold Player Items, rated 81 or higher."
+                "name": "75+ Gold Player Pack",
+                "description": "Contains 1 Gold Player Item, rated 75 or higher."
+              }
+            },
+            {
+              "type": "PACK",
+              "name": "X2 Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "x2 Players Pack",
+                "description": "Includes 2 Player Items."
               }
             }
           ],
           "nameEn": "Play 15",
-          "descriptionEn": "Play 15 Champions matches."
+          "descriptionEn": "Play 15 Draft matches."
         },
         {
-          "id": 13058,
+          "id": 13027,
           "name": "踢 10 场",
-          "description": "参加 10 场冠军赛比赛。",
+          "description": "参加 10 场 Draft 比赛。",
           "awards": [
             {
-              "type": "PACK",
-              "name": "75-83 Gold Player Pack",
-              "count": 1,
-              "pack": {
-                "name": "75-83 Gold Player Pack",
-                "description": "Contains 1 Gold Player Item, rated between 75 and 83."
-              }
+              "type": "ITEM",
+              "name": "1 Of 2 78+ Gold Player Pick",
+              "count": 1
             }
           ],
           "nameEn": "Play 10",
-          "descriptionEn": "Play 10 Champions matches."
+          "descriptionEn": "Play 10 Draft matches."
         },
         {
-          "id": 13059,
+          "id": 13028,
           "name": "踢 5 场",
-          "description": "参加 5 场冠军赛比赛。",
+          "description": "参加 5 场 Draft 比赛。",
           "awards": [
             {
               "type": "ITEM",
               "name": "Coin Boost",
               "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004068.png"
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004066.png"
             }
           ],
           "nameEn": "Play 5",
-          "descriptionEn": "Play 5 Champions matches."
+          "descriptionEn": "Play 5 Draft matches."
         }
       ],
-      "nameEn": "Champions Milestone",
-      "descriptionEn": "Every legend has a beginning. Enter Champions and begin your path to becoming the Golden G.O.A.T."
+      "nameEn": "Draft Milestone",
+      "descriptionEn": "Draft your path to greatness!"
     },
     {
-      "id": 2578,
-      "slug": "81-gallery-milestone",
-      "name": "收藏馆里程碑",
-      "category": {
-        "slug": "milestones",
-        "name": "Milestones"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "提升您的收藏馆评分，达到新等级并获取奖励，打造终极俱乐部展览！",
-      "startTime": "2026-08-17T17:00:00Z",
-      "endTime": "2031-10-01T16:59:59Z",
-      "tasksCount": 5,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "EVO_UNLOCK",
-          "name": "Gallery Excellence",
-          "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13060,
-          "name": "25 级",
-          "description": "收藏馆达到 25 级。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "1 Of 5 92+ Holographic Base Icon Player Pick",
-              "count": 1
-            }
-          ],
-          "nameEn": "Level 25",
-          "descriptionEn": "Reach Gallery Level 25."
-        },
-        {
-          "id": 13061,
-          "name": "20 级",
-          "description": "收藏馆达到 20 级。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "1 Of 5 88+ Holographic Base Hero Player Pick",
-              "count": 1
-            }
-          ],
-          "nameEn": "Level 20",
-          "descriptionEn": "Reach Gallery Level 20."
-        },
-        {
-          "id": 13062,
-          "name": "15 级",
-          "description": "收藏馆达到 15 级。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "1 Of 5 Holographic Base Icon Player Pick",
-              "count": 1
-            }
-          ],
-          "nameEn": "Level 15",
-          "descriptionEn": "Reach Gallery Level 15."
-        },
-        {
-          "id": 13063,
-          "name": "10 级",
-          "description": "收藏馆达到 10 级。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "1 Of 5 Holographic Base Hero Player Pick",
-              "count": 1
-            }
-          ],
-          "nameEn": "Level 10",
-          "descriptionEn": "Reach Gallery Level 10."
-        },
-        {
-          "id": 13064,
-          "name": "5 级",
-          "description": "收藏馆达到 5 级。",
-          "awards": [
-            {
-              "type": "PLAYER_ITEM",
-              "name": "Jesús Corona",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/ja/27-50524813.6d1ad357f02221fd681d63ded39ed264e5546c216e4bad1bbf64b0fb29646c6f.webp",
-              "playerItem": {
-                "name": "Jesús Corona",
-                "eaId": 50524813,
-                "rating": 0,
-                "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-50524813.ac436a7f4364b96538fe784a2a9cb683fed4229979403c6d1b5e7ef215a318f1.webp"
-              }
-            }
-          ],
-          "nameEn": "Level 5",
-          "descriptionEn": "Reach Gallery Level 5."
-        }
-      ],
-      "nameEn": "Gallery Milestone",
-      "descriptionEn": "Grow your Gallery Score, hit new levels, and earn rewards to build the ultimate club showcase!"
-    },
-    {
-      "id": 2579,
-      "slug": "59-first-owned-mastery",
-      "name": "一手球员大师",
+      "id": 2582,
+      "slug": "55-transfer-market-mastery",
+      "name": "转会市场大师",
       "category": {
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "使用一手球员（通过组合包、目标和 SBC 获得）组建一支阵容并达成这些里程碑！",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "运筹帷幄，成为转会市场大师！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
-      "tasksCount": 3,
+      "tasksCount": 6,
       "isNew": false,
       "isExpired": false,
       "isPermanent": false,
       "isLocked": false,
       "awards": [
         {
+          "type": "ITEM",
+          "name": "Stadium Trophy",
+          "count": 1,
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/10600072.png"
+        },
+        {
           "type": "PACK",
-          "name": "Giant Gold Pack",
+          "name": "2X 82+ Gold Players Pack",
           "count": 1,
           "pack": {
-            "name": "Giant Gold Pack",
-            "description": "Contains 30 Gold Items, including at least 10 Player Items with 1 guaranteed to be 82+ and 4 guaranteed to be 75-82."
+            "name": "2x 82+ Gold Players Pack",
+            "description": "Contains 2 Gold Player Items, rated 82 or higher."
           }
         },
         {
@@ -4041,27 +2564,180 @@
       ],
       "objectives": [
         {
-          "id": 13065,
-          "name": "一手球员 100 胜",
-          "description": "派出完全由一手球员组成的首发阵容，赢得 100 场任意 FUT 游戏模式比赛。",
+          "id": 13077,
+          "name": "挂牌出售 1000 名球员",
+          "description": "在转会市场中挂牌出售 1000 名球员。",
           "awards": [
             {
               "type": "PACK",
-              "name": "10X 75+ Gold Players Pack",
+              "name": "3X 81+ Gold Players Pack",
               "count": 1,
               "pack": {
-                "name": "10x 75+ Gold Players Pack",
-                "description": "Contains 10 Gold Player Items, rated 75 or higher."
+                "name": "3x 81+ Gold Players Pack",
+                "description": "Contains 3 Gold Player Items, rated 81 or higher."
               }
             }
           ],
-          "nameEn": "First Owned Win 100",
-          "descriptionEn": "Win 100 matches in any FUT game mode with a starting squad of First Owned players."
+          "nameEn": "List 1,000",
+          "descriptionEn": "List 1,000 players on the Transfer Market."
         },
         {
-          "id": 13066,
-          "name": "一手球员 50 胜",
-          "description": "派出完全由一手球员组成的首发阵容，赢得 50 场任意 FUT 游戏模式比赛。",
+          "id": 13078,
+          "name": "挂牌出售 500 名球员",
+          "description": "在转会市场中挂牌出售 500 名球员。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "80+ Gold Player Pack",
+              "count": 1,
+              "pack": {
+                "name": "80+ Gold Player Pack",
+                "description": "Contains 1 Gold Player Item, rated 80 or higher."
+              }
+            },
+            {
+              "type": "COINS",
+              "name": "2,500 Coins",
+              "count": 1,
+              "coins": 2500
+            }
+          ],
+          "nameEn": "List 500",
+          "descriptionEn": "List 500 players on the Transfer Market."
+        },
+        {
+          "id": 13079,
+          "name": "挂牌出售 250 名球员",
+          "description": "在转会市场中挂牌出售 250 名球员。",
+          "awards": [
+            {
+              "type": "COINS",
+              "name": "5,000 Coins",
+              "count": 1,
+              "coins": 5000
+            }
+          ],
+          "nameEn": "List 250",
+          "descriptionEn": "List 250 players on the Transfer Market."
+        },
+        {
+          "id": 13080,
+          "name": "1000 次立即购买",
+          "description": "使用“立即购买”从转会市场中购买 1000 名球员。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "3X 81+ Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "3x 81+ Gold Players Pack",
+                "description": "Contains 3 Gold Player Items, rated 81 or higher."
+              }
+            }
+          ],
+          "nameEn": "1,000 Buy Now",
+          "descriptionEn": "Buy 1,000 players using Buy Now on the Transfer Market."
+        },
+        {
+          "id": 13081,
+          "name": "500 次立即购买",
+          "description": "使用“立即购买”从转会市场中购买 500 名球员。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "80+ Gold Player Pack",
+              "count": 1,
+              "pack": {
+                "name": "80+ Gold Player Pack",
+                "description": "Contains 1 Gold Player Item, rated 80 or higher."
+              }
+            },
+            {
+              "type": "COINS",
+              "name": "2,500 Coins",
+              "count": 1,
+              "coins": 2500
+            }
+          ],
+          "nameEn": "500 Buy Now",
+          "descriptionEn": "Buy 500 players using Buy Now on the Transfer Market."
+        },
+        {
+          "id": 13082,
+          "name": "250 次立即购买",
+          "description": "使用“立即购买”从转会市场中购买 250 名球员。",
+          "awards": [
+            {
+              "type": "COINS",
+              "name": "5,000 Coins",
+              "count": 1,
+              "coins": 5000
+            }
+          ],
+          "nameEn": "250 Buy Now",
+          "descriptionEn": "Buy 250 players using Buy Now on the Transfer Market."
+        }
+      ],
+      "nameEn": "Transfer Market Mastery",
+      "descriptionEn": "Wheel and deal your way to Transfer Market Mastery!"
+    },
+    {
+      "id": 2581,
+      "slug": "56-squad-building-mastery",
+      "name": "阵容创建大师",
+      "category": {
+        "slug": "mastery",
+        "name": "Mastery"
+      },
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "构建您自己的道路，成为阵容创建大师！",
+      "startTime": "2026-08-17T17:00:00Z",
+      "endTime": "2031-10-01T16:59:59Z",
+      "tasksCount": 3,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "ITEM",
+          "name": "Stadium Trophy",
+          "count": 1,
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/10600069.png"
+        },
+        {
+          "type": "PACK",
+          "name": "2X 83+ Gold Players Pack",
+          "count": 1,
+          "pack": {
+            "name": "2x 83+ Gold Players Pack",
+            "description": "Contains 2 Gold Player Items, rated 83 or higher."
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13074,
+          "name": "250 组 SBC",
+          "description": "完成 250 组阵容创建挑战。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "10X 80+ Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "10x 80+ Gold Players Pack",
+                "description": "Contains 10 Gold Player Items, rated 80 or higher."
+              }
+            }
+          ],
+          "nameEn": "250 SBCs",
+          "descriptionEn": "Complete 250 Squad Building Challenge groups."
+        },
+        {
+          "id": 13075,
+          "name": "100 组 SBC",
+          "description": "完成 100 组阵容创建挑战。",
           "awards": [
             {
               "type": "PACK",
@@ -4073,27 +2749,36 @@
               }
             }
           ],
-          "nameEn": "First Owned Win 50",
-          "descriptionEn": "Win 50 matches in any FUT game mode with a starting squad of First Owned players."
+          "nameEn": "100 SBCs",
+          "descriptionEn": "Complete 100 Squad Building Challenge groups."
         },
         {
-          "id": 13067,
-          "name": "一手球员 25 胜",
-          "description": "派出完全由一手球员组成的首发阵容，赢得 25 场任意 FUT 游戏模式比赛。",
+          "id": 13076,
+          "name": "50 组 SBC",
+          "description": "完成 50 组阵容创建挑战。",
           "awards": [
             {
-              "type": "COINS",
-              "name": "10,000 Coins",
+              "type": "PACK",
+              "name": "Jumbo Gold Pack",
               "count": 1,
-              "coins": 10000
+              "pack": {
+                "name": "Jumbo Gold Pack",
+                "description": "Contains 24 Gold Items, including at least 7 Player Items with 6 guaranteed to be 75-82."
+              }
+            },
+            {
+              "type": "COINS",
+              "name": "2,500 Coins",
+              "count": 1,
+              "coins": 2500
             }
           ],
-          "nameEn": "First Owned Win 25",
-          "descriptionEn": "Win 25 matches in any FUT game mode with a starting squad of First Owned players."
+          "nameEn": "50 SBCs",
+          "descriptionEn": "Complete 50 Squad Building Challenge groups."
         }
       ],
-      "nameEn": "First Owned Mastery",
-      "descriptionEn": "Assemble a squad with First Owned (acquired from packs, objectives and SBCs) players and complete these Milestones!"
+      "nameEn": "Squad Building Mastery",
+      "descriptionEn": "Build your way up to become a Squad Building Master!"
     },
     {
       "id": 2580,
@@ -4103,7 +2788,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
       "description": "积累进球和助攻，成为进球/助攻大师！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4267,114 +2952,15 @@
       "descriptionEn": "Tally up your goals and assists and become a G/A Master!"
     },
     {
-      "id": 2581,
-      "slug": "56-squad-building-mastery",
-      "name": "阵容创建大师",
+      "id": 2570,
+      "slug": "50-rush-milestone",
+      "name": "Rush 里程碑",
       "category": {
-        "slug": "mastery",
-        "name": "Mastery"
+        "slug": "milestones",
+        "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "构建您自己的道路，成为阵容创建大师！",
-      "startTime": "2026-08-17T17:00:00Z",
-      "endTime": "2031-10-01T16:59:59Z",
-      "tasksCount": 3,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "ITEM",
-          "name": "Stadium Trophy",
-          "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/10600069.png"
-        },
-        {
-          "type": "PACK",
-          "name": "2X 83+ Gold Players Pack",
-          "count": 1,
-          "pack": {
-            "name": "2x 83+ Gold Players Pack",
-            "description": "Contains 2 Gold Player Items, rated 83 or higher."
-          }
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13074,
-          "name": "250 组 SBC",
-          "description": "完成 250 组阵容创建挑战。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "10X 80+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "10x 80+ Gold Players Pack",
-                "description": "Contains 10 Gold Player Items, rated 80 or higher."
-              }
-            }
-          ],
-          "nameEn": "250 SBCs",
-          "descriptionEn": "Complete 250 Squad Building Challenge groups."
-        },
-        {
-          "id": 13075,
-          "name": "100 组 SBC",
-          "description": "完成 100 组阵容创建挑战。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "7X 75+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "7x 75+ Gold Players Pack",
-                "description": "Contains 7 Gold Player Items, rated 75 or higher."
-              }
-            }
-          ],
-          "nameEn": "100 SBCs",
-          "descriptionEn": "Complete 100 Squad Building Challenge groups."
-        },
-        {
-          "id": 13076,
-          "name": "50 组 SBC",
-          "description": "完成 50 组阵容创建挑战。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "Jumbo Gold Pack",
-              "count": 1,
-              "pack": {
-                "name": "Jumbo Gold Pack",
-                "description": "Contains 24 Gold Items, including at least 7 Player Items with 6 guaranteed to be 75-82."
-              }
-            },
-            {
-              "type": "COINS",
-              "name": "2,500 Coins",
-              "count": 1,
-              "coins": 2500
-            }
-          ],
-          "nameEn": "50 SBCs",
-          "descriptionEn": "Complete 50 Squad Building Challenge groups."
-        }
-      ],
-      "nameEn": "Squad Building Mastery",
-      "descriptionEn": "Build your way up to become a Squad Building Master!"
-    },
-    {
-      "id": 2582,
-      "slug": "55-transfer-market-mastery",
-      "name": "转会市场大师",
-      "category": {
-        "slug": "mastery",
-        "name": "Mastery"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "运筹帷幄，成为转会市场大师！",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "组队并与其他玩家一同完成 Rush 奖励目标，力争在 Rush 中称王称霸！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
       "tasksCount": 6,
@@ -4385,214 +2971,21 @@
       "awards": [
         {
           "type": "ITEM",
-          "name": "Stadium Trophy",
-          "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/10600072.png"
+          "name": "1 Of 2 78+ Gold Player Pick",
+          "count": 1
         },
         {
-          "type": "PACK",
-          "name": "2X 82+ Gold Players Pack",
+          "type": "ITEM",
+          "name": "Coin Boost",
           "count": 1,
-          "pack": {
-            "name": "2x 82+ Gold Players Pack",
-            "description": "Contains 2 Gold Player Items, rated 82 or higher."
-          }
-        },
-        {
-          "type": "COINS",
-          "name": "10,000 Coins",
-          "count": 1,
-          "coins": 10000
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004066.png"
         }
       ],
       "objectives": [
         {
-          "id": 13077,
-          "name": "挂牌出售 1000 名球员",
-          "description": "在转会市场中挂牌出售 1000 名球员。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "3X 81+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "3x 81+ Gold Players Pack",
-                "description": "Contains 3 Gold Player Items, rated 81 or higher."
-              }
-            }
-          ],
-          "nameEn": "List 1,000",
-          "descriptionEn": "List 1,000 players on the Transfer Market."
-        },
-        {
-          "id": 13078,
-          "name": "挂牌出售 500 名球员",
-          "description": "在转会市场中挂牌出售 500 名球员。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "80+ Gold Player Pack",
-              "count": 1,
-              "pack": {
-                "name": "80+ Gold Player Pack",
-                "description": "Contains 1 Gold Player Item, rated 80 or higher."
-              }
-            },
-            {
-              "type": "COINS",
-              "name": "2,500 Coins",
-              "count": 1,
-              "coins": 2500
-            }
-          ],
-          "nameEn": "List 500",
-          "descriptionEn": "List 500 players on the Transfer Market."
-        },
-        {
-          "id": 13079,
-          "name": "挂牌出售 250 名球员",
-          "description": "在转会市场中挂牌出售 250 名球员。",
-          "awards": [
-            {
-              "type": "COINS",
-              "name": "5,000 Coins",
-              "count": 1,
-              "coins": 5000
-            }
-          ],
-          "nameEn": "List 250",
-          "descriptionEn": "List 250 players on the Transfer Market."
-        },
-        {
-          "id": 13080,
-          "name": "1000 次立即购买",
-          "description": "使用“立即购买”从转会市场中购买 1000 名球员。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "3X 81+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "3x 81+ Gold Players Pack",
-                "description": "Contains 3 Gold Player Items, rated 81 or higher."
-              }
-            }
-          ],
-          "nameEn": "1,000 Buy Now",
-          "descriptionEn": "Buy 1,000 players using Buy Now on the Transfer Market."
-        },
-        {
-          "id": 13081,
-          "name": "500 次立即购买",
-          "description": "使用“立即购买”从转会市场中购买 500 名球员。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "80+ Gold Player Pack",
-              "count": 1,
-              "pack": {
-                "name": "80+ Gold Player Pack",
-                "description": "Contains 1 Gold Player Item, rated 80 or higher."
-              }
-            },
-            {
-              "type": "COINS",
-              "name": "2,500 Coins",
-              "count": 1,
-              "coins": 2500
-            }
-          ],
-          "nameEn": "500 Buy Now",
-          "descriptionEn": "Buy 500 players using Buy Now on the Transfer Market."
-        },
-        {
-          "id": 13082,
-          "name": "250 次立即购买",
-          "description": "使用“立即购买”从转会市场中购买 250 名球员。",
-          "awards": [
-            {
-              "type": "COINS",
-              "name": "5,000 Coins",
-              "count": 1,
-              "coins": 5000
-            }
-          ],
-          "nameEn": "250 Buy Now",
-          "descriptionEn": "Buy 250 players using Buy Now on the Transfer Market."
-        }
-      ],
-      "nameEn": "Transfer Market Mastery",
-      "descriptionEn": "Wheel and deal your way to Transfer Market Mastery!"
-    },
-    {
-      "id": 2583,
-      "slug": "57-live-events-mastery",
-      "name": "实时赛事精通",
-      "category": {
-        "slug": "mastery",
-        "name": "Mastery"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "参加实时赛事比赛，感受胜利喜悦！",
-      "startTime": "2026-08-17T17:00:00Z",
-      "endTime": "2031-10-01T16:59:59Z",
-      "tasksCount": 3,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "PACK",
-          "name": "Giant Gold Pack",
-          "count": 1,
-          "pack": {
-            "name": "Giant Gold Pack",
-            "description": "Contains 30 Gold Items, including at least 10 Player Items with 1 guaranteed to be 82+ and 4 guaranteed to be 75-82."
-          }
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13083,
-          "name": "赢 100 场",
-          "description": "赢得 100 场实时赛事比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "84+ Gold Player Pack",
-              "count": 1,
-              "pack": {
-                "name": "84+ Gold Player Pack",
-                "description": "Contains 1 Gold Player Item, rated 84 or higher."
-              }
-            }
-          ],
-          "nameEn": "Win 100",
-          "descriptionEn": "Win 100 Live Events matches."
-        },
-        {
-          "id": 13084,
-          "name": "赢 50 场",
-          "description": "赢得 50 场实时赛事比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "Large Gold Pack",
-              "count": 1,
-              "pack": {
-                "name": "Large Gold Pack",
-                "description": "Contains 12 gold items, including at least 3 player items, with 2 guaranteed to be 75-82."
-              }
-            }
-          ],
-          "nameEn": "Win 50",
-          "descriptionEn": "Win 50 Live Events matches."
-        },
-        {
-          "id": 13085,
-          "name": "赢 25 场",
-          "description": "赢得 25 场实时赛事比赛。",
+          "id": 13032,
+          "name": "攻入 20 球",
+          "description": "在 Rush 比赛中全队累计攻入 20 球。",
           "awards": [
             {
               "type": "PACK",
@@ -4604,12 +2997,359 @@
               }
             }
           ],
-          "nameEn": "Win 25",
-          "descriptionEn": "Win 25 Live Events matches."
+          "nameEn": "Score 20",
+          "descriptionEn": "Score 20 goals as a team in Rush."
+        },
+        {
+          "id": 13033,
+          "name": "完成 20 个奖励目标",
+          "description": "完成 20 个 Rush 奖励目标。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "2x 75+ Gold Player Pack",
+              "count": 2,
+              "pack": {
+                "name": "75+ Gold Player Pack",
+                "description": "Contains 1 Gold Player Item, rated 75 or higher."
+              }
+            }
+          ],
+          "nameEn": "Complete 20 Bonuses",
+          "descriptionEn": "Complete 20 Rush bonuses."
+        },
+        {
+          "id": 13034,
+          "name": "完成 10 个奖励目标",
+          "description": "完成 10 个 Rush 奖励目标。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "75+ Gold Player Pack",
+              "count": 1,
+              "pack": {
+                "name": "75+ Gold Player Pack",
+                "description": "Contains 1 Gold Player Item, rated 75 or higher."
+              }
+            }
+          ],
+          "nameEn": "Complete 10 Bonuses",
+          "descriptionEn": "Complete 10 Rush bonuses."
+        },
+        {
+          "id": 13035,
+          "name": "踢 15 场",
+          "description": "参加 15 场 Rush 比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "Jumbo Gold Pack",
+              "count": 1,
+              "pack": {
+                "name": "Jumbo Gold Pack",
+                "description": "Contains 24 Gold Items, including at least 7 Player Items with 6 guaranteed to be 75-82."
+              }
+            }
+          ],
+          "nameEn": "Play 15",
+          "descriptionEn": "Play 15 Rush matches."
+        },
+        {
+          "id": 13036,
+          "name": "踢 10 场",
+          "description": "参加 10 场 Rush 比赛。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "1 Of 2 78+ Gold Player Pick",
+              "count": 1
+            }
+          ],
+          "nameEn": "Play 10",
+          "descriptionEn": "Play 10 Rush matches."
+        },
+        {
+          "id": 13037,
+          "name": "踢 5 场",
+          "description": "参加 5 场 Rush 比赛。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "1 Of 2 78+ Gold Player Pick",
+              "count": 1
+            }
+          ],
+          "nameEn": "Play 5",
+          "descriptionEn": "Play 5 Rush matches."
         }
       ],
-      "nameEn": "Live Events Mastery",
-      "descriptionEn": "Generate that winning feeling in Live Events matches!"
+      "nameEn": "Rush Milestone",
+      "descriptionEn": "Squad up and complete Rush bonuses alongside other players as you try to reign supreme in Rush!"
+    },
+    {
+      "id": 2571,
+      "slug": "51-moments-stars-milestone",
+      "name": "时刻星星里程碑",
+      "category": {
+        "slug": "milestones",
+        "name": "Milestones"
+      },
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "完成时刻挑战以获取星星，展现您的足球统治力！",
+      "startTime": "2026-08-17T17:00:00Z",
+      "endTime": "2031-10-01T16:59:59Z",
+      "tasksCount": 3,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "ITEM",
+          "name": "Coin Boost",
+          "count": 1,
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004069.png"
+        },
+        {
+          "type": "COINS",
+          "name": "5,000 Coins",
+          "count": 1,
+          "coins": 5000
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13038,
+          "name": "60 颗星星",
+          "description": "完成时刻挑战，获取 60 颗星星。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "Small Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "Small Gold Players Pack",
+                "description": "Includes 6 Gold Player Items."
+              }
+            }
+          ],
+          "nameEn": "60 Stars",
+          "descriptionEn": "Complete Moments challenges to earn 60 Stars."
+        },
+        {
+          "id": 13039,
+          "name": "30 颗星星",
+          "description": "完成时刻挑战，获取 30 颗星星。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "Large Silver Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "Large Silver Players Pack",
+                "description": "Includes 12 Silver Player Items."
+              }
+            }
+          ],
+          "nameEn": "30 Stars",
+          "descriptionEn": "Complete Moments challenges to earn 30 Stars."
+        },
+        {
+          "id": 13040,
+          "name": "15 颗星星",
+          "description": "完成时刻挑战，获取 15 颗星星。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "Large Bronze Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "Large Bronze Players Pack",
+                "description": "Includes 12 Bronze Player Items."
+              }
+            }
+          ],
+          "nameEn": "15 Stars",
+          "descriptionEn": "Complete Moments challenges to earn 15 Stars."
+        }
+      ],
+      "nameEn": "Moments Stars Milestone",
+      "descriptionEn": "Complete Moments challenges and earn stars to show your football dominance!"
+    },
+    {
+      "id": 2573,
+      "slug": "47-transfer-market-milestone",
+      "name": "转会市场里程碑",
+      "category": {
+        "slug": "milestones",
+        "name": "Milestones"
+      },
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "运筹帷幄，成为转会市场大师！",
+      "startTime": "2026-08-17T17:00:00Z",
+      "endTime": "2031-10-01T16:59:59Z",
+      "tasksCount": 4,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "ITEM",
+          "name": "Coin Boost",
+          "count": 1,
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004068.png"
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13044,
+          "name": "挂牌出售 50 名球员",
+          "description": "在转会市场中挂牌出售 50 名球员。",
+          "awards": [
+            {
+              "type": "COINS",
+              "name": "5,000 Coins",
+              "count": 1,
+              "coins": 5000
+            }
+          ],
+          "nameEn": "List 50",
+          "descriptionEn": "List 50 players on the Transfer Market."
+        },
+        {
+          "id": 13045,
+          "name": "挂牌出售 25 名球员",
+          "description": "在转会市场中挂牌出售 25 名球员。",
+          "awards": [
+            {
+              "type": "COINS",
+              "name": "2,500 Coins",
+              "count": 1,
+              "coins": 2500
+            }
+          ],
+          "nameEn": "List 25",
+          "descriptionEn": "List 25 players on the Transfer Market."
+        },
+        {
+          "id": 13046,
+          "name": "50 次立即购买",
+          "description": "使用“立即购买”从转会市场中购买 50 名球员。",
+          "awards": [
+            {
+              "type": "COINS",
+              "name": "5,000 Coins",
+              "count": 1,
+              "coins": 5000
+            }
+          ],
+          "nameEn": "50 Buy Now",
+          "descriptionEn": "Buy 50 players using Buy Now on the Transfer Market."
+        },
+        {
+          "id": 13047,
+          "name": "25 次立即购买",
+          "description": "使用“立即购买”从转会市场中购买 25 名球员。",
+          "awards": [
+            {
+              "type": "COINS",
+              "name": "2,500 Coins",
+              "count": 1,
+              "coins": 2500
+            }
+          ],
+          "nameEn": "25 Buy Now",
+          "descriptionEn": "Buy 25 players using Buy Now on the Transfer Market."
+        }
+      ],
+      "nameEn": "Transfer Market Milestone",
+      "descriptionEn": "Wheel and deal your way to Transfer Market Mastery!"
+    },
+    {
+      "id": 2576,
+      "slug": "43-rivals-milestone",
+      "name": "Rivals 里程碑",
+      "category": {
+        "slug": "milestones",
+        "name": "Milestones"
+      },
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "终极技术考验在 Division Rivals 中等待着您。与对手一决高下并夺取胜利。",
+      "startTime": "2026-08-17T17:00:00Z",
+      "endTime": "2031-10-01T16:59:59Z",
+      "tasksCount": 3,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "PACK",
+          "name": "2X 82+ Gold Players Pack",
+          "count": 1,
+          "pack": {
+            "name": "2x 82+ Gold Players Pack",
+            "description": "Contains 2 Gold Player Items, rated 82 or higher."
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13054,
+          "name": "踢 15 场",
+          "description": "参加 15 场 Rivals 比赛。",
+          "awards": [
+            {
+              "type": "COINS",
+              "name": "5,000 Coins",
+              "count": 1,
+              "coins": 5000
+            },
+            {
+              "type": "PACK",
+              "name": "75+ Gold Player Pack",
+              "count": 1,
+              "pack": {
+                "name": "75+ Gold Player Pack",
+                "description": "Contains 1 Gold Player Item, rated 75 or higher."
+              }
+            }
+          ],
+          "nameEn": "Play 15",
+          "descriptionEn": "Play 15 Rivals matches."
+        },
+        {
+          "id": 13055,
+          "name": "踢 10 场",
+          "description": "参加 10 场 Rivals 比赛。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "1 Of 2 78+ Gold Player Pick",
+              "count": 1
+            }
+          ],
+          "nameEn": "Play 10",
+          "descriptionEn": "Play 10 Rivals matches."
+        },
+        {
+          "id": 13056,
+          "name": "踢 5 场",
+          "description": "参加 5 场 Rivals 比赛。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "1 Of 2 77+ Gold Player Pick",
+              "count": 1
+            }
+          ],
+          "nameEn": "Play 5",
+          "descriptionEn": "Play 5 Rivals matches."
+        }
+      ],
+      "nameEn": "Rivals Milestone",
+      "descriptionEn": "The ultimate test of skill awaits in Division Rivals. Battle against the competition and emerge victorious."
     },
     {
       "id": 2584,
@@ -4619,7 +3359,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
       "description": "持续奋战一整年，证明自己是 Squad Battles 专家！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4699,15 +3439,15 @@
       "descriptionEn": "Keep battling over the year to prove you are a Squad Battles Master!"
     },
     {
-      "id": 2585,
-      "slug": "53-rivals-mastery",
-      "name": "Rivals 大师",
+      "id": 2575,
+      "slug": "42-squad-battles-milestone",
+      "name": "Squad Battles 里程碑",
       "category": {
-        "slug": "mastery",
-        "name": "Mastery"
+        "slug": "milestones",
+        "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "击败您的 Rivals 对手，证明自己才是史上最佳！",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "挑战已然开启。踏上 Squad Battles 赛场，一路过关斩将。",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
       "tasksCount": 3,
@@ -4718,55 +3458,524 @@
       "awards": [
         {
           "type": "PACK",
-          "name": "Large Gold Players Pack",
+          "name": "Large Gold Pack",
           "count": 1,
           "pack": {
-            "name": "Large Gold Players Pack",
-            "description": "Includes 12 Gold Player Items, with 2 guaranteed to be rated 82 or higher."
+            "name": "Large Gold Pack",
+            "description": "Contains 12 gold items, including at least 3 player items, with 2 guaranteed to be 75-82."
           }
         }
       ],
       "objectives": [
         {
-          "id": 13089,
-          "name": "赢 100 场",
-          "description": "赢得 100 场 Rivals 比赛。",
+          "id": 13051,
+          "name": "踢 15 场",
+          "description": "参加 15 场任意难度的 Squad Battles 比赛。",
           "awards": [
             {
               "type": "PACK",
-              "name": "Giant Gold Pack",
+              "name": "75+ Gold Player Pack",
               "count": 1,
               "pack": {
-                "name": "Giant Gold Pack",
-                "description": "Contains 30 Gold Items, including at least 10 Player Items with 1 guaranteed to be 82+ and 4 guaranteed to be 75-82."
+                "name": "75+ Gold Player Pack",
+                "description": "Contains 1 Gold Player Item, rated 75 or higher."
+              }
+            },
+            {
+              "type": "PACK",
+              "name": "X2 Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "x2 Players Pack",
+                "description": "Includes 2 Player Items."
+              }
+            }
+          ],
+          "nameEn": "Play 15",
+          "descriptionEn": "Play 15 Squad Battles Matches on any difficulty."
+        },
+        {
+          "id": 13052,
+          "name": "踢 10 场",
+          "description": "参加 10 场任意难度的 Squad Battles 比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "75+ Gold Player Pack",
+              "count": 1,
+              "pack": {
+                "name": "75+ Gold Player Pack",
+                "description": "Contains 1 Gold Player Item, rated 75 or higher."
+              }
+            }
+          ],
+          "nameEn": "Play 10",
+          "descriptionEn": "Play 10 Squad Battles Matches on any difficulty."
+        },
+        {
+          "id": 13053,
+          "name": "踢 5 场",
+          "description": "参加 5 场任意难度的 Squad Battles 比赛。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "Coin Boost",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004066.png"
+            }
+          ],
+          "nameEn": "Play 5",
+          "descriptionEn": "Play 5 Squad Battles Matches on any difficulty."
+        }
+      ],
+      "nameEn": "Squad Battles Milestone",
+      "descriptionEn": "The challenge is set. Take to the pitch in Squad Battles and battle through the competition."
+    },
+    {
+      "id": 2577,
+      "slug": "44-champions-milestone",
+      "name": "冠军赛里程碑",
+      "category": {
+        "slug": "milestones",
+        "name": "Milestones"
+      },
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "舞台已经搭好！向所有人证明您有实力成为黄金史上最佳！",
+      "startTime": "2026-08-17T17:00:00Z",
+      "endTime": "2031-10-01T16:59:59Z",
+      "tasksCount": 3,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "COINS",
+          "name": "5,000 Coins",
+          "count": 1,
+          "coins": 5000
+        },
+        {
+          "type": "PACK",
+          "name": "81+ Gold Player Pack",
+          "count": 1,
+          "pack": {
+            "name": "81+ Gold Player Pack",
+            "description": "Contains 1 Gold Player Item, rated 81 or higher."
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13057,
+          "name": "踢 15 场",
+          "description": "参加 15 场冠军赛比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "4X 81+ Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "4x 81+ Gold Players Pack",
+                "description": "Contains 4 Gold Player Items, rated 81 or higher."
+              }
+            }
+          ],
+          "nameEn": "Play 15",
+          "descriptionEn": "Play 15 Champions matches."
+        },
+        {
+          "id": 13058,
+          "name": "踢 10 场",
+          "description": "参加 10 场冠军赛比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "75-83 Gold Player Pack",
+              "count": 1,
+              "pack": {
+                "name": "75-83 Gold Player Pack",
+                "description": "Contains 1 Gold Player Item, rated between 75 and 83."
+              }
+            }
+          ],
+          "nameEn": "Play 10",
+          "descriptionEn": "Play 10 Champions matches."
+        },
+        {
+          "id": 13059,
+          "name": "踢 5 场",
+          "description": "参加 5 场冠军赛比赛。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "Coin Boost",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004068.png"
+            }
+          ],
+          "nameEn": "Play 5",
+          "descriptionEn": "Play 5 Champions matches."
+        }
+      ],
+      "nameEn": "Champions Milestone",
+      "descriptionEn": "Every legend has a beginning. Enter Champions and begin your path to becoming the Golden G.O.A.T."
+    },
+    {
+      "id": 2578,
+      "slug": "81-gallery-milestone",
+      "name": "收藏馆里程碑",
+      "category": {
+        "slug": "milestones",
+        "name": "Milestones"
+      },
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "提升您的收藏馆评分，达到新等级并获取奖励，打造终极俱乐部展览！",
+      "startTime": "2026-08-17T17:00:00Z",
+      "endTime": "2031-10-01T16:59:59Z",
+      "tasksCount": 5,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "EVO_UNLOCK",
+          "name": "Gallery Excellence",
+          "count": 1,
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13060,
+          "name": "25 级",
+          "description": "收藏馆达到 25 级。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "1 Of 5 92+ Holographic Base Icon Player Pick",
+              "count": 1
+            }
+          ],
+          "nameEn": "Level 25",
+          "descriptionEn": "Reach Gallery Level 25."
+        },
+        {
+          "id": 13061,
+          "name": "20 级",
+          "description": "收藏馆达到 20 级。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "1 Of 5 88+ Holographic Base Hero Player Pick",
+              "count": 1
+            }
+          ],
+          "nameEn": "Level 20",
+          "descriptionEn": "Reach Gallery Level 20."
+        },
+        {
+          "id": 13062,
+          "name": "15 级",
+          "description": "收藏馆达到 15 级。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "1 Of 5 Holographic Base Icon Player Pick",
+              "count": 1
+            }
+          ],
+          "nameEn": "Level 15",
+          "descriptionEn": "Reach Gallery Level 15."
+        },
+        {
+          "id": 13063,
+          "name": "10 级",
+          "description": "收藏馆达到 10 级。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "1 Of 5 Holographic Base Hero Player Pick",
+              "count": 1
+            }
+          ],
+          "nameEn": "Level 10",
+          "descriptionEn": "Reach Gallery Level 10."
+        },
+        {
+          "id": 13064,
+          "name": "5 级",
+          "description": "收藏馆达到 5 级。",
+          "awards": [
+            {
+              "type": "PLAYER_ITEM",
+              "name": "Jesús Corona",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/ja/27-50524813.6d1ad357f02221fd681d63ded39ed264e5546c216e4bad1bbf64b0fb29646c6f.webp",
+              "playerItem": {
+                "name": "Jesús Corona",
+                "eaId": 50524813,
+                "rating": 0,
+                "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-50524813.ac436a7f4364b96538fe784a2a9cb683fed4229979403c6d1b5e7ef215a318f1.webp"
+              }
+            }
+          ],
+          "nameEn": "Level 5",
+          "descriptionEn": "Reach Gallery Level 5."
+        }
+      ],
+      "nameEn": "Gallery Milestone",
+      "descriptionEn": "Grow your Gallery Score, hit new levels, and earn rewards to build the ultimate club showcase!"
+    },
+    {
+      "id": 2579,
+      "slug": "59-first-owned-mastery",
+      "name": "一手球员大师",
+      "category": {
+        "slug": "mastery",
+        "name": "Mastery"
+      },
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "使用一手球员（通过组合包、目标和 SBC 获得）组建一支阵容并达成这些里程碑！",
+      "startTime": "2026-08-17T17:00:00Z",
+      "endTime": "2031-10-01T16:59:59Z",
+      "tasksCount": 3,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "PACK",
+          "name": "Giant Gold Pack",
+          "count": 1,
+          "pack": {
+            "name": "Giant Gold Pack",
+            "description": "Contains 30 Gold Items, including at least 10 Player Items with 1 guaranteed to be 82+ and 4 guaranteed to be 75-82."
+          }
+        },
+        {
+          "type": "COINS",
+          "name": "10,000 Coins",
+          "count": 1,
+          "coins": 10000
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13065,
+          "name": "一手球员 100 胜",
+          "description": "派出完全由一手球员组成的首发阵容，赢得 100 场任意 FUT 游戏模式比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "10X 75+ Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "10x 75+ Gold Players Pack",
+                "description": "Contains 10 Gold Player Items, rated 75 or higher."
+              }
+            }
+          ],
+          "nameEn": "First Owned Win 100",
+          "descriptionEn": "Win 100 matches in any FUT game mode with a starting squad of First Owned players."
+        },
+        {
+          "id": 13066,
+          "name": "一手球员 50 胜",
+          "description": "派出完全由一手球员组成的首发阵容，赢得 50 场任意 FUT 游戏模式比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "7X 75+ Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "7x 75+ Gold Players Pack",
+                "description": "Contains 7 Gold Player Items, rated 75 or higher."
+              }
+            }
+          ],
+          "nameEn": "First Owned Win 50",
+          "descriptionEn": "Win 50 matches in any FUT game mode with a starting squad of First Owned players."
+        },
+        {
+          "id": 13067,
+          "name": "一手球员 25 胜",
+          "description": "派出完全由一手球员组成的首发阵容，赢得 25 场任意 FUT 游戏模式比赛。",
+          "awards": [
+            {
+              "type": "COINS",
+              "name": "10,000 Coins",
+              "count": 1,
+              "coins": 10000
+            }
+          ],
+          "nameEn": "First Owned Win 25",
+          "descriptionEn": "Win 25 matches in any FUT game mode with a starting squad of First Owned players."
+        }
+      ],
+      "nameEn": "First Owned Mastery",
+      "descriptionEn": "Assemble a squad with First Owned (acquired from packs, objectives and SBCs) players and complete these Milestones!"
+    },
+    {
+      "id": 2563,
+      "slug": "28-total-football",
+      "name": "Total Football",
+      "category": {
+        "slug": "foundations",
+        "name": "Foundations"
+      },
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "Prove your worth by completing each of the Foundation Objectives groups to earn big rewards. All rewards are untradeable.",
+      "startTime": "2026-08-17T17:00:00Z",
+      "endTime": "2031-10-01T16:59:59Z",
+      "tasksCount": 3,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "PACK",
+          "name": "Gold Players Pack",
+          "count": 1,
+          "pack": {
+            "name": "Gold Players Pack",
+            "description": "Includes 12 Gold Player Items."
+          }
+        },
+        {
+          "type": "PLAYER_ITEM",
+          "name": "Charalampos Kostoulas",
+          "count": 1,
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/ja/27-50405533.3b86e6703ccd8f21afaaa56937040d61f9bb8aff6661f672603595f4203005e2.webp",
+          "playerItem": {
+            "name": "Charalampos Kostoulas",
+            "eaId": 50405533,
+            "rating": 0,
+            "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-50405533.505390a2f34ced8a6eefa4bc0493861c79aba83e40117a157dc9a50926c1581b.webp"
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13005,
+          "name": "完成“扶摇直上”",
+          "description": "完全完成“扶摇直上”任务目标分组。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "82+ Gold Player Pack",
+              "count": 1,
+              "pack": {
+                "name": "82+ Gold Player Pack",
+                "description": "Contains 1 Gold Player Item, rated 82 or higher."
+              }
+            },
+            {
+              "type": "XP",
+              "name": "100 SP",
+              "count": 1,
+              "xp": 100
+            }
+          ],
+          "nameEn": "Complete 'Rising Through the Ranks'",
+          "descriptionEn": "Fully complete the 'Rising Through the Ranks' Objectives Group."
+        },
+        {
+          "id": 13006,
+          "name": "完成“线队梦想”",
+          "description": "完全完成“线队梦想”任务目标分组。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "1 Of 3 80+ Gold Player Pick",
+              "count": 1
+            },
+            {
+              "type": "XP",
+              "name": "100 SP",
+              "count": 1,
+              "xp": 100
+            }
+          ],
+          "nameEn": "Complete 'First Team Dreams'",
+          "descriptionEn": "Fully complete the 'First Team Dreams' Objectives Group."
+        },
+        {
+          "id": 13007,
+          "name": "完成“踏上征程”",
+          "description": "完全完成“踏上征程”任务目标分组。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "1 Of 3 75+ Gold Player Pick",
+              "count": 1
+            },
+            {
+              "type": "XP",
+              "name": "100 SP",
+              "count": 1,
+              "xp": 100
+            }
+          ],
+          "nameEn": "Complete 'The Journey Begins'",
+          "descriptionEn": "Fully complete the 'The Journey Begins' Objectives Group."
+        }
+      ]
+    },
+    {
+      "id": 2583,
+      "slug": "57-live-events-mastery",
+      "name": "实时赛事精通",
+      "category": {
+        "slug": "mastery",
+        "name": "Mastery"
+      },
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "参加实时赛事比赛，感受胜利喜悦！",
+      "startTime": "2026-08-17T17:00:00Z",
+      "endTime": "2031-10-01T16:59:59Z",
+      "tasksCount": 3,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "PACK",
+          "name": "Giant Gold Pack",
+          "count": 1,
+          "pack": {
+            "name": "Giant Gold Pack",
+            "description": "Contains 30 Gold Items, including at least 10 Player Items with 1 guaranteed to be 82+ and 4 guaranteed to be 75-82."
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13083,
+          "name": "赢 100 场",
+          "description": "赢得 100 场实时赛事比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "84+ Gold Player Pack",
+              "count": 1,
+              "pack": {
+                "name": "84+ Gold Player Pack",
+                "description": "Contains 1 Gold Player Item, rated 84 or higher."
               }
             }
           ],
           "nameEn": "Win 100",
-          "descriptionEn": "Win 100 Rivals matches."
+          "descriptionEn": "Win 100 Live Events matches."
         },
         {
-          "id": 13090,
+          "id": 13084,
           "name": "赢 50 场",
-          "description": "赢得 50 场 Rivals 比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "10X 78+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "10x 78+ Gold Players Pack",
-                "description": "Contains 10 Gold Player Items, rated 78 or higher."
-              }
-            }
-          ],
-          "nameEn": "Win 50",
-          "descriptionEn": "Win 50 Rivals matches."
-        },
-        {
-          "id": 13091,
-          "name": "赢 25 场",
-          "description": "赢得 25 场 Rivals 比赛。",
+          "description": "赢得 50 场实时赛事比赛。",
           "awards": [
             {
               "type": "PACK",
@@ -4778,12 +3987,30 @@
               }
             }
           ],
+          "nameEn": "Win 50",
+          "descriptionEn": "Win 50 Live Events matches."
+        },
+        {
+          "id": 13085,
+          "name": "赢 25 场",
+          "description": "赢得 25 场实时赛事比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "Small Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "Small Gold Players Pack",
+                "description": "Includes 6 Gold Player Items."
+              }
+            }
+          ],
           "nameEn": "Win 25",
-          "descriptionEn": "Win 25 Rivals matches."
+          "descriptionEn": "Win 25 Live Events matches."
         }
       ],
-      "nameEn": "Rivals Mastery",
-      "descriptionEn": "Beat your Rivals to prove you are the G.O.A.T!"
+      "nameEn": "Live Events Mastery",
+      "descriptionEn": "Generate that winning feeling in Live Events matches!"
     },
     {
       "id": 2586,
@@ -4793,7 +4020,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
       "description": "舞台已经搭好！向所有人证明您有实力成为黄金史上最佳！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4891,155 +4118,6 @@
       "descriptionEn": "The stage is set! Show everyone you have what it takes to be the Golden G.O.A.T!"
     },
     {
-      "id": 2564,
-      "slug": "27-rising-through-the-ranks",
-      "name": "Rising Through the Ranks",
-      "category": {
-        "slug": "foundations",
-        "name": "Foundations"
-      },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
-      "description": "All good clubs need polishing on and off the pitch. Complete these maintenance objectives to earn rewards. All rewards are untradeable.",
-      "startTime": "2026-08-17T17:00:00Z",
-      "endTime": "2031-10-01T16:59:59Z",
-      "tasksCount": 5,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "PACK",
-          "name": "2X 80-83 Premier League Gold Players Pack",
-          "count": 1,
-          "pack": {
-            "name": "2x 80-83 Premier League Gold Players Pack",
-            "description": "Contains 2 Premier League Gold Player Items, rated between 80 and 83."
-          }
-        },
-        {
-          "type": "AWARD",
-          "name": "Transfer Market Access",
-          "count": 1
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13008,
-          "name": "消耗品 热潮",
-          "description": "应用消耗品 项目。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "Small Silver Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "Small Silver Players Pack",
-                "description": "Includes 6 Silver Player Items."
-              }
-            },
-            {
-              "type": "COINS",
-              "name": "200 Coins",
-              "count": 1,
-              "coins": 200
-            }
-          ],
-          "nameEn": "Consumable Craze",
-          "descriptionEn": "Apply a Consumable item."
-        },
-        {
-          "id": 13009,
-          "name": "款式和材质",
-          "description": "应用化学风格 项目。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "Consumables Pack",
-              "count": 1,
-              "pack": {
-                "name": "Consumables Pack",
-                "description": "Includes 12 Gold Consumable Items."
-              }
-            },
-            {
-              "type": "COINS",
-              "name": "200 Coins",
-              "count": 1,
-              "coins": 200
-            }
-          ],
-          "nameEn": "Style and Substance",
-          "descriptionEn": "Apply a Chemistry Style item."
-        },
-        {
-          "id": 13010,
-          "name": "修身設計",
-          "description": "更改你的俱乐部阵型。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "Small Silver Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "Small Silver Players Pack",
-                "description": "Includes 6 Silver Player Items."
-              }
-            },
-            {
-              "type": "COINS",
-              "name": "200 Coins",
-              "count": 1,
-              "coins": 200
-            }
-          ],
-          "nameEn": "Form Fitting",
-          "descriptionEn": "Change your Club's Formation."
-        },
-        {
-          "id": 13011,
-          "name": "对于Club和Crest",
-          "description": "更改你的名字",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "Sentinel",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003106.png"
-            },
-            {
-              "type": "COINS",
-              "name": "200 Coins",
-              "count": 1,
-              "coins": 200
-            }
-          ],
-          "nameEn": "For Club and Crest",
-          "descriptionEn": "Change your Club name."
-        },
-        {
-          "id": 13012,
-          "name": "进行1场",
-          "description": "在任意 FUT 游戏模式中进行一场比赛。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "1 Of 2 79+ Premier League Gold Player Pick",
-              "count": 1
-            },
-            {
-              "type": "XP",
-              "name": "250 SP",
-              "count": 1,
-              "xp": 250
-            }
-          ],
-          "nameEn": "Play 1",
-          "descriptionEn": "Play a match in any FUT game mode."
-        }
-      ]
-    },
-    {
       "id": 2565,
       "slug": "26-first-team-dreams",
       "name": "First Team Dreams",
@@ -5047,7 +4125,7 @@
         "slug": "foundations",
         "name": "Foundations"
       },
-      "_fetchedAt": "2026-12-04T17:09:52.363Z",
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
       "description": "Complete these Squad Building Challenges to earn rewards and improve your squad. All rewards are untradeable.",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -5142,6 +4220,184 @@
           "descriptionEn": "Complete the \"Intro to Streamlined SBCs\" Squad Building Challenge group."
         }
       ]
+    },
+    {
+      "id": 2569,
+      "slug": "46-co-op-milestone",
+      "name": "合作模式里程碑",
+      "category": {
+        "slug": "milestones",
+        "name": "Milestones"
+      },
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "与好友组队，开始合作模式之旅！",
+      "startTime": "2026-08-17T17:00:00Z",
+      "endTime": "2031-10-01T16:59:59Z",
+      "tasksCount": 3,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "COINS",
+          "name": "5,000 Coins",
+          "count": 1,
+          "coins": 5000
+        },
+        {
+          "type": "PACK",
+          "name": "80+ Gold Player Pack",
+          "count": 1,
+          "pack": {
+            "name": "80+ Gold Player Pack",
+            "description": "Contains 1 Gold Player Item, rated 80 or higher."
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13029,
+          "name": "踢 50 场",
+          "description": "参加 50 场合作模式比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "75+ Gold Player Pack",
+              "count": 1,
+              "pack": {
+                "name": "75+ Gold Player Pack",
+                "description": "Contains 1 Gold Player Item, rated 75 or higher."
+              }
+            },
+            {
+              "type": "PACK",
+              "name": "X2 Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "x2 Players Pack",
+                "description": "Includes 2 Player Items."
+              }
+            }
+          ],
+          "nameEn": "Play 50",
+          "descriptionEn": "Play 50 Co-Op matches."
+        },
+        {
+          "id": 13030,
+          "name": "踢 10 场",
+          "description": "参加 10 场合作模式比赛。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "1 Of 2 78+ Gold Player Pick",
+              "count": 1
+            }
+          ],
+          "nameEn": "Play 10",
+          "descriptionEn": "Play 10 Co-Op matches."
+        },
+        {
+          "id": 13031,
+          "name": "踢 5 场",
+          "description": "参加 5 场合作模式比赛。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "Coin Boost",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004066.png"
+            }
+          ],
+          "nameEn": "Play 5",
+          "descriptionEn": "Play 5 Co-Op matches."
+        }
+      ],
+      "nameEn": "Co-Op Milestone",
+      "descriptionEn": "Team up with Friends to embark on the Co-op journey!"
+    },
+    {
+      "id": 2572,
+      "slug": "49-squad-building-milestone",
+      "name": "阵容创建里程碑",
+      "category": {
+        "slug": "milestones",
+        "name": "Milestones"
+      },
+      "_fetchedAt": "2026-12-04T18:07:43.746Z",
+      "description": "构建您自己的道路，成为阵容创建大师！",
+      "startTime": "2026-08-17T17:00:00Z",
+      "endTime": "2031-10-01T16:59:59Z",
+      "tasksCount": 3,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "PACK",
+          "name": "Large Gold Pack",
+          "count": 1,
+          "pack": {
+            "name": "Large Gold Pack",
+            "description": "Contains 12 gold items, including at least 3 player items, with 2 guaranteed to be 75-82."
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13041,
+          "name": "25 组 SBC",
+          "description": "完成 25 组阵容创建挑战。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "Small Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "Small Gold Players Pack",
+                "description": "Includes 6 Gold Player Items."
+              }
+            }
+          ],
+          "nameEn": "25 SBCs",
+          "descriptionEn": "Complete 25 Squad Building Challenge groups."
+        },
+        {
+          "id": 13042,
+          "name": "10 组 SBC",
+          "description": "完成 10 组阵容创建挑战。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "Jumbo Gold Pack",
+              "count": 1,
+              "pack": {
+                "name": "Jumbo Gold Pack",
+                "description": "Contains 24 Gold Items, including at least 7 Player Items with 6 guaranteed to be 75-82."
+              }
+            }
+          ],
+          "nameEn": "10 SBCs",
+          "descriptionEn": "Complete 10 Squad Building Challenge groups."
+        },
+        {
+          "id": 13043,
+          "name": "5 组 SBC",
+          "description": "完成 5 组阵容创建挑战。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "1 Of 3 79+ Gold Player Pick",
+              "count": 1
+            }
+          ],
+          "nameEn": "5 SBCs",
+          "descriptionEn": "Complete 5 Squad Building Challenge groups."
+        }
+      ],
+      "nameEn": "Squad Building Milestone",
+      "descriptionEn": "Build your way up to become a Squad Building Master!"
     }
   ]
 }
