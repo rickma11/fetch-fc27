@@ -84,15 +84,25 @@ function initCloud() {
 function sleep(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
 
 // 规则 116/100：@cloudbase/node-sdk 从 CI runner→COS 偶发卡死 + uploadFile 假成功（返回成功但内容残缺）。
-// 统一封装：SDK 硬超时(180s,见 initCloud) + 3 次重试 + race=200s(>SDK timeout 让其先自我中止) + 回读校验。
+// 统一封装：SDK 硬超时(180s,见 initCloud) + 多次重试(带退避) + race=200s(>SDK timeout 让其先自我中止) + 回读校验。
 // ⚠️ 关键：node-sdk 的 downloadFile 返回 { fileContent: Buffer }（不是 wx 端的 tempFilePath），
 //    回读必须用 rb.fileContent；旧实现误用 dl.tempFilePath → 真实上传时 verifyUpload 抛「path 为 undefined」。
+//
+// 🔴 2026-12-05 加固（实测事故：run#64 / 12-05 02:00 北京 那一跑整轮失败）：
+//   症状：135 个分片传到第 134 个时连续 3 次 `read ECONNRESET` → 抛错中止整轮
+//        → meta 元文档未写 → 线上仍是上一次成功的全量（实测陈旧 35 小时，12-04 02:01 → 12-05 12:48）。
+//   病因：① 重试只有 3 次且**无退避**（瞬时 ECONNRESET 连续命中同一窗口）；② 单片失败直接 throw，
+//        把「1 个分片的网络抖动」放大成「整轮发布失败、一天的数据全废」。
+//   对策：① 重试 3 → 4 次并加指数退避（5s/15s/45s）；② 单片失败不再中止整轮，
+//        收集到失败队列继续传其余分片，收尾再串行补传一轮；补传仍失败才中止（**原子性不变：不写 meta ⇒ 线上仍回退上一份成功产物**）。
+const UPLOAD_ATTEMPTS = 4;
+const UPLOAD_BACKOFF_MS = [5000, 15000, 45000];   // 第 n 次失败后等待多久再试
 async function uploadWithRetry(app, cloudPath, buf, expectBytes) {
   expectBytes = expectBytes || (buf && buf.length) || 0;
   // 大分片（>2MB）自适应放宽：4 并发共享带宽时 3.4MB 单流可能 >200s（R116 实测 CI→COS 单流 ~10-30KB/s）
   const RACE_MS = expectBytes > 2 * 1024 * 1024 ? 600000 : 200000;
   let lastErr;
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < UPLOAD_ATTEMPTS; i++) {
     try {
       const up = await Promise.race([
         app.uploadFile({ cloudPath: cloudPath, fileContent: buf }),
@@ -107,10 +117,75 @@ async function uploadWithRetry(app, cloudPath, buf, expectBytes) {
       return fileID;
     } catch (e) {
       lastErr = e;
-      console.error('  ⚠️ 上传/回读尝试 ' + (i + 1) + '/3 失败: ' + (e && e.message || e));
+      console.error('  ⚠️ 上传/回读尝试 ' + (i + 1) + '/' + UPLOAD_ATTEMPTS + ' 失败: ' + (e && e.message || e));
+      if (i < UPLOAD_ATTEMPTS - 1) {
+        const wait = UPLOAD_BACKOFF_MS[Math.min(i, UPLOAD_BACKOFF_MS.length - 1)];
+        console.error('    ↻ 退避 ' + (wait / 1000) + 's 后重试');
+        await new Promise(function (r) { setTimeout(r, wait); });
+      }
     }
   }
-  throw lastErr || new Error('uploadWithRetry 全部 3 次失败');
+  throw lastErr || new Error('uploadWithRetry 全部 ' + UPLOAD_ATTEMPTS + ' 次失败');
+}
+
+// 🔴🔴 2026-12-05 增量上传（解 CI 带宽瓶颈，run#64/#65 连续两跑 failed 的根因）：
+//   实测 CI runner → 云存储单流仅 20-45 KB/s（run#65：19 分钟只传 71/135 片，23 分钟后 uploadFile 超时）；
+//   而本机直发 1.4-7.6 MB/s。差距 30-300 倍 ⇒ 全量重传 94MB 在 CI 上必然超时。
+//
+//   关键洞察：**分片文件名 = 内容 hash**（`det_<key>_p<part>_<hash>.json`，hash 来自分片内容）。
+//   ⇒ 内容没变的分片，文件名也不变 ⇒ 云端那份就是我们要的那份，**根本不需要重传**。
+//   实测（2026-12-05）：当天生成的 135 片与线上 135 片内容 hash **100% 相同** ⇒ 增量后可上传 0 字节。
+//
+//   做法：上传前先用 getFileInfo 批量探测每个目标 fileID 是否已存在（每批 ≤50，135 片 3 批仅 1.6 秒），
+//        已存在 ⇒ 跳过上传、直接复用云端 fileID（manifest 照常写，保证端上取到的是同一份）。
+//   效果：日常只有风格/属性变化的少数分片需要重传（通常几片 ⇒ 几 MB）⇒ CI 单次几分钟内跑完。
+//
+//   ⚠️ 前提：探测必须用**完整 fileID**（cloud://<env>.<bucket>/<path>），不是 cloudPath。
+//      bucket 段从线上已有 manifest 的 fileID 里取（同一环境恒定），首次运行无线上 manifest 时退化为全量上传。
+//   ⚠️ 探测失败不得阻断发布：任何异常都退化为「全量上传」（旧行为），只慢不错。
+async function probeExistingFiles(app, fileIDs) {
+  const exist = {};                       // fileID -> {fileID, size}
+  if (!fileIDs.length) return exist;
+  try {
+    for (let i = 0; i < fileIDs.length; i += 50) {
+      const batch = fileIDs.slice(i, i + 50);
+      const r = await app.getFileInfo({ fileList: batch });
+      (r && r.fileList ? r.fileList : []).forEach(function (f) {
+        if (f && f.code === 'SUCCESS' && f.fileID) exist[f.fileID] = { fileID: f.fileID, size: f.size || 0 };
+      });
+    }
+    console.log('  [增量] 探测完成：已存在 ' + Object.keys(exist).length + ' / ' + fileIDs.length);
+  } catch (e) {
+    console.warn('  [增量] 探测失败 → 退化为全量上传：' + (e && (e.message || e.errMsg) || e));
+    return {};
+  }
+  return exist;
+}
+
+// 从线上已有 manifest 里取出 cloud fileID 的 bucket 前缀（`cloud://<env>.<bucket>/` + CLOUD_DIR）。
+// 取不到（首次运行/线上 manifest 缺失）⇒ 返回 null ⇒ 调用方退化为全量上传。
+async function resolveCloudFileIdPrefix(app) {
+  try {
+    const mr = await app.database().collection(META_COL).doc(META_DOC).get();
+    const md = (Array.isArray(mr.data) ? mr.data[0] : mr.data);
+    if (!md || !md.fileID) return null;
+    const u = await app.getTempFileURL({ fileList: [md.fileID] });
+    const url = u && u.fileList && u.fileList[0] && u.fileList[0].tempFileURL;
+    if (!url) return null;
+    const https = require('https');
+    const txt = await new Promise(function (res, rej) {
+      https.get(url, function (r) {
+        const c = []; r.on('data', function (x) { c.push(x); });
+        r.on('end', function () { res(Buffer.concat(c).toString('utf8')); });
+      }).on('error', rej);
+    });
+    const man = JSON.parse(txt);
+    const s = man && man.shards && man.shards[0] && man.shards[0].fileID;
+    if (!s || s.indexOf(CLOUD_DIR) < 0) return null;
+    return s.slice(0, s.indexOf(CLOUD_DIR) + CLOUD_DIR.length);   // 含结尾 '/'
+  } catch (e) {
+    return null;
+  }
 }
 
 function shortHash(str) { return crypto.createHash('sha256').update(str).digest('hex').slice(0, 8); }
@@ -255,18 +330,72 @@ async function main() {
       manifestShards.push({ key: t.key, fileID: 'local:' + t.fileName, count: t.records.length, part: t.partIdx, parts: t.partCount });
     }
   } else {
+    // 🔴🔴 2026-12-05 增量上传：分片文件名 = 内容 hash ⇒ 内容没变 ⇒ 云端已有 ⇒ 跳过上传。
+    //    CI runner→云存储仅 20-45KB/s（run#65 19 分钟才传 71/135），全量重传 94MB 必超时；
+    //    增量后日常只传真正变化的那几片（实测当天 135 片 hash 与线上 100% 相同 ⇒ 可传 0 字节）。
+    const prefix = await resolveCloudFileIdPrefix(app);
+    let existing = {};
+    if (prefix) {
+      const cand = tasks.map(function (t) { return prefix + t.fileName; });
+      existing = await probeExistingFiles(app, cand);
+      console.log('  [增量] 可跳过 ' + Object.keys(existing).length + ' 片，仅需上传 ' +
+                  (tasks.length - Object.keys(existing).length) + ' 片');
+    } else {
+      console.log('  [增量] 取不到线上 fileID 前缀（首次运行？）→ 全量上传');
+    }
+    const skipMap = {};
+    Object.keys(existing).forEach(function (fid) { skipMap[fid.slice(prefix.length)] = existing[fid]; });
+
     // 桶 4 并发上传（R116：CI runner→云存储实测单流仅 ~10-80KB/s，串行 69 分片会撞 job 超时）
-    let cursor = 0; let done = 0;
+    // 🔴 2026-12-05：单片失败不再中止整轮 —— 收集到 failedTasks 继续传其余分片，
+    //    收尾再串行补传一轮；补传仍失败才中止（原子性不变：不写 meta ⇒ 线上仍回退上一份成功产物）。
+    let cursor = 0; let done = 0; let skipped = 0;
+    const failedTasks = [];
+    async function uploadTask(t) {
+      const fileID = await uploadWithRetry(app, CLOUD_DIR + t.fileName, Buffer.from(t.content), t.bytes);
+      manifestShards.push({ key: t.key, fileID: fileID, count: t.records.length, part: t.partIdx, parts: t.partCount });
+      done++;
+      console.log('    [上传 ' + done + '/' + tasks.length + '] ' + t.key + ' OK');
+    }
     async function worker() {
       while (cursor < tasks.length) {
         const t = tasks[cursor++];
-        const fileID = await uploadWithRetry(app, CLOUD_DIR + t.fileName, Buffer.from(t.content), t.bytes);
-        manifestShards.push({ key: t.key, fileID: fileID, count: t.records.length, part: t.partIdx, parts: t.partCount });
-        done++;
-        console.log('    [上传 ' + done + '/' + tasks.length + '] ' + t.key + ' OK');
+        // 增量命中：云端已有同 hash 的分片 ⇒ 直接复用，不上传（省带宽，也是 CI 能跑通的关键）
+        const hit = prefix && skipMap[t.fileName];
+        if (hit) {
+          manifestShards.push({ key: t.key, fileID: hit.fileID, count: t.records.length, part: t.partIdx, parts: t.partCount });
+          skipped++;
+          continue;
+        }
+        try {
+          await uploadTask(t);
+        } catch (e) {
+          failedTasks.push(t);
+          console.error('    [上传失败·待补传] ' + t.key + ' ' + t.fileName + ' → ' + (e && e.message || e));
+        }
       }
     }
     await Promise.all([worker(), worker(), worker(), worker()]);
+    if (failedTasks.length) {
+      // 补传轮：串行重传失败片（uploadWithRetry 自带 4 次重试+退避）
+      console.log('  ⚠️ 首轮 ' + failedTasks.length + ' 个分片失败，开始补传轮（串行）');
+      const stillFailed = [];
+      for (const t of failedTasks) {
+        try {
+          await uploadTask(t);
+        } catch (e) {
+          stillFailed.push(t);
+          console.error('    [补传仍失败] ' + t.key + ' ' + t.fileName);
+        }
+      }
+      if (stillFailed.length) {
+        throw new Error('分片上传失败 ' + stillFailed.length + ' 个（补传后仍失败）：' +
+          stillFailed.map(function (t) { return t.fileName; }).join(', ') +
+          ' ⇒ 本轮不写 meta，线上保持上一份成功产物（原子回退）');
+      }
+      console.log('  ★ 补传轮全部成功（' + failedTasks.length + ' 个分片）');
+    }
+    if (skipped) console.log('  ★ 增量跳过 ' + skipped + ' 片（云端已有同内容 hash，未上传）');
   }
   // 排序必须完全确定（2026-10-17，docs/36 事实 E）：同 key 多 part 若只按 key 排，
   // part 顺序 = 4 并发 worker 上传完成序（随机）→ manifestShards 数组顺序不稳 → manifest 文件名 hash 假变。加 part 次级键。
