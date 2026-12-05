@@ -200,6 +200,36 @@ function sigOfRaw(it) {
   return pad8(h32(s, 2166136261)) + pad8(h32(s, 2246822507));
 }
 
+// ── 风格签名（2026-12-05 新增）────────────────────────────────────────────
+// 只覆盖「比赛风格 + 化学角色」四个字段，用来独立判断「这张卡的风格变没变」。
+//
+// 为什么不能直接用主签名 sigOfRaw 判断：
+//   主签名含 overall / 六维 / 位置 / 联赛 等 30 个字段，其中绝大多数**天天在变**
+//   （评分微调、联赛归属、createdAt…）。若拿主签名判断风格变化，版本戳会天天变
+//   ⇒ 端上每天强制重拉全部详情 ⇒ 等于「没做任何精准判断的粗放方案」。
+//   单独算一个只含风格字段的签名，才能做到「风格没变就不打扰端上」。
+//
+// 为什么角色字段要用 rolesPlus/rolesPlusPlus：
+//   chemistryRolesPlusEaIds / chemistryRolesPlusPlusEaIds 是**详情接口**的字段名，
+//   而列表接口给的是 rolesPlus / rolesPlusPlus。主签名 sigSource 读的是前者
+//   （sig.js 第 189-190 行）⇒ 列表侧恒为空 ⇒ 「只改角色」时主签名不变 ⇒
+//   球员不会进 changedIds ⇒ 详情不重抓 ⇒ 云库角色永远不更新（定时炸弹）。
+//   这里两个名字都兜底，并优先列表字段名。
+//
+// 注意：本函数**只**用于「要不要通知端上刷新」的判断，不参与增量抓取判定
+//   （增量仍以 sigOfRaw 为准，避免行为变更）。主签名保持不动 —— 改了它会让
+//   全库 2 万张卡的签名同时变化 ⇒ 下次增量全量重抓详情（42 分钟）。
+function styleSigOfRaw(it) {
+  var s = [
+    joinIds(it.playStyleEaIds),
+    joinIds(it.playStylePlusEaIds),
+    joinIds(it.rolesPlus || it.chemistryRolesPlusEaIds),
+    joinIds(it.rolesPlusPlus || it.chemistryRolesPlusPlusEaIds)
+  ].join('|');
+  // 单 32 位（8 hex）足够：这里只做「变没变」的粗判，且与主签名互不干扰。
+  return pad8(h32(s, 2166136261));
+}
+
 // 对比「上次快照」与「本次签名」，归类出需要处理的对象。
 // snap 为空（首次运行 / 快照丢失）时返回全量，交由调用方降级为 full。
 function diffSigs(snap, sigs) {
@@ -224,6 +254,7 @@ function diffSigs(snap, sigs) {
 module.exports = {
   sigOfRaw: sigOfRaw,
   sigSource: sigSource,
+  styleSigOfRaw: styleSigOfRaw,
   diffSigs: diffSigs,
   normFaceStats: normFaceStats,
   rarityNameOf: rarityNameOf,

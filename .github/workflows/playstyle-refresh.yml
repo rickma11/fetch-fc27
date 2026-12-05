@@ -1,0 +1,86 @@
+name: Playstyle Refresh Stamp (FC27)
+
+# 独立 workflow（2026-12-05 新增）：在「Fetch FC27 Daily」完成后触发，
+# 逻辑上 = 主线流水线的最后一步，**零改 fetch-fc27.yml 现有步骤**，物理隔离
+# → 本 workflow 失败绝不阻断主线入库（与 export-roster-83plus.yml 同范式）。
+#
+# 作用：把「今天有球员的比赛风格 / 化学角色变了」这个信号通知给小程序端。
+#   ① 读 cloud-data/fc27/changes.json 的 styleChanged（由 fetch_futgg.js 写入、
+#      主线 Commit version history 步骤已提交 git）
+#   ② styleChanged > 0 ⇒ 递增云端 meta_fc27/detail_refresh.version
+#   ③ 端上进详情页时比对本地记录的版本戳 vs 云端版本戳，不一致 ⇒ 强制重拉
+#      详情、覆盖本地 24h 缓存 ⇒ 用户看到最新风格
+#
+# 为什么需要（原始 bug）：
+#   fut.gg 给球员「只加比赛风格 / 只改化学角色、属性不变」时，端上的 attrVersion
+#   （只哈希 34 项 attributes）不变 ⇒ 详情缓存不刷新 ⇒ 小程序永远显示旧风格。
+#   典型：第 3 赛季英超 Barclaysmen 的 Cucurella（eaId 50570879）线上已有第 5 个
+#   比赛风格（playstyles[11,12,21,23] + playstylesPlus[10]），小程序仍只显示 4 个。
+#
+# 为什么是「独立 workflow」而不是主线加一步：
+#   · 物理隔离：打戳失败不阻断每日入库（数据已落库，戳可下次补打）
+#   · 主线零改动：fetch-fc27.yml 已有 39 个步骤，不再加第 40 个，回归风险最低
+#   · 独立可重跑：戳没打成功，手动 dispatch 本 workflow 即可，不必重跑整个大流水线
+#
+# 调度：**不需要 cron-job.org** —— workflow_run 自动串联。
+#   主线「Fetch FC27 Daily」每日跑 2~7 次（云函数 01:10 卡点 + 每小时 fut.gg 探针
+#   检测到变化就 dispatch），本 workflow 随之触发同等次数；只在真有风格变化时
+#   才递增版本戳 ⇒ 端上零打扰。
+#
+# ⚠️ 关键前提：主线结束时必须已 commit + push changes.json 到 main，
+#    本 workflow checkout main 才读得到最新值。
+#    主线失败（落库失败）⇒ changes.json 未提交 ⇒ 本 workflow 读到的是上一次的
+#    旧值 → 由脚本内的「lastChangesDate 去重」挡住，不会误打戳。
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Fetch FC27 Daily"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: playstyle-refresh
+  cancel-in-progress: false
+
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install
+
+      # 主线失败时不打戳：changes.json 可能没被提交，读到旧值会误导。
+      # （脚本内另有 lastChangesDate 去重兜底，这里是第二道闸。）
+      - name: Check main line result
+        if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success' }}
+        run: |
+          echo "::notice::主线 Fetch FC27 Daily 结论为 ${{ github.event.workflow_run.conclusion }} → 本次不打戳"
+
+      - name: Bump detail refresh version stamp
+        if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+        # 规则 126：会 initCloud/写云库的步骤必须注入 TCB env 三件套，否则 0.2s 抛「缺 TCB_*」。
+        env:
+          TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
+          TCB_SECRET_ID: ${{ secrets.TCB_SECRET_ID }}
+          TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
+        run: node scripts/bump_detail_refresh.js --ver 27
+
+      # 规则 125：continue-on-error 必须配 outcome 告警 —— 打戳失败不阻断本 job，
+      # 但必须显式可见（::error:: 会被 GitHub 标红 + 出现在 run 摘要里）。
+      - name: Report stamp outcome
+        if: always()
+        continue-on-error: true
+        run: |
+          echo "::notice::playstyle-refresh 步骤结束，详见上方 Bump detail refresh version stamp 的输出"

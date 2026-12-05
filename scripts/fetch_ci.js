@@ -12,7 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
-const { sigOfRaw, diffSigs, isGenericRarityName } = require('./sig');
+const { sigOfRaw, styleSigOfRaw, diffSigs, isGenericRarityName } = require('./sig');
 const imgLib = require('./images');
 const holoLib = require('./holo');
 const dl = require('./imgdl');
@@ -45,11 +45,18 @@ const OVR_MIN = Number(process.env.FC_OVR_MIN || 1);
 // 跟随用户真实浏览器（Chrome/147），提升过 Cloudflare 的成功率
 const UA = process.env.CF_UA || 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36';
 
+// 读取快照（增量对比基线）。
+// 2026-12-05 起返回 { sigs, styleSigs }：
+//   sigs      —— 主签名 eaId→hash（增量抓取判定用，行为不变）
+//   styleSigs —— 风格签名 eaId→hash（比赛风格/化学角色，只用于「要不要通知端上刷新」）
+// styleSigs 缺失（首次上线 / 旧快照）时返回 null ⇒ 上层走保护分支，不做风格比对。
 function readSnapshot() {
   try {
     const j = JSON.parse(fs.readFileSync(SNAP, 'utf8'));
-    return (j && j.sigs && typeof j.sigs === 'object') ? j.sigs : null;
-  } catch (e) { return null; }
+    const sigs = (j && j.sigs && typeof j.sigs === 'object') ? j.sigs : null;
+    const styleSigs = (j && j.styleSigs && typeof j.styleSigs === 'object') ? j.styleSigs : null;
+    return { sigs: sigs, styleSigs: styleSigs };
+  } catch (e) { return { sigs: null, styleSigs: null }; }
 }
 
 function readResolved() {
@@ -65,7 +72,8 @@ function readResolved() {
   //    走同一条 diff 路径（见下方 diffSigs / targets），未变的卡不再重抓详情。
   //    唯一保留 full 真全量的场合是「快照不可用/损坏」= fullFallback，那是安全网不是默认行为。
   //    此前周日 full 每次重抓 19,860 条详情（实测 42min），改造后周日与平日同一量级。
-  const snap = readSnapshot();
+  const snapObj = readSnapshot();
+  const snap = snapObj.sigs;
   // fullFallback = true 表示「拿不到基线，本次必须全抓」；dump.mode 也据此置 full，
   // fetch_futgg 侧看到 full 才会成型全部球员（见 fetch_futgg.js#DUMP_MODE）。
   let fullFallback = false;
@@ -75,6 +83,14 @@ function readResolved() {
     mode = 'full';
   }
   console.log(`抓取模式: ${mode}${snap ? `（快照基准 ${Object.keys(snap).length} 条）` : ''}`);
+  // 风格基线是否存在（2026-12-05）。缺失 ⇒ 本次不做风格比对、不把风格变化的人并入 changedIds，
+  // 只把基线写进新快照 ⇒ 下次运行起才具备精准判据。
+  // ⚠️ 若不保护，基线缺失时「本次全部人的风格签名 ≠ 空」⇒ 2 万张卡全部进 changedIds
+  //    ⇒ 全量重抓详情（实测 42min）+ 全量 upsert —— 首次上线绝不能这样。
+  const hasStyleBase = !!(snapObj.styleSigs && Object.keys(snapObj.styleSigs).length);
+  if (!hasStyleBase) {
+    console.log('[风格基线] 快照无 styleSigs 段（首次上线）→ 本次仅建立基线，不比对、不并入 changedIds');
+  }
 
   const browser = await chromium.launch({
     headless: true,
@@ -372,6 +388,53 @@ function readResolved() {
     } catch (e) {
       console.log('详情六维对账：名单不可用，跳过（fail-open）', e.message);
     }
+  }
+
+  // ---------- 风格签名比对（2026-12-05 新增）----------
+  // 目的：找出「比赛风格 / 化学角色」变了、但**主签名没变**的球员。
+  //
+  // 为什么需要：主签名 sigSource 读的是 chemistryRolesPlusEaIds / chemistryRolesPlusPlusEaIds
+  //   （详情接口字段名），而列表接口给的是 rolesPlus / rolesPlusPlus ⇒ 列表侧恒为空
+  //   ⇒ 「只改角色」时主签名不变 ⇒ 该球员不进 changedIds ⇒ 详情不重抓 ⇒
+  //   云库角色永不更新（定时炸弹，本次顺带修掉）。
+  //   比赛风格（playStyleEaIds/playStylePlusEaIds）在主签名里是对的，但为了统一口径，
+  //   风格/角色一律用独立的 styleSig 判定。
+  //
+  // 两个作用：
+  //   ① 并入 changedIds ⇒ 走正常「重抓详情 + 写库」链路 ⇒ 云库风格/角色立刻变最新
+  //   ② 记进 dump.styleChangedIds ⇒ fetch_futgg 写 changes.json 的 styleChanged 计数
+  //      ⇒ 独立 workflow（playstyle-refresh.yml）据此递增 meta_fc27/detail_refresh.version
+  //      ⇒ 端上比对到戳变了 ⇒ 强制重拉详情，覆盖本地 24h 缓存里的旧风格。
+  //
+  // ⚠️ 首轮保护：快照没有 styleSigs 段时（首次上线）**只建基线、不比对、不并入**，
+  //    否则 2 万张卡会全部被判定为「风格变化」⇒ 全量重抓详情（42min）。
+  const styleSigs = {};
+  for (const it of listRes.items) styleSigs[it.eaId] = styleSigOfRaw(it);
+  const styleChangedIds = [];
+  if (!fullFallback && hasStyleBase) {
+    const oldStyle = snapObj.styleSigs;
+    const knownIds = new Set(newIds.concat(changedIds).map(String));
+    for (const it of listRes.items) {
+      const id = String(it.eaId);
+      // 新增卡（不在旧基线里）不判为「风格变化」—— 它本来就要落库。
+      if (!(id in oldStyle)) continue;
+      if (oldStyle[id] !== styleSigs[it.eaId] && !knownIds.has(id)) {
+        styleChangedIds.push(it.eaId);
+        knownIds.add(id);
+      }
+    }
+    if (styleChangedIds.length) {
+      changedIds.push.apply(changedIds, styleChangedIds);
+      console.log('风格/角色变化：', styleChangedIds.length, '人 → 并入 changedIds（重抓详情+写库）');
+      console.log('  样例:', styleChangedIds.slice(0, 8).map(id => {
+        const it = listRes.items.find(x => String(x.eaId) === String(id));
+        return (it && (it.commonName || it.name)) || id;
+      }).join(', '));
+    } else {
+      console.log('风格/角色变化：0 人（无需重抓，版本戳不会递增）');
+    }
+  } else if (fullFallback) {
+    console.log('[风格基线] 全量兜底模式 → 本次不做风格比对（仅随快照写入新基线）');
   }
 
   // R29k：full 也不再全抓 —— 未变的卡直接跳过详情（原先周日 19,860 条全抓 ≈42min）
@@ -852,6 +915,12 @@ function readResolved() {
     list: listRes.items,
     details: detRes.details,
     sigs: sigs,
+    // 风格签名（2026-12-05）：eaId → hash，只含比赛风格+化学角色。
+    // 传给 fetch_futgg 写进 snapshot.json 作下次增量基线。
+    styleSigs: styleSigs,
+    // 本次风格/角色发生变化的 eaId（首轮建基线时为空数组）。
+    // 供 fetch_futgg 写 changes.json 的 styleChanged 计数 → 独立 workflow 据此打版本戳。
+    styleChangedIds: styleChangedIds,
     newIds: newIds,
     changedIds: changedIds,
     removedIds: removedIds,

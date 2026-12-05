@@ -16,7 +16,7 @@
 const https = require('https');
 const fs = require('fs');
 const path = require('path');
-const { sigOfRaw, normFaceStats, normalizeRarity } = require('./sig');
+const { sigOfRaw, styleSigOfRaw, normFaceStats, normalizeRarity } = require('./sig');
 const imgLib = require('./images'); // rarityImgs 块需要 rarityFileKeyOf（commit de68f5a 漏引，run#43 崩溃根因）
 
 const ROOT = path.resolve(__dirname, '..');
@@ -293,6 +293,11 @@ let NEW_IDS = [];              // 新增的 eaId
 let CHANGED_IDS = [];          // 内容发生变化的 eaId
 let DUMP_META = {};
 let DETAIL_FAILED = 0;
+// 风格签名基线 + 本次风格变化名单（2026-12-05 新增）。
+// 由 fetch_ci.js 在「阶段 2」算出并经 fc27_dump.json 传入（保证与比对方同一套算法，
+// 避免两侧各算一套产生偏差）。联网分支（不用 --from-dump）则在此自行计算。
+let STYLE_SIGS = null;         // eaId → hash（写入 snapshot.json 作下次增量基线）
+let STYLE_CHANGED_IDS = [];    // 本次风格/角色变化的 eaId
 
 async function main() {
   const rawItems = [];      // 去重后的原始列表项（用于算签名 / 快照）
@@ -309,6 +314,10 @@ async function main() {
     REMOVED_IDS = Array.isArray(dump.removedIds) ? dump.removedIds : [];
     NEW_IDS = Array.isArray(dump.newIds) ? dump.newIds : [];
     CHANGED_IDS = Array.isArray(dump.changedIds) ? dump.changedIds : [];
+    // 风格签名基线与风格变化名单（2026-12-05）。由 fetch_ci.js 算好传入 —— 必须用同一套算法，
+    // 否则下次增量比对会拿不同口径的哈希做比较 ⇒ 误判「全库风格都变了」。
+    STYLE_SIGS = (dump.styleSigs && typeof dump.styleSigs === 'object') ? dump.styleSigs : null;
+    STYLE_CHANGED_IDS = Array.isArray(dump.styleChangedIds) ? dump.styleChangedIds : [];
     DUMP_META = dump.meta || {};
     DETAIL_FAILED = dump.detailFailed || 0;
     // 全息卡采集结果（阶段 3.5 产出）：{ 基础eaId: {type, variantEaId, path} } —— 见 scripts/holo.js。
@@ -547,15 +556,24 @@ async function main() {
   // ---- 快照：eaId → 内容签名。这是下次增量对比的基线，必须与 fetch_ci.js 用同一算法 ----
   const sigs = {};
   rawItems.forEach(function (it) { sigs[it.eaId] = sigOfRaw(it); });
+  // 风格签名基线（2026-12-05）：eaId → hash，只含比赛风格 + 化学角色。
+  // 下次 fetch_ci.js 用它判断「这张卡的风格变没变」⇒ 变了就重抓详情 + 递增端上刷新版本戳。
+  // 优先用 dump 传入的（与比对方同源）；缺失（如联网分支）则按同一算法自算兜底。
+  const styleSigs = STYLE_SIGS || (function () {
+    const m = {};
+    rawItems.forEach(function (it) { m[it.eaId] = styleSigOfRaw(it); });
+    return m;
+  })();
   const snapshot = {
     version: VER,
     updatedAt: new Date().toISOString(),
     mode: DUMP_MODE,
     count: Object.keys(sigs).length,
-    sigs: sigs
+    sigs: sigs,
+    styleSigs: styleSigs
   };
   fs.writeFileSync(path.join(cloudDir, 'snapshot.json'), JSON.stringify(snapshot));
-  console.log('  快照写入', snapshot.count, '条签名');
+  console.log('  快照写入', snapshot.count, '条签名 | 风格基线', Object.keys(styleSigs).length, '条');
 
   // ---- 变更摘要（体积很小，每天提交 git 作为版本历史）----
   const changes = {
@@ -567,6 +585,13 @@ async function main() {
     added: DUMP_MODE === 'full' ? listPlayers.length : NEW_IDS.length,
     changed: DUMP_MODE === 'full' ? 0 : CHANGED_IDS.length,
     removed: REMOVED_IDS.length,
+    // 风格/角色变化人数（2026-12-05 新增）—— **独立 workflow 的交接点**。
+    // playstyle-refresh.yml 在「Fetch FC27 Daily」完成后读本文件：
+    //   styleChanged > 0 ⇒ 递增 meta_fc27/detail_refresh.version ⇒ 端上强制刷新详情缓存。
+    //   = 0 ⇒ 不动版本戳（端上零打扰）。
+    // ⚠️ 必须随 changes.json 一起提交 git —— 独立 workflow 是 checkout 仓库读这个文件的，
+    //    不是靠 job 之间传参。
+    styleChanged: STYLE_CHANGED_IDS.length,
     detailFailed: DETAIL_FAILED,
     apiCount: DUMP_META.count != null ? DUMP_META.count : null
   };
