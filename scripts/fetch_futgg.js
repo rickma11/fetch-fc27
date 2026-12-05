@@ -592,6 +592,14 @@ async function main() {
     // ⚠️ 必须随 changes.json 一起提交 git —— 独立 workflow 是 checkout 仓库读这个文件的，
     //    不是靠 job 之间传参。
     styleChanged: STYLE_CHANGED_IDS.length,
+    // 🔴 F5（2026-12-05）：风格变化的**明细 eaId 名单**（第二基准）。
+    //   作用：端上不必只依赖 roster 就能判断「这个 eaId 今天确实改过风格」⇒ 精准强刷。
+    //   · 之前只有人数（styleChanged），端上只能「全量强刷」或「全不刷」二选一；
+    //   · 有明细后：端上按 eaId 精确判断 ⇒ 只刷真正变了的球员（不多刷、也不会漏刷）。
+    //   · 名单为空（当日无变化 / 非增量模式）⇒ 端上退回原有 roster 判定逻辑，不受影响。
+    //   · 体积控制：最多保留 2000 个 eaId（正常每天个位数～几十个），超出则截断并标记 truncated。
+    styleChangedIds: STYLE_CHANGED_IDS.slice(0, 2000),
+    styleChangedTruncated: STYLE_CHANGED_IDS.length > 2000,
     detailFailed: DETAIL_FAILED,
     apiCount: DUMP_META.count != null ? DUMP_META.count : null
   };
