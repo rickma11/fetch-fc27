@@ -111,12 +111,40 @@ async function main() {
   }
 
   // ---- 3) 递增版本戳（只用 update 写增量字段，规避 -501007）----
+  // 🔴 F5（2026-12-05）：同时写「当日风格变化的 eaId 明细」⇒ 端上「第二基准」。
+  //   动机：A′ 方案的陈旧判定单点依赖 roster（列表层）。一旦 roster 拉不到（配额爆/解压失败/网络差），
+  //   判定链路整条失效 ⇒ 风格变化刷不出来。本字段提供独立于 roster 的第二基准：
+  //   端上比对「该 eaId 是否在当日明细里」即可判断是否需要强刷。
+  //
+  //   changedDays 结构：{ 'YYYY-MM-DD': { version: N, ids: [eaId...] } }
+  //   · 按天累积（保留最近 8 天）—— 端上按天比对「改过但还没刷过」的球员。
+  //   · 用 version 而非日期做比较 ⇒ 同一天内多次打戳也能正确判定。
+  //   · 体积控制：每天 ids 最多 2000 个（正常个位数～几十个），最多 8 天 ⇒ 文档极小。
+  //   ⚠️ update() 是 $set 语义 ⇒ changedDays 整个字段被覆盖 ⇒ 必须「读旧 + 合并 + 写回」。
+  const changedIds = Array.isArray(changes.styleChangedIds)
+    ? changes.styleChangedIds.slice(0, 2000).map(Number).filter(n => Number.isFinite(n) && n > 0)
+    : [];
+  const dayKey = String(changes.date || new Date().toISOString()).slice(0, 10);
+  // ⚠️ 数组也是 typeof 'object' ⇒ 必须显式排除 Array.isArray，否则 Object.assign 会把
+  //    数组下标当键混进 changedDays（库里若被写脏，端上比对会拿到错误分组）。
+  const prevDays = (cur.changedDays && typeof cur.changedDays === 'object' && !Array.isArray(cur.changedDays))
+    ? cur.changedDays : {};
+  const changedDays = Object.assign({}, prevDays);
+  changedDays[dayKey] = { version: newVersion, ids: changedIds };
+  // 只保留最近 8 天（按日期键排序裁剪）
+  const dayKeys = Object.keys(changedDays).sort();
+  while (dayKeys.length > 8) { delete changedDays[dayKeys.shift()]; }
   const payload = {
     version: newVersion,
     updatedAt: new Date().toISOString(),
     count: styleChanged,
     ver: VER,
-    lastChangesDate: changes.date || null
+    lastChangesDate: changes.date || null,
+    // 🔴 F5：第二基准（按天累积的变化明细）。字段缺失（老版本脚本写的文档）⇒ 端上按「无明细」处理。
+    changedDays: changedDays,
+    changedIds: changedIds,           // 当日明细（便捷字段，便于排查）
+    changedIdsTruncated: !!changes.styleChangedTruncated,
+    changedDate: changes.date || null
   };
   try {
     await metaCol.update(payload);
