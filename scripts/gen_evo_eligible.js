@@ -503,15 +503,62 @@ async function main() {
   const app = cloudbase.init({ env: cred.ENV_ID, secretId: cred.SECRET_ID, secretKey: cred.SECRET_KEY, timeout: 180000 });
   const db = app.database();
 
-  console.log('[gen_evo_eligible] 读 evolutions_fc' + VER + '（仅非 stale/非 expired）…');
+  console.log('[gen_evo_eligible] 读 evolutions_fc' + VER + '（仅非 stale/非 expired，且排除装饰/角色类）…');
   const evosRaw = await readAll(db, 'evolutions_fc' + VER, null, null);
+  // 装饰类 / 角色类不产「符合球员名单」（2026-12-07 用户口径：这两类不需要推荐名单）。
+  //
+  // 为什么跳过：
+  //   · 装饰类（纯卡面/徽章，如「蓝色经典箭头旋转」）与角色类（只加 role_plus 标签），
+  //     requirements 几乎不设条件 ⇒ 名单人数≈全名册（实测装饰最高 21036/21036），
+  //     对用户零筛选价值，却每条要产一份 ~100KB 的名单文件（41 条合计 4.10MB/天）。
+  //   · 端上入口由 eafc-miniapp/pages/evolution-detail 统一控制（source.key 判定），
+  //     生成层跳过即可让 index.json 不再含这两类，端上回落到「无名单 → 隐藏入口」。
+  //
+  // 判定口径必须与端上 utils/evolutions.js#isRarityOnlyOf / #isRoleOnlyOf 一致：
+  //   装饰 = isCosmeticEvolution===true || doesNotUpgradePlayer===true
+  //         || (levels 每级 upgrades 全为 rarity_id / cosmetic)
+  //   角色 = roleOnly===true
+  //         || (levels 每级 upgrades 全为 role_plus / role_plus_plus)
+  // ⚠️ 云库已回填 isCosmeticEvolution / roleOnly 字段（upload_db.js），优先用字段；
+  //    字段缺失时才回退到 levels 结构推导（兼容旧数据）。实测两种口径结果完全一致
+  //    （装饰 27 条 / 角色 14 条，差集为空）。
+  function isCosmeticEvo(e) {
+    if (!e) return false;
+    if (e.isCosmeticEvolution === true) return true;
+    if (e.doesNotUpgradePlayer === true) return true;
+    const lv = Array.isArray(e.levels) ? e.levels : [];
+    if (!lv.length) return false;
+    return lv.every(function (L) {
+      const ups = (L && Array.isArray(L.upgrades)) ? L.upgrades : [];
+      return ups.length > 0 && ups.every(function (u) { return u && (u.upgrade === 'rarity_id' || u.upgrade === 'cosmetic'); });
+    });
+  }
+  function isRoleEvo(e) {
+    if (!e) return false;
+    if (e.roleOnly === true) return true;
+    const lv = Array.isArray(e.levels) ? e.levels : [];
+    if (!lv.length) return false;
+    return lv.every(function (L) {
+      const ups = (L && Array.isArray(L.upgrades)) ? L.upgrades : [];
+      return ups.length > 0 && ups.every(function (u) { return u && String(u.upgrade).startsWith('role_plus'); });
+    });
+  }
+  const skippedCosmetic = [];
+  const skippedRole = [];
   const evos = evosRaw
     .filter(function (e) { return e.isStale !== true && e.isExpired !== true; })
+    .filter(function (e) {
+      if (isCosmeticEvo(e)) { skippedCosmetic.push(e); return false; }
+      if (isRoleEvo(e)) { skippedRole.push(e); return false; }
+      return true;
+    })
     .map(function (e) {
       const req = (e.requirements && typeof e.requirements === 'object') ? e.requirements : {};
       return { id: e.id, req: req, numberOfPlayers: (typeof e.numberOfPlayers === 'number') ? e.numberOfPlayers : null };
     });
   console.log('[gen_evo_eligible] 参与匹配的进化：' + evos.length + ' / 全量 ' + evosRaw.length);
+  console.log('[gen_evo_eligible] 跳过装饰类 ' + skippedCosmetic.length + ' 条（无推荐名单价值）：' + skippedCosmetic.map(function (e) { return e.id; }).join(','));
+  console.log('[gen_evo_eligible] 跳过角色类 ' + skippedRole.length + ' 条（无推荐名单价值）：' + skippedRole.map(function (e) { return e.id; }).join(','));
 
   console.log('[gen_eligible] 读 players_fc' + VER + ' 全量…');
   const proj = {
@@ -623,6 +670,40 @@ async function main() {
       jobs.push({ cloudPath: 'fc27/data/evo_eligible/' + e.id + '.json', obj: obj });
     }
   });
+
+  // ── 装饰/角色类：写「无名单」占位文件（2026-12-07）────────────────────────
+  // 为什么必须写占位文件、而不是「不写就算跳过」：
+  //   端上 pages/evolution-detail#loadEligibleCount 的降级链是
+  //     fetchIndex() → 若 idx.perId[id] 不存在 → 回退 fetchEvo(id) 拉单文件
+  //   ⇒ 只把 id 从 index 里去掉的话，云存储上的**旧名单文件仍然存在**，
+  //     回退路径会照样拉到 21036 个 eaId，入口照旧显示（等于没改）。
+  //   写一份 count=0 / eaIds=[] 的占位文件覆盖旧文件，回退路径拿到 0 → 入口隐藏。
+  //
+  // 双保险：
+  //   ① index.perId[id] = 0     → 主路径（先查 index）直接判定「无名单」
+  //   ② 单文件 count=0/eaIds=[] → 回退路径（index 缺项/拉取失败）也判定「无名单」
+  //   两条路径任一生效即隐藏；端上 wxml 的 `eligibleCount > 0` 条件天然不渲染该区块。
+  // ⚠️ 端上零改动（用户 2026-12-07 口径：只改生成层）。
+  const skippedAll = []
+    .concat(skippedCosmetic.map(function (e) { return { e: e, reason: 'cosmetic' }; }))
+    .concat(skippedRole.map(function (e) { return { e: e, reason: 'role' }; }));
+  skippedAll.forEach(function (s) {
+    const id = s.e.id;
+    index.perId[id] = 0;   // ① 主路径：count=0 → 端上 eligibleCount>0 不成立
+    if (!CHECK_ONLY) {
+      // ② 回退路径：覆盖旧名单文件为「无名单」占位
+      jobs.push({
+        cloudPath: 'fc27/data/evo_eligible/' + id + '.json',
+        obj: {
+          id: id, count: 0, eaIds: [], updatedAt: updatedAt,
+          numberOfPlayers: (typeof s.e.numberOfPlayers === 'number') ? s.e.numberOfPlayers : null,
+          noList: true, skippedReason: s.reason
+        }
+      });
+    }
+  });
+  console.log('[gen_evo_eligible] 写入「无名单」占位文件 ' + skippedAll.length + ' 个（覆盖旧名单 + index 置 0，端上零改动即隐藏入口）');
+
   if (!CHECK_ONLY) jobs.push({ cloudPath: 'fc27/data/evo_eligible/index.json', obj: index });
 
   // 交叉校验（方向+幅度感知）：fut.gg 的 numberOfPlayers 口径与本名册不可比——
