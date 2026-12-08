@@ -127,7 +127,9 @@ async function fetchHtml() {
         });
         if (spObj) {
           console.log('[seasonpass] 从 self.$R 全局读到 seasonPass（DOM script 已自删）');
-          // 中文词典也从全局读（labels 通常在另一个 $R 引用里），递归找带 pack./evolution. 键的对象
+          // 中文词典：优先从 DOM 文本块 "labels":{...} 解析（非 TSR script，不会被自删）；
+          // 若 DOM 未带，再从全局 $R 递归找（labels 可能在另一个引用块里）
+          const labelsHtml = await page.content();
           let labelsObj = {};
           try {
             labelsObj = await page.evaluate(() => {
@@ -148,7 +150,7 @@ async function fetchHtml() {
               return lb ? JSON.parse(JSON.stringify(lb)) : {};
             });
           } catch (e) {}
-          return { mode: 'obj', data: spObj, labels: labelsObj };
+          return { mode: 'obj', data: spObj, labelsHtml: labelsHtml, labelsObj: labelsObj };
         }
       } catch (e) { /* evaluate 失败继续等 */ }
       await sleep(1000);
@@ -331,7 +333,12 @@ async function uploadWithRetry(app, cloudPath, buf) {
     source = 'fut.gg-live';
     if (got.mode === 'obj') {
       sp = got.data;
-      labels = got.labels || {};
+      // labels 双路：DOM 文本块优先，全局 $R 兜底
+      labels = parseLabels(got.labelsHtml || '');
+      if (Object.keys(labels).length === 0 && got.labelsObj && Object.keys(got.labelsObj).length) {
+        labels = got.labelsObj;
+        console.log('[seasonpass] labels 从全局 $R 兜底取得');
+      }
       console.log('[seasonpass] 抓取成功（全局 $R 对象），labels ' + Object.keys(labels).length + ' 条');
     } else {
       console.log('[seasonpass] 抓取成功（SSR HTML），字节:', got.data.length);
