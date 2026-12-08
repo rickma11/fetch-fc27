@@ -1,0 +1,60 @@
+name: Season Pass (fut.gg → CloudBase storage)
+
+# FC27 赛季通行证数据抓取 + 精简 → 上云 fc27/data/season_pass.json
+#   数据源：fut.gg /zh-cn/season-pass/ 页面 SSR 内嵌的 seasonPass 对象（无公开 API），
+#   靠 Playwright 真实浏览器过 Cloudflare（与 fetch-fc27.yml / probe-futgg.yml 同机制）。
+#   产物：赛季元信息 + 两轨各 30 级奖励；nameZh 取页面内嵌中文 labels；EVO_UNLOCK 的
+#   evoDetailId 由线上 evolutions_fc{ver} 按 eaId→_id 映射得到（端上跳进化详情用）。
+# ⚠️ 完全独立：独立 concurrency 组（season-pass），不碰抓取主管线、不改业务数据库集合、
+#   不提交 git（产物只在云存储）。触发：仅 workflow_dispatch（手动 / 第三方定时）。
+on:
+  workflow_dispatch:
+    inputs:
+      fc_ver:
+        description: 'FC 主版本（默认 27）'
+        type: string
+        default: '27'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: season-pass
+  cancel-in-progress: false
+
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: npm install
+
+      - name: Install Playwright Chromium
+        run: |
+          for i in 1 2 3; do
+            echo "== playwright install attempt $i =="
+            if npx playwright install --with-deps chromium; then
+              echo "playwright install OK"
+              break
+            fi
+            echo "attempt $i failed (transient?), retrying in 20s..."
+            sleep 20
+          done
+
+      - name: Gen season pass (fetch fut.gg → upload to CloudBase storage)
+        env:
+          TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
+          TCB_SECRET_ID: ${{ secrets.TCB_SECRET_ID }}
+          TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
+        run: node scripts/gen_season_pass.js --ver ${{ github.event.inputs.fc_ver || '27' }}
