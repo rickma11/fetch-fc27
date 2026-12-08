@@ -99,19 +99,70 @@ async function fetchHtml() {
       if (!/just a moment|attention required|checking|access denied|403/i.test(title)) break;
       await sleep(3000);
     }
-    // 等 seasonPass 数据出现（页面 SSR 内嵌，通常 DOMContentLoaded 即有）
+    // 等 seasonPass 数据：双通道
+    //   ① DOM 里的 TSR flight script（含 seasonPass:$R[n]=）—— 抓取时机早时有；
+    //   ② 页面全局 self.$R —— TSR script 执行完会 currentScript.remove() 自删 DOM，
+    //      但数据已 push 到全局 $R，故等太久后 DOM 没了仍能读全局。
     for (let t = 0; t < 30; t++) {
       const html = await page.content();
-      if (html.indexOf('seasonPass:$R[') >= 0) return html;
+      if (html.indexOf('seasonPass:$R[') >= 0) return { mode: 'html', data: html };
+      // 通道②：从 self.$R 递归找 seasonPass 对象（TSR script 执行后自删 DOM，但全局 $R 仍在）
+      try {
+        const spObj = await page.evaluate(() => {
+          const R = (self && self.$R) || null;
+          if (!R) return null;
+          const seen = new Set();
+          function find(o, depth) {
+            if (!o || typeof o !== 'object' || depth > 8 || seen.has(o)) return null;
+            seen.add(o);
+            if (o.seasonPass && o.seasonPass.levels && o.seasonPass.startTime) return o.seasonPass;
+            for (const k of Object.keys(o)) {
+              const r = find(o[k], depth + 1);
+              if (r) return r;
+            }
+            return null;
+          }
+          const sp = find(R, 0);
+          return sp ? JSON.parse(JSON.stringify(sp)) : null;
+        });
+        if (spObj) {
+          console.log('[seasonpass] 从 self.$R 全局读到 seasonPass（DOM script 已自删）');
+          // 中文词典也从全局读（labels 通常在另一个 $R 引用里），递归找带 pack./evolution. 键的对象
+          let labelsObj = {};
+          try {
+            labelsObj = await page.evaluate(() => {
+              const R = (self && self.$R) || null;
+              if (!R) return {};
+              const seen = new Set();
+              function find(o, depth) {
+                if (!o || typeof o !== 'object' || depth > 8 || seen.has(o)) return null;
+                seen.add(o);
+                if (o['pack.1031'] && Array.isArray(o['pack.1031'])) return o;
+                for (const k of Object.keys(o)) {
+                  const r = find(o[k], depth + 1);
+                  if (r) return r;
+                }
+                return null;
+              }
+              const lb = find(R, 0);
+              return lb ? JSON.parse(JSON.stringify(lb)) : {};
+            });
+          } catch (e) {}
+          return { mode: 'obj', data: spObj, labels: labelsObj };
+        }
+      } catch (e) { /* evaluate 失败继续等 */ }
       await sleep(1000);
     }
     // 失败诊断：dump 页面特征，便于定位是 CF 拦 / 结构变更 / 加载慢
     const diagTitle = await page.title();
     const diagHtml = await page.content();
+    let diagR = 'n/a';
+    try { diagR = await page.evaluate(() => { const R = (self && self.$R) || null; return R ? Object.keys(R).slice(0, 20).join(',') : 'null'; }); } catch (e) {}
     console.error('[seasonpass] 诊断 title=' + JSON.stringify(diagTitle) +
       ' len=' + diagHtml.length +
       ' hasCF=' + /just a moment|attention required|cf-challenge|cloudflare/i.test(diagHtml) +
       ' hasSeasonPassWord=' + (diagHtml.indexOf('seasonPass') >= 0) +
+      ' $R keys=' + diagR +
       ' head=' + JSON.stringify(diagHtml.slice(0, 500)));
     throw new Error('页面未找到 seasonPass 数据（HTTP ' + respStatus + '，可能被 CF 拦或结构变更）');
   } finally {
@@ -267,20 +318,27 @@ async function uploadWithRetry(app, cloudPath, buf) {
 }
 
 (async () => {
-  let html, source;
+  let sp, labels, source;
   if (ARGS.fromHtml) {
-    html = fs.readFileSync(ARGS.fromHtml, 'utf8');
+    const html = fs.readFileSync(ARGS.fromHtml, 'utf8');
     source = 'snapshot';
     console.log('[seasonpass] 用本地 HTML 解析（测试模式）:', ARGS.fromHtml);
+    sp = parseSeasonPass(html);
+    labels = parseLabels(html);
   } else {
     console.log('[seasonpass] Playwright 实时抓取 fut.gg season-pass ...');
-    html = await fetchHtml();
+    const got = await fetchHtml();
     source = 'fut.gg-live';
-    console.log('[seasonpass] 抓取成功，HTML 字节:', html.length);
+    if (got.mode === 'obj') {
+      sp = got.data;
+      labels = got.labels || {};
+      console.log('[seasonpass] 抓取成功（全局 $R 对象），labels ' + Object.keys(labels).length + ' 条');
+    } else {
+      console.log('[seasonpass] 抓取成功（SSR HTML），字节:', got.data.length);
+      sp = parseSeasonPass(got.data);
+      labels = parseLabels(got.data);
+    }
   }
-
-  const sp = parseSeasonPass(html);
-  const labels = parseLabels(html);
   console.log('[seasonpass] 中文词典条目:', Object.keys(labels).length);
 
   // evoDetailId 映射需读线上进化库：实时模式才连云；测试模式（snapshot）用空映射，不碰线上
