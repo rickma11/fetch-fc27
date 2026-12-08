@@ -83,27 +83,37 @@ async function fetchHtml() {
     });
     const page = await ctx.newPage();
     const GOTO_RETRIES = 3;
-    let ok = false, lastErr;
+    let ok = false, lastErr, respStatus = 0;
     for (let a = 1; a <= GOTO_RETRIES + 1; a++) {
       try {
-        await page.goto(SEASON_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+        const resp = await page.goto(SEASON_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+        respStatus = (resp && resp.status()) || 0;
         ok = true; break;
       } catch (e) { lastErr = e; if (a <= GOTO_RETRIES) await sleep(15000); }
     }
     if (!ok) throw new Error('page.goto 失败: ' + (lastErr && lastErr.message));
+    console.log('[seasonpass] goto HTTP ' + respStatus);
     // 等 CF challenge 通过（标题从 "Just a moment..." 变成实际页面）
     for (let t = 0; t < 30; t++) {
       const title = await page.title();
-      if (!/just a moment|attention required|checking/i.test(title)) break;
+      if (!/just a moment|attention required|checking|access denied|403/i.test(title)) break;
       await sleep(3000);
     }
     // 等 seasonPass 数据出现（页面 SSR 内嵌，通常 DOMContentLoaded 即有）
-    for (let t = 0; t < 20; t++) {
+    for (let t = 0; t < 30; t++) {
       const html = await page.content();
       if (html.indexOf('seasonPass:$R[') >= 0) return html;
       await sleep(1000);
     }
-    throw new Error('页面未找到 seasonPass 数据（可能被 CF 拦或结构变更）');
+    // 失败诊断：dump 页面特征，便于定位是 CF 拦 / 结构变更 / 加载慢
+    const diagTitle = await page.title();
+    const diagHtml = await page.content();
+    console.error('[seasonpass] 诊断 title=' + JSON.stringify(diagTitle) +
+      ' len=' + diagHtml.length +
+      ' hasCF=' + /just a moment|attention required|cf-challenge|cloudflare/i.test(diagHtml) +
+      ' hasSeasonPassWord=' + (diagHtml.indexOf('seasonPass') >= 0) +
+      ' head=' + JSON.stringify(diagHtml.slice(0, 500)));
+    throw new Error('页面未找到 seasonPass 数据（HTTP ' + respStatus + '，可能被 CF 拦或结构变更）');
   } finally {
     await browser.close();
   }
