@@ -46,11 +46,15 @@ const { cn } = require('./cn_time');
 
 const ROOT = path.resolve(__dirname, '..');
 const VER = Number(process.argv[2] || process.env.FC_VER || 27);
-const NO_UPLOAD = process.argv.indexOf('--no-upload') >= 0;
 let LOCAL_DIR = null;
 for (let i = 0; i < process.argv.length; i++) {
   if (process.argv[i] === '--from-local' && process.argv[i + 1]) LOCAL_DIR = path.resolve(process.argv[i + 1]);
 }
+// ⚠️ 2026-12-08 修真 bug：`--from-local` 的用法说明写「**不写云**」，但此前只有 `--no-upload`
+//    才置 NO_UPLOAD ⇒ `--from-local` 照样 initCloud + publishDict，把「跳过 fut.gg 补缺」的
+//    半成品词典写上线（实测 2026-12-08：线上 evolutions 906→897，丢了 9 条补缺词条）。
+//    现在 `--from-local` 强制不写云（它的用途就是「本地抽取校验」）。
+const NO_UPLOAD = process.argv.indexOf('--no-upload') >= 0 || !!LOCAL_DIR;
 const CLOUD_DIR = 'fc' + VER + '/data/dict_basic/';
 const META_COLLECTION = 'meta_fc' + VER;
 const META_DOC = 'dict_basic';
@@ -176,6 +180,18 @@ function extractNames(json) {
   if (!total) return null;
   return buckets;
 }
+// 通行证进化名去后缀（2026-12-08）：fut.gg 全局标签里的通行证进化名带 `[SP+ n]`/`[SP n]`
+// （如 `Heavyweight Finisher [SP 7]`），其官方中文**也把后缀带上了**（`重量级终结者 [SP 7]`）。
+// 但 Gitee 词典按「纯名字」录入（`Heavyweight Finisher` → `重量级终结者`），
+// ⇒ 合并后同一条进化出现两个键、两个中文名；端上「全名精确匹配优先」命中带后缀那条
+//   ⇒ 小程序显示「重量级终结者 [SP 7]」（用户 2026-12-08 报障截图）。
+// 修法：**英文键完整收录**（保留 `[SP 7]`，端上仍能按全名精确命中），
+//      **中文值剥掉通行证后缀**再入库（`重量级终结者`）⇒ 两种键指向同一个干净中文。
+// ⚠️ 只剥通行证后缀，绝不碰其它括号（如 `[FC 26 Obj]`），否则会误伤任务进化名。
+// ⚠️ 与端上 utils/evolutions.js#stripPassSuffix 同一正则口径（两端保持一致）。
+function stripPassSuffix(s) {
+  return String(s == null ? '' : s).replace(/\s*\[SP\+?\s*\d*\s*\]/i, '').trim();
+}
 function extractEvolutions(text) {
   let arr;
   try { arr = JSON.parse(text); } catch (e) { throw new Error('进化词典不是合法 JSON：' + e.message); }
@@ -185,6 +201,17 @@ function extractEvolutions(text) {
     const en = it && (it.name || '').toString().trim();
     const zh = it && (it.CN || '').toString().trim();
     if (en && zh) map[en] = zh;
+  });
+  // 2026-12-08：中文值统一剥掉通行证后缀（`[SP n]`/`[SP+ n]`）。
+  //   背景：Gitee 里少数条目是从 fut.gg 抄过去的，**中文值也带后缀**
+  //   （`Ultimate Scream [SP+ 26]` → `Ultimate Scream [SP+ 26]`），
+  //   而其余条目按「纯名字」录入 ⇒ 同一词典里两种口径并存，端上显示时中文会带 [SP n]。
+  //   口径：**英文键完整收录**（保留后缀，端上仍可按全名精确命中），
+  //         **中文值只留译名本身** ⇒ 纯名键与全名键指向同一个干净中文。
+  //   ⚠️ 只剥通行证后缀，绝不碰其它括号（如 `[FC 26 Obj]`），否则会误伤任务进化名。
+  Object.keys(map).forEach(function (en) {
+    const zh = stripPassSuffix(map[en]);
+    if (zh) map[en] = zh;
   });
   return map;
 }
@@ -298,13 +325,34 @@ async function mergeFutggZh(basic, evoMap, awardsMap) {
   }
   let nb = 0, ne = 0, na = 0;
   Object.keys(maps.basic).forEach(function (k) { if (!(k in basic)) { basic[k] = maps.basic[k]; nb++; } });
-  Object.keys(maps.evolutions).forEach(function (k) { if (!(k in evoMap)) { evoMap[k] = maps.evolutions[k]; ne++; } });
+  // evolutions 补缺（2026-12-08 修「通行证进化中文带 [SP n] 后缀」）：
+  //   fut.gg 的键是**带后缀的完整英文名**（`Heavyweight Finisher [SP 7]`），官方中文也带后缀
+  //   （`重量级终结者 [SP 7]`）；Gitee 则按**纯名字**录入（`Heavyweight Finisher` → `重量级终结者`）。
+  //   ⇒ 合并后同一条进化有两个键、两个中文名，端上「全名精确匹配优先」命中带后缀那条 ⇒ 显示带 [SP 7]。
+  //   修法：**英文键完整收录**（端上仍可按全名精确命中），**中文值剥掉通行证后缀**再入库。
+  //   剥后若该纯名键 Gitee 已有（同一条进化的手工译名），直接复用 Gitee 的值 ——
+  //   保证「纯名键」与「全名键」指向**同一个中文**，绝不出现两个不同中文名（用户 2026-12-08 要求）。
+  let neStripped = 0;
+  Object.keys(maps.evolutions).forEach(function (k) {
+    if (k in evoMap) return;                                  // Gitee 已有该键（一字不差）⇒ 不动
+    const zh = String(maps.evolutions[k] == null ? '' : maps.evolutions[k]).trim();
+    const bare = stripPassSuffix(k);                          // 剥掉键上的通行证后缀
+    const zhClean = stripPassSuffix(zh);                      // 剥掉中文值上的通行证后缀
+    if (bare && bare !== k && (bare in evoMap)) {             // Gitee 已有该进化的纯名译名 ⇒ 复用它
+      evoMap[k] = evoMap[bare];
+    } else {
+      evoMap[k] = zhClean || zh;
+      if (zhClean !== zh) neStripped++;
+    }
+    ne++;
+  });
   if (awardsMap) {
     Object.keys(awardsMaps.awards).forEach(function (k) { if (!(k in awardsMap)) { awardsMap[k] = awardsMaps.awards[k]; na++; } });
   }
   const st = fetched.stats || {};
   const ast = awardsMaps.stats || {};
-  console.log('[gen_dict_static] fut.gg 官方中文补缺: basic +' + nb + ' / evolutions +' + ne + ' / awards +' + na +
+  console.log('[gen_dict_static] fut.gg 官方中文补缺: basic +' + nb + ' / evolutions +' + ne +
+    '（其中通行证后缀已剥离 ' + neStripped + ' 条，英文键完整收录） / awards +' + na +
     '（全局 ' + (st.global || 0) + '，任务 ' + (st.objLabels || 0) + '，SBC ' + (st.sbcLabels || 0) +
     '，pack ' + (ast.pack || 0) + '，item ' + (ast.item || 0) + '；Gitee 已有词条不动）');
   const errs = ['globalError', 'objError', 'sbcError'].filter(function (k) { return st[k]; })
