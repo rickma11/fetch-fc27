@@ -22,6 +22,13 @@
 process.chdir(require('path').resolve(__dirname));
 
 const gen = require('./gen_static_lists.js');
+// 🔴 国籍 → ISO 3166-1 alpha-2 国旗码映射（2026-12-10 开包演出 v4）
+//   云库 players_fc27 实测 164 个国籍（直读线上，规则142）。
+//   ⚠️ flagcdn 没有 ISO 3166-1 alpha-2，只有 alpha-3 / 特殊变体，
+//      故本表为手写映射（164/164 零缺失，已与端上 i18n.js 的 NATION_ZH 词典交叉核对：
+//      词典 170 条 ⊇ 这 164 国 ⇒ 国名中文端上直接用 nationZh()，无需再翻译）。
+//   ⚠️ 「Netherlands Antilles」已于 2010 年解体 ⇒ 用后继国 Curaçao（cw）替代。
+const NATION_ISO = require('./nation_iso.json');
 
 const VER = process.argv[2] || '27';
 const NO_UPLOAD = process.argv.indexOf('--no-upload') >= 0;
@@ -59,7 +66,9 @@ function tierOf(p) {
   const db = app.database();
   const proj = {
     eaId: true, commonName: true, name: true, overall: true, createdAt: true,
-    holographicType: true, cardSig: true, 'rarity.name': true
+    holographicType: true, cardSig: true, 'rarity.name': true,
+    // 🔴 开包演出 v4：国籍（英文原名）+ 位置缩写 ⇒ 端上要显示国旗段与位置段
+    position: true, 'nation.name': true
   };
 
   let all = [], skip = 0;
@@ -69,6 +78,7 @@ function tierOf(p) {
     rows.forEach(function (p) {
       const rn = String((p.rarity && p.rarity.name) || '');
       if (!rn || BASE_RARITIES.indexOf(rn.toLowerCase()) >= 0) return;
+      const nation = String((p.nation && p.nation.name) || '');
       all.push({
         eaId: p.eaId,
         rarity: rn,
@@ -77,7 +87,15 @@ function tierOf(p) {
         createdAt: p.createdAt || '',
         tier: tierOf(p),
         name: p.commonName || p.name || '',
-        img: cardImg(p)
+        img: cardImg(p),
+        // 🔴 开包演出 v4（2026-12-10）：国籍 / 国旗码 / 位置
+        //   · nation = 英文原名（云库 nation.name）⇒ 端上用现成的 i18n.js#nationZh() 取中文
+        //   · flag   = ISO 3166-1 alpha-2 国旗码 ⇒ 端上拼 cloud://…/fc{ver}/flags/<flag>.png
+        //   · pos    = 位置缩写（云库 position 本身就是缩写：GK/CB/LB/RB/CDM/CM/CAM/LM/RM/LW/RW/ST）
+        //   ⚠️ 找不到映射的国籍 ⇒ flag 留空，端上自动跳过国旗段（不显示占位图）
+        nation: nation,
+        flag: NATION_ISO[nation] || '',
+        pos: String(p.position || '')
       });
     });
     skip += PAGE;
