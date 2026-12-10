@@ -36,7 +36,23 @@ const COL = 'players_fc' + VER;
 const PAGE = 1000;
 // 普通档全集（金/银/铜 + Rare 占位名）—— 全部不入卡池
 const BASE_RARITIES = ['silver', 'bronze', 'gold', 'rare'];
-const L2_RARITIES = ['base icon', 'base hero', 'champion intl icon', 'champ intl icon', 'thunderstruck icon'];
+// 🔴 2026-12-11 白名单重写（用户定稿：「SR 只留基础传奇」）：
+//   旧版 5 条 = ['base icon','base hero','champion intl icon','champ intl icon','thunderstruck icon']
+//   ⇒ 云库实测（1091 张，直读 players_fc27）：
+//      · 'champ intl icon' / 'champion intl icon' **命中 0 张 = 死规则**
+//        （云库真实 rarity 名是全称 'Champion International Icon'，白名单写的是缩写 'intl'
+//          ⇒ 子串匹配失败 ⇒ 这两条从未生效；本意应是「各种 Icon 都归 SR」但没实现）
+//      · 'thunderstruck icon' 是**唯一一条活动卡**规则 ⇒ 把 Thunderstruck ICON 错拉进 SR，
+//        造成「同族倒挂」：同活动的 Thunderstruck 本体（27 张全息）= SSR，
+//        而 Thunderstruck ICON（18 张全息）= SR ⇒ 活动普通版比 Icon 版档位还高。
+//   新版语义（2 条）：
+//      · **SR  = 永久传奇**（Base Icon / Base Hero）
+//      · **SSR = 限时活动**（Thunderstruck / Champion International Icon / PL Barclaysmen ICON / …）
+//      · **R   = 非全息的特殊卡**
+//   实测分档变化：R 769 / SR 179→**161** / SSR 143→**161**（SR 与 SSR 完全对称）。
+//   只有 18 张卡改档（Thunderstruck ICON：Ronaldo 95 / Oliver Kahn 92 / Zlatan 92 / Mia Hamm 94 …）。
+//   ⚠️ 改的是**数据层**：须重跑本脚本上云（端上 hash 内容寻址 ⇒ 自动重拉，无需发版）。
+const L2_RARITIES = ['base icon', 'base hero'];
 // 卡面 fileID 拼接（与端上 format.js 同源：cloud://env.bucket/fc{ver}/images/{eaId}_{suffix}.webp）
 const CLOUD_ENV = 'cloud1-d5gq6q3np8708aeef';
 const CLOUD_BUCKET = '636c-cloud1-d5gq6q3np8708aeef-1475854307';
