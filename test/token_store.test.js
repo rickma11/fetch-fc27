@@ -1,0 +1,136 @@
+// 代币商城数据管线单测：只测纯函数，不联网、不连云、不写文件。
+// 守住四条口径：① 只留 player/pack/evolution 三类；② 中文回落英文；
+//   ③ 占位/过期/无商品商店被过滤；④ 图片路径全部指向既有云图（零新增上传）。
+const assert = require('assert');
+const T = require('../scripts/gen_token_store');
+
+let pass = 0, fail = 0;
+function t(name, fn) {
+  try { fn(); console.log('  PASS', name); pass++; }
+  catch (e) { console.log('  FAIL', name, '->', e.message); fail++; }
+}
+
+const NOW = Date.parse('2026-12-11T16:00:00Z');
+const END = '2027-02-25T07:59:59Z';
+const STORE = '2026-12-03T08:00:00Z';
+
+const labels = {
+  'pack.20449': ['1 of 4 82+ Gold Player Pick', '82+ 黄金球员挑选 4 选 1（不可交易）'],
+  'packDescription.20449': ['Contains 1 Gold Player Pick', '包含 1 个黄金球员挑选'],
+  'evolution.2872': ['Pocket Watcher', '空当猎手'],
+  'eventToken.5': ['PL Barclaysmen Token', '英超 Barclaysmen 代币'],
+  'eventToken.1': ['Gallery Token', '收藏馆代币']
+};
+
+const tokens = [
+  { eventTokenId: 5, displayName: 'PL Barclaysmen Token', shortName: 'PL Barclaysmen', slug: 'pl-barclaysmen', refreshPeriodDays: 7, startTime: STORE, endTime: END },
+  { eventTokenId: 1, displayName: 'Gallery Token', shortName: 'Gallery', slug: 'gallery', refreshPeriodDays: 7, startTime: STORE, endTime: END },
+  { eventTokenId: 2, displayName: 'Champions Token', shortName: 'Champions', slug: 'champions', refreshPeriodDays: 7, startTime: STORE, endTime: END }
+];
+
+const evoMap = { '2683': 'evo-doc-id-2683' };
+
+const rawItems = [
+  { id: 371, eaId: 20038, itemType: 'player', name: 'Alexandre Pato', tokenCost: 750, quantity: 1, purchaseLimit: 1, startTime: STORE, endTime: END, playerItemEaId: 180175, playerUrl: '/players/180175-alexandre-pato/27-180175/', eventTokenId: 5 },
+  { id: 372, eaId: 20481, itemType: 'pack', name: '1 of 4 82+ Gold Player Pick', description: 'Contains 1 Gold Player Pick', tokenCost: 35, quantity: 10, purchaseLimit: 10, startTime: STORE, endTime: END, packId: 1804, packEaId: 20449, nameRef: { kind: 'pack', id: 20449 }, descriptionRef: { kind: 'packDescription', id: 20449 }, eventTokenId: 5 },
+  { id: 456, eaId: 20498, itemType: 'evolution', name: 'Pocket Watcher', tokenCost: 300, quantity: 1, purchaseLimit: 1, startTime: STORE, endTime: END, evolutionId: 2683, nameRef: { kind: 'evolution', id: 2872 }, eventTokenId: 1 },
+  { id: 446, eaId: 20487, itemType: 'cosmetic', name: 'Tornado', tokenCost: 75, quantity: 1, purchaseLimit: 1, startTime: STORE, endTime: END, eventTokenId: 5 },
+  { id: 490, eaId: 20687, itemType: 'pack', name: 'FC27 - Placeholder1', tokenCost: 15, quantity: 1, purchaseLimit: 1, startTime: STORE, endTime: END, eventTokenId: 1 },
+  { id: 599, eaId: 20999, itemType: 'pack', name: 'Expired pack', tokenCost: 10, quantity: 1, purchaseLimit: 1, startTime: STORE, endTime: '2026-01-01T00:00:00Z', eventTokenId: 1 },
+  { id: 600, eaId: 21000, itemType: 'cosmetic', name: 'Chicken Dance', tokenCost: 5, quantity: 1, purchaseLimit: 1, startTime: STORE, endTime: END, eventTokenId: 2 },
+  { id: 601, eaId: 21001, itemType: 'player', name: 'URL Fallback Player', tokenCost: 100, quantity: 1, purchaseLimit: 1, startTime: STORE, endTime: END, playerUrl: '/players/50592574-kevin-schade/27-50592574/', eventTokenId: 1 }
+];
+
+console.log('字段判定：');
+t('itemTypeOf 三类映射 + 未知类型丢弃', function () {
+  assert.strictEqual(T.itemTypeOf('player'), 'player');
+  assert.strictEqual(T.itemTypeOf('PACK'), 'pack');
+  assert.strictEqual(T.itemTypeOf('evolution'), 'evo');
+  assert.strictEqual(T.itemTypeOf('cosmetic'), null);
+  assert.strictEqual(T.itemTypeOf(null), null);
+});
+t('zhOf 取 [英文, 中文] 的第二项', function () {
+  assert.strictEqual(T.zhOf(labels, 'pack.20449'), '82+ 黄金球员挑选 4 选 1（不可交易）');
+  assert.strictEqual(T.zhOf(labels, 'missing.key'), null);
+  assert.strictEqual(T.zhOf({}, 'pack.20449'), null);
+});
+t('refKey 拼 kind.id', function () {
+  assert.strictEqual(T.refKey({ kind: 'pack', id: 20449 }), 'pack.20449');
+  assert.strictEqual(T.refKey(null), '');
+});
+t('parsePlayerEaId 优先 playerItemEaId，兜底 URL', function () {
+  assert.strictEqual(T.parsePlayerEaId({ playerItemEaId: 180175 }), 180175);
+  assert.strictEqual(T.parsePlayerEaId({ playerUrl: '/players/50592574-kevin-schade/27-50592574/' }), 50592574);
+  assert.strictEqual(T.parsePlayerEaId({}), 0);
+});
+t('imagePathOf 全部指向既有云图（零新增前缀）', function () {
+  assert.strictEqual(T.imagePathOf({ playerItemEaId: 180175 }, 'player'), 'fc27/images/180175_card.webp');
+  assert.strictEqual(T.imagePathOf({}, 'evo'), 'fc27/images/sp/evo.webp');
+  assert.strictEqual(T.imagePathOf({}, 'pack'), 'fc27/images/sp/pack.webp');
+  assert.strictEqual(T.imagePathOf({}, 'cosmetic'), '');
+});
+
+console.log('单条归一：');
+t('pack 中文名与描述来自 nameRef/descriptionRef', function () {
+  const r = T.normalizeItem(rawItems[1], { labels: labels, now: NOW });
+  assert.strictEqual(r.item.nameZh, '82+ 黄金球员挑选 4 选 1（不可交易）');
+  assert.strictEqual(r.item.descriptionZh, '包含 1 个黄金球员挑选');
+  assert.strictEqual(r.item.imagePath, 'fc27/images/sp/pack.webp');
+  assert.strictEqual(r.item.packEaId, 20449);
+});
+t('球员名沿用英文，不写 nameZh', function () {
+  const r = T.normalizeItem(rawItems[0], { labels: labels, now: NOW });
+  assert.strictEqual(r.item.name, 'Alexandre Pato');
+  assert.strictEqual(r.item.nameZh, null);
+  assert.strictEqual(r.item.playerEaId, 180175);
+});
+t('进化 eaId → _id 详情映射', function () {
+  const r = T.normalizeItem(rawItems[2], { labels: labels, evoMap: evoMap, now: NOW });
+  assert.strictEqual(r.item.type, 'evo');
+  assert.strictEqual(r.item.evoId, 2683);
+  assert.strictEqual(r.item.evoDetailId, 'evo-doc-id-2683');
+  assert.strictEqual(r.item.nameZh, '空当猎手');
+});
+t('占位 / 过期 / 未知类型各自被过滤', function () {
+  assert.strictEqual(T.normalizeItem(rawItems[3], { now: NOW }).reason, 'type:cosmetic');
+  assert.strictEqual(T.normalizeItem(rawItems[4], { now: NOW }).reason, 'placeholder');
+  assert.strictEqual(T.normalizeItem(rawItems[5], { now: NOW }).reason, 'expired');
+});
+t('缺球员 eaId 的球员项被丢弃（不产空图）', function () {
+  assert.strictEqual(T.normalizeItem({ id: 1, itemType: 'player', name: 'No EAID', endTime: END }, { now: NOW }).reason, 'no-player-eaid');
+});
+
+console.log('分组产出：');
+const out = T.slim({ items: rawItems, storeExpiresAt: END }, tokens, labels, evoMap, 27, NOW, 'snapshot');
+t('只输出有商品的商店，且顺序沿用 event-tokens', function () {
+  assert.deepStrictEqual(out.stores.map(s => s.tokenId), [5, 1]);
+  assert.strictEqual(out.stores[0].title, '英超 Barclaysmen 代币商店');
+  assert.strictEqual(out.stores[0].itemCount, 2);
+  assert.strictEqual(out.stores[1].itemCount, 2);
+});
+t('过滤计数完整', function () {
+  assert.deepStrictEqual(out.skipped, { 'type': 2, 'placeholder': 1, 'expired': 1 });
+});
+t('三类齐全，无 cosmetic 混入', function () {
+  const types = out.stores.reduce((a, s) => a.concat(s.items.map(i => i.type)), []);
+  assert.deepStrictEqual(types.sort(), ['evo', 'pack', 'player', 'player']);
+});
+t('所有商品图片均为既有云路径，无 fc27/images/ts 新增前缀', function () {
+  out.stores.forEach(function (s) {
+    s.items.forEach(function (i) {
+      assert.ok(/^fc27\/images\//.test(i.imagePath), i.imagePath);
+      assert.ok(i.imagePath.indexOf('/ts/') < 0, i.imagePath);
+    });
+  });
+});
+t('contentHash 忽略 fetchedAt（重复跑不白发布）', function () {
+  const a = Object.assign({}, out, { fetchedAt: '2026-12-11T16:00:00.000Z' });
+  const b = Object.assign({}, out, { fetchedAt: '2026-12-12T01:00:00.000Z' });
+  assert.strictEqual(T.contentHash(a), T.contentHash(b));
+  const c = JSON.parse(JSON.stringify(a));
+  c.stores[0].items[0].tokenCost = 999;
+  assert.notStrictEqual(T.contentHash(a), T.contentHash(c));
+});
+
+console.log('\n代币商城单测：' + pass + ' 过 / ' + fail + ' 败');
+if (fail) process.exit(1);
