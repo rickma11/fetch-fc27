@@ -611,7 +611,18 @@ module.exports = {
 };
 
 if (require.main === module) {
-  main().catch(function (e) {
+  main().then(function () {
+    // 发布完成后显式退出：@cloudbase/node-sdk 的连接池/定时器不随工作结束释放，
+    // node 会空转数分钟才自己退出（12-12 CI 实测空转 12m13s，总时长 17m53s 逼近
+    // 20min job 上限，数据再多一点就整单失败）。先空写一次 stdout/stderr 让管道
+    // flush，避免 process.exit 截断末尾日志。
+    // ⚠️ 只放在「直接运行」分支里：本文件同时被一次性发布脚本 require，publish 内部
+    //    绝不能 exit，否则会把调用方一起掐死。
+    Promise.all([
+      new Promise(function (r) { process.stdout.write('', r); }),
+      new Promise(function (r) { process.stderr.write('', r); })
+    ]).then(function () { process.exit(0); });
+  }).catch(function (e) {
     console.error('[tokenstore] FATAL:', e.stack || e.message);
     process.exit(1);
   });
