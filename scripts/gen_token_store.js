@@ -605,6 +605,8 @@ module.exports = {
   normalizeItem: normalizeItem,
   slim: slim,
   resetAnchorOf: resetAnchorOf,
+  syncTokenIcons: syncTokenIcons,
+  publish: publish,
   contentHash: contentHash
 };
 
