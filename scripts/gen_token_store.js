@@ -206,8 +206,12 @@ function normalizeItem(raw, ctx) {
   const nameZh = zhOf(ctx.labels, refKey(nameRef));
   const descriptionZh = zhOf(ctx.labels, refKey(descRef));
 
+  // 进化详情直达：云库 evolutions_fc{ver} 的 _id 就是 evolutionId（upload_db.js 写死），
+  // 不再跨 ID 体系查表（旧写法拿 evolutionId 去查 eaId 表 ⇒ 假命中别的进化）。
+  // 时序加固：ctx.evoIds = 云库已入库 _id 集合；新进化 CDN 已上线但云库未入库时留空，避免跳详情 404。
+  // （ctx.evoIds 未传时直达给值，供纯函数单测；实时/快照模式一律由 slim 传入。）
   const evoId = Number(raw.evolutionId) || 0;
-  const evoDetailId = (evoId && ctx.evoMap && ctx.evoMap[String(evoId)]) || '';
+  const evoDetailId = (evoId && (!ctx.evoIds || ctx.evoIds.has(String(evoId)))) ? String(evoId) : '';
 
   const item = {
     id: Number(raw.id) || 0,
@@ -237,11 +241,13 @@ function normalizeItem(raw, ctx) {
 // 按 eventTokenId 分组，只保留有商品的商店；顺序沿用 event-tokens.json。
 function slim(storeData, tokenData, labels, evoMap, ver, nowMs, source) {
   const now = typeof nowMs === 'number' ? nowMs : Date.now();
+  // 云库已入库进化 _id 集合（evoMap 的 value），供 normalizeItem 做时序加固校验。
+  const evoIds = new Set(Object.keys(evoMap || {}).map(k => String(evoMap[k])));
   const byToken = new Map();
   const skipped = {};
   const items = (storeData && storeData.items) || [];
   for (const raw of items) {
-    const r = normalizeItem(raw, { labels: labels, evoMap: evoMap, now: now });
+    const r = normalizeItem(raw, { labels: labels, evoMap: evoMap, evoIds: evoIds, now: now });
     if (r.reason) {
       const key = r.reason.split(':')[0];
       skipped[key] = (skipped[key] || 0) + 1;

@@ -28,7 +28,9 @@ const tokens = [
   { eventTokenId: 2, displayName: 'Champions Token', shortName: 'Champions', slug: 'champions', refreshPeriodDays: 7, startTime: STORE, endTime: END }
 ];
 
-const evoMap = { '2683': 'evo-doc-id-2683' };
+// 云库映射（eaId → _id）真实口径：2872 → 2683（Pocket Watcher）。
+// 直达方案下 detailId 直接取 evolutionId(2683)，evoMap 只用于时序加固的「已入库 id 集合」。
+const evoMap = { '2872': '2683' };
 
 const rawItems = [
   { id: 371, eaId: 20038, itemType: 'player', name: 'Alexandre Pato', tokenCost: 750, quantity: 1, purchaseLimit: 1, startTime: STORE, endTime: END, playerItemEaId: 180175, playerUrl: '/players/180175-alexandre-pato/27-180175/', eventTokenId: 5 },
@@ -84,12 +86,28 @@ t('球员名沿用英文，不写 nameZh', function () {
   assert.strictEqual(r.item.nameZh, null);
   assert.strictEqual(r.item.playerEaId, 180175);
 });
-t('进化 eaId → _id 详情映射', function () {
+t('进化详情直达：detailId = evolutionId（不再查表）', function () {
   const r = T.normalizeItem(rawItems[2], { labels: labels, evoMap: evoMap, now: NOW });
   assert.strictEqual(r.item.type, 'evo');
   assert.strictEqual(r.item.evoId, 2683);
-  assert.strictEqual(r.item.evoDetailId, 'evo-doc-id-2683');
+  assert.strictEqual(r.item.evoDetailId, '2683');
   assert.strictEqual(r.item.nameZh, '空当猎手');
+});
+t('时序加固：云库已入库才给 detailId，未入库留空防 404', function () {
+  const inDb = new Set(['2683', '2712']);
+  const ok = T.normalizeItem(rawItems[2], { labels: labels, evoIds: inDb, now: NOW });
+  assert.strictEqual(ok.item.evoDetailId, '2683');
+  const notInDb = T.normalizeItem(rawItems[2], { labels: labels, evoIds: new Set(['2712']), now: NOW });
+  assert.strictEqual(notInDb.item.evoDetailId, '');
+  // 不传 evoIds（纯函数单测降级）时直达给值
+  const noMap = T.normalizeItem(rawItems[2], { labels: labels, now: NOW });
+  assert.strictEqual(noMap.item.evoDetailId, '2683');
+});
+t('直达不查表：evoMap 键值错配也不会串到别的进化', function () {
+  // 旧写法会把 evolutionId(2683) 当 eaId 查表 ⇒ 假命中 2522；直达后不受 evoMap 干扰。
+  const badMap = { '2683': '2522' };
+  const r = T.normalizeItem(rawItems[2], { labels: labels, evoMap: badMap, now: NOW });
+  assert.strictEqual(r.item.evoDetailId, '2683');
 });
 t('占位 / 过期 / 未知类型各自被过滤', function () {
   assert.strictEqual(T.normalizeItem(rawItems[3], { now: NOW }).reason, 'type:cosmetic');
