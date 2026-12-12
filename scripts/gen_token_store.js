@@ -36,6 +36,22 @@ const TOKEN_PAGE = 'https://www.fut.gg/zh-cn/token-store/';
 const META_NAME = 'token_store';
 const SLEEP = ms => new Promise(r => setTimeout(r, ms));
 
+// EA FC 全站统一的「每周重置」时刻：每周四 07:00 UTC（= 北京时间周四 15:00）。
+// 依据：fut.gg 三个代币商店的「每周重置倒计时」永远是同一个值（2026-12-12 19:59 实测三家均
+//   「4 天 19 小时」⇒ 反推重置点恰为 2026-12-17T07:00:00Z，当天是周四）。
+// 若 EA 调整时刻，只改这里重跑数据层即可，端上无需发版（端上只按 refreshPeriodDays 递推）。
+const WEEKLY_RESET = { utcDay: 4, utcHour: 7 };
+
+// 最近一次「已发生」的每周重置时刻（毫秒时间戳）。now 早于本周锚点时回退 7 天。
+function resetAnchorOf(nowMs) {
+  const t = typeof nowMs === 'number' ? nowMs : Date.now();
+  const d = new Date(t);
+  const back = (d.getUTCDay() - WEEKLY_RESET.utcDay + 7) % 7;
+  let c = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), WEEKLY_RESET.utcHour, 0, 0) - back * 86400000;
+  if (c > t) c -= 7 * 86400000;
+  return c;
+}
+
 function parseArgs(argv) {
   const o = {
     ver: Number(process.env.FC_VER || 27),
@@ -191,6 +207,28 @@ function imagePathOf(item, type) {
   return '';
 }
 
+// ── 商店图标（2026-12-12）────────────────────────────────────────────────
+// 来源：event-tokens.json 的 largeIconUrl（288×288 透明底），fut.gg 页签用的就是它。
+//   形如 https://game-assets.fut.gg/2027/event-token-large/5.<hash>.png
+// 🔴 取图必须换 S3 域：game-assets.fut.gg 被 CF Managed Challenge 保护（Node / 本机一律 403），
+//    而**同一个桶**的 s3.eu-west-2.amazonaws.com 前缀可直连（实测 5 个 id × 大小图 = 10/10 全 200）。
+//    这条通道和抓 cdn-data JSON 完全一致 ⇒ CI 里零浏览器、零代理。
+// 🔴 路径带内容 hash：项目铁律「换图必须换文件名」，否则端上 imgCache 最长 30 天不换图。
+const ICON_S3_PREFIX = 'https://s3.eu-west-2.amazonaws.com/game-assets.fut.gg/';
+const ICON_WIDTH = 96;                   // 页签显示 30rpx(≈15px)，96 宽已覆盖 3x 屏
+
+function iconHashOf(meta) {
+  const u = String((meta && meta.largeIconUrl) || '');
+  const m = u.match(/event-token-large\/\d+\.([0-9a-f]{8,})/i);
+  return m ? m[1].slice(0, 8).toLowerCase() : '';
+}
+
+// 云端相对路径；无图标 URL ⇒ ''（端上 wx:if 自动隐藏，页签退回纯文字）
+function iconPathOf(meta, tokenId) {
+  const h = iconHashOf(meta);
+  return h ? ('fc27/images/ts/tok_' + tokenId + '_' + h + '.webp') : '';
+}
+
 // 单条商品归一；返回 { item } 或 { reason }（测试可直接断言过滤原因）。
 function normalizeItem(raw, ctx) {
   ctx = ctx || {};
@@ -285,6 +323,16 @@ function slim(storeData, tokenData, labels, evoMap, ver, nowMs, source) {
     const tokenZh = zhOf(labels, 'eventToken.' + tid);
     // 页签用短名：中文优先（「收藏馆代币」→「收藏馆」），否则回落 CDN 英文 shortName
     const shortNameZh = tokenZh ? (tokenZh.replace(/\s*代币\s*$/, '').trim() || null) : null;
+    // 商店有效期 = 该店商品区间（fut.gg「商店过期倒计时」口径：取商品最晚 endTime，
+    //   不是代币生命周期 —— 代币跨整个赛季，商店只挂一两个月，两者差别很大）。
+    let storeStart = '';
+    let storeEnd = '';
+    list.forEach(function (it) {
+      const st = Date.parse(it.startTime || '');
+      const en = Date.parse(it.endTime || '');
+      if (!isNaN(st) && (!storeStart || st < Date.parse(storeStart))) storeStart = it.startTime;
+      if (!isNaN(en) && (!storeEnd || en > Date.parse(storeEnd))) storeEnd = it.endTime;
+    });
     stores.push({
       tokenId: Number(tid) || tid,
       name: display,
@@ -293,9 +341,19 @@ function slim(storeData, tokenData, labels, evoMap, ver, nowMs, source) {
       shortName: meta.shortName || '',
       shortNameZh: shortNameZh || null,
       slug: meta.slug || '',
-      startTime: meta.startTime || '',
-      endTime: meta.endTime || '',
+      startTime: storeStart || meta.startTime || '',
+      endTime: storeEnd || meta.endTime || '',
+      // 代币本身的生命周期（跨赛季）仅留档，不参与展示
+      tokenStartTime: meta.startTime || '',
+      tokenEndTime: meta.endTime || '',
       refreshPeriodDays: Number(meta.refreshPeriodDays) || 0,
+      // 每周重置的锚点（最近一次周四 07:00 UTC），端上按 refreshPeriodDays 递推出下次重置
+      resetAnchor: new Date(resetAnchorOf(now)).toISOString(),
+      // 每周可获取的代币上限（0 = 无上限，fut.gg 显示「无每周上限」）
+      weeklyLimit: Number(meta.weeklyLimit) || 0,
+      // 商店图标：iconSrc 是 CDN 原始地址（内部字段，供同步图标用）；iconPath 是云端相对路径
+      iconSrc: String(meta.largeIconUrl || ''),
+      iconPath: iconPathOf(meta, tid),
       itemCount: list.length,
       items: list
     });
@@ -429,9 +487,54 @@ async function publish(app, out, ver) {
   }
 }
 
-function readJsonFile(p) {
-  return JSON.parse(fs.readFileSync(p, 'utf8'));
+// ── 商店图标上云（2026-12-12）──────────────────────────────────────────────
+// 每张图：S3 直连下载 → sharp 转 webp(宽 96, 保留 alpha) → 上传固定 hash 名 → HTTPS 直链回读校验。
+// 🔴 失败只清空该店 iconPath，**绝不阻塞主流程**（页签退化成纯文字，不影响商品数据）。
+// 🔴 回读必须走 HTTPS 直链 + ?_rcb=：downloadFile 会命中 node-sdk/边缘缓存（D#259 踩过）。
+async function fetchBuf(url) {
+  const r = await fetch(url, { headers: { 'User-Agent': UA } });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return Buffer.from(await r.arrayBuffer());
 }
+
+function publicBaseOf(fileID) {
+  const m = String(fileID || '').match(/^cloud:\/\/[^.]+\.([^/]+)\//);
+  return m ? ('https://' + m[1] + '.tcb.qcloud.la/') : '';
+}
+
+async function syncTokenIcons(app, out) {
+  const list = out.stores.filter(function (s) { return s.iconSrc && s.iconPath; });
+  if (!list.length) { console.log('[tokenstore] 商店图标：无需同步'); return; }
+  const sharp = require('sharp');
+  let ok = 0;
+  for (const s of list) {
+    try {
+      const url = s.iconSrc.replace(/^https:\/\/game-assets\.fut\.gg\//, ICON_S3_PREFIX);
+      const src = await fetchBuf(url);
+      const m0 = await sharp(src).metadata();
+      const buf = await sharp(src)
+        .resize({ width: ICON_WIDTH, withoutEnlargement: true })
+        .webp({ quality: 90, alphaQuality: 100 })
+        .toBuffer();
+      const up = await uploadWithRetry(app, s.iconPath, buf);
+      const base = publicBaseOf(up.fileID);
+      if (!base) throw new Error('fileID 无法推导公开域名: ' + up.fileID);
+      const back = await fetchBuf(base + s.iconPath + '?_rcb=' + Date.now());
+      const mb = await sharp(back).metadata();
+      if (mb.format !== 'webp') throw new Error('回读不是 webp: ' + mb.format);
+      ok++;
+      console.log('[tokenstore] 图标 #' + s.tokenId + ' ' + m0.width + 'x' + m0.height +
+        ' → ' + mb.width + 'x' + mb.height + ' webp ' + buf.length + 'B ⇒ ' + s.iconPath);
+    } catch (e) {
+      s.iconPath = '';
+      console.warn('[tokenstore] ⚠️ 图标 #' + s.tokenId + ' 同步失败（页签将无图标）: ' + e.message);
+    }
+  }
+  console.log('[tokenstore] 商店图标 ' + ok + '/' + list.length + ' 已上云');
+}
+
+function readJsonFile(p) {
+  return JSON.parse(fs.readFileSync(p, 'utf8'));}
 
 async function main() {
   const ARGS = parseArgs(process.argv);
@@ -484,6 +587,9 @@ async function main() {
     return;
   }
   const app2 = initCloud();
+  // 先把图标搬上云（store.iconPath 已在 slim 里写好），再发布 JSON ⇒ 端上拿到 iconPath 时图一定在。
+  // 失败会逐条降级为空，不会抛。
+  await syncTokenIcons(app2, out);
   await publish(app2, out, ARGS.ver);
 }
 
@@ -494,8 +600,11 @@ module.exports = {
   itemTypeOf: itemTypeOf,
   parsePlayerEaId: parsePlayerEaId,
   imagePathOf: imagePathOf,
+  iconHashOf: iconHashOf,
+  iconPathOf: iconPathOf,
   normalizeItem: normalizeItem,
   slim: slim,
+  resetAnchorOf: resetAnchorOf,
   contentHash: contentHash
 };
 

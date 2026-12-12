@@ -25,9 +25,10 @@ const labels = {
 };
 
 const tokens = [
-  { eventTokenId: 5, displayName: 'PL Barclaysmen Token', shortName: 'PL Barclaysmen', slug: 'pl-barclaysmen', refreshPeriodDays: 7, startTime: STORE, endTime: END },
-  { eventTokenId: 1, displayName: 'Gallery Token', shortName: 'Gallery', slug: 'gallery', refreshPeriodDays: 7, startTime: STORE, endTime: END },
-  { eventTokenId: 2, displayName: 'Champions Token', shortName: 'Champions', slug: 'champions', refreshPeriodDays: 7, startTime: STORE, endTime: END }
+  { eventTokenId: 5, displayName: 'PL Barclaysmen Token', shortName: 'PL Barclaysmen', slug: 'pl-barclaysmen', refreshPeriodDays: 7, weeklyLimit: 0, startTime: STORE, endTime: END, largeIconUrl: 'https://game-assets.fut.gg/2027/event-token-large/5.c55830b1a5f9bc78514aad9f5befabfca2ee8f830e1c7de6084c2b8f4e2a773a.png' },
+  { eventTokenId: 1, displayName: 'Gallery Token', shortName: 'Gallery', slug: 'gallery', refreshPeriodDays: 7, weeklyLimit: 0, startTime: STORE, endTime: END, largeIconUrl: 'https://game-assets.fut.gg/2027/event-token-large/1.476ab650547026b1776ce17fea476e17a233010c903b8548a6d346f82f1ac4f2.png' },
+  // 无图标 URL 的商店：iconPath 必须为空（端上 wx:if 自动隐藏，不许抛）
+  { eventTokenId: 2, displayName: 'Champions Token', shortName: 'Champions', slug: 'champions', refreshPeriodDays: 7, weeklyLimit: 3, startTime: STORE, endTime: END }
 ];
 
 // 云库映射（eaId → _id）真实口径：2872 → 2683（Pocket Watcher）。
@@ -68,8 +69,15 @@ t('parsePlayerEaId 优先 playerItemEaId，兜底 URL', function () {
   assert.strictEqual(T.parsePlayerEaId({ playerUrl: '/players/50592574-kevin-schade/27-50592574/' }), 50592574);
   assert.strictEqual(T.parsePlayerEaId({}), 0);
 });
-t('imagePathOf：外观走唯一新增图，其余全为既有云图', function () {
-  assert.strictEqual(T.imagePathOf({ playerItemEaId: 180175 }, 'player'), 'fc27/images/180175_card.webp');
+t('iconPathOf：从 largeIconUrl 取 hash 前 8 位，无 URL 返回空串', function () {
+  const m = { largeIconUrl: 'https://game-assets.fut.gg/2027/event-token-large/5.c55830b1a5f9bc78514aad9f5befabfca2ee8f830e1c7de6084c2b8f4e2a773a.png' };
+  assert.strictEqual(T.iconHashOf(m), 'c55830b1');
+  assert.strictEqual(T.iconPathOf(m, 5), 'fc27/images/ts/tok_5_c55830b1.webp');
+  assert.strictEqual(T.iconPathOf({}, 9), '');
+  assert.strictEqual(T.iconPathOf(null, 9), '');
+});
+
+t('imagePathOf：外观走唯一新增图，其余全为既有云图', function () {  assert.strictEqual(T.imagePathOf({ playerItemEaId: 180175 }, 'player'), 'fc27/images/180175_card.webp');
   assert.strictEqual(T.imagePathOf({}, 'evo'), 'fc27/images/sp/evo.webp');
   assert.strictEqual(T.imagePathOf({}, 'pack'), 'fc27/images/sp/pack.webp');
   assert.strictEqual(T.imagePathOf({}, 'cosmetic'), 'fc27/images/ts/cosmetic.webp');
@@ -150,6 +158,15 @@ t('页签短名：中文去「代币」，无中文回落 null', function () {
   assert.strictEqual(out.stores[2].shortNameZh, null);
   assert.strictEqual(out.stores[2].title, 'Champions Token');
 });
+t('商店图标与本身上限：有 URL 才有 iconPath，weeklyLimit 原样透传', function () {
+  assert.strictEqual(out.stores[0].iconPath, 'fc27/images/ts/tok_5_c55830b1.webp');
+  assert.strictEqual(out.stores[1].iconPath, 'fc27/images/ts/tok_1_476ab650.webp');
+  assert.strictEqual(out.stores[2].iconPath, '');          // 无 largeIconUrl ⇒ 空（端上隐藏图标）
+  assert.ok(/^https:\/\/game-assets\.fut\.gg\//.test(out.stores[0].iconSrc));
+  assert.strictEqual(out.stores[2].iconSrc, '');
+  assert.strictEqual(out.stores[0].weeklyLimit, 0);        // 0 = 无每周上限
+  assert.strictEqual(out.stores[2].weeklyLimit, 3);
+});
 t('过滤计数完整（只剩过期）', function () {
   assert.deepStrictEqual(out.skipped, { 'expired': 1 });
 });
@@ -173,6 +190,40 @@ t('contentHash 忽略 fetchedAt（重复跑不白发布）', function () {
   const c = JSON.parse(JSON.stringify(a));
   c.stores[0].items[0].tokenCost = 999;
   assert.notStrictEqual(T.contentHash(a), T.contentHash(c));
+});
+
+console.log('\n商店有效期与每周重置（fut.gg 口径）：');
+t('商店区间取商品 min(start)/max(end)，不是代币生命周期', function () {
+  const tk = [{ eventTokenId: 9, displayName: 'T Token', shortName: 'T', slug: 't', refreshPeriodDays: 7, weeklyLimit: 0,
+    startTime: '2026-09-03T18:00:00Z', endTime: '2027-10-01T17:59:59Z' }];
+  const its = [
+    { id: 1, eaId: 1, itemType: 'player', name: 'A', tokenCost: 1, purchaseLimit: 1, startTime: '2026-12-03T08:00:00Z', endTime: '2026-12-18T18:59:59Z', playerItemEaId: 111, eventTokenId: 9 },
+    { id: 2, eaId: 2, itemType: 'player', name: 'B', tokenCost: 1, purchaseLimit: 1, startTime: '2026-12-11T19:00:00Z', endTime: '2027-01-14T07:59:59Z', playerItemEaId: 112, eventTokenId: 9 }
+  ];
+  const o = T.slim({ items: its }, tk, {}, {}, 27, NOW, 'snapshot');
+  const s = o.stores[0];
+  assert.strictEqual(s.startTime, '2026-12-03T08:00:00Z');    // min(start)
+  assert.strictEqual(s.endTime, '2027-01-14T07:59:59Z');      // max(end)，不是代币的 2027-10-01
+  assert.strictEqual(s.tokenStartTime, '2026-09-03T18:00:00Z'); // 代币生命周期只留档
+  assert.strictEqual(s.tokenEndTime, '2027-10-01T17:59:59Z');
+});
+t('resetAnchor＝最近一次周四 07:00 UTC', function () {
+  const a = T.resetAnchorOf(Date.parse('2026-12-12T11:59:59Z'));
+  assert.strictEqual(new Date(a).toISOString(), '2026-12-10T07:00:00.000Z');
+  assert.strictEqual(new Date(a).getUTCDay(), 4);   // 周四
+  assert.strictEqual(new Date(a).getUTCHours(), 7);
+  // 正好踩在锚点上 ⇒ 返回当天，不往前退一周
+  assert.strictEqual(new Date(T.resetAnchorOf(Date.parse('2026-12-17T07:00:00Z'))).toISOString(), '2026-12-17T07:00:00.000Z');
+  // 早一分钟 ⇒ 回退上周四
+  assert.strictEqual(new Date(T.resetAnchorOf(Date.parse('2026-12-17T06:59:00Z'))).toISOString(), '2026-12-10T07:00:00.000Z');
+});
+t('三个商店 resetAnchor 完全相同（全站统一，不按店递推）', function () {
+  const anchors = out.stores.map(function (s) { return s.resetAnchor; });
+  assert.strictEqual(anchors.length, 3);
+  anchors.forEach(function (a) {
+    assert.strictEqual(a, anchors[0]);
+    assert.strictEqual(new Date(a).getUTCDay(), 4);
+  });
 });
 
 console.log('\n代币商城单测：' + pass + ' 过 / ' + fail + ' 败');
