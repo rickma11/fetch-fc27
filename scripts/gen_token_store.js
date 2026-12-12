@@ -10,9 +10,11 @@
 //
 // 本地产物 cloud-data/fc{ver}/token_store_ui.json（⚠️ 避开 sync_token_store.js 的 token_store.json）；
 // 云上产物 fc{ver}/data/token_store.json（与旧管线不冲突，旧管线只回写云库字段、不传云存储）。
-// 产出只保留三类：player / evo(pack→evolution) / pack；cosmetic、占位、过期项一律丢弃。
-// 图片零新增上传：球员卡复用 fc27/images/<playerEaId>_card.webp（CI 本就双传兜底名），
-//   进化/球员包复用通行证通用素材 fc27/images/sp/evo.webp / pack.webp。
+// 产出保留四类：player / evo(pack→evolution) / pack / cosmetic(外观)；过期项丢弃。
+//   已取消 placeholder 关键字过滤（fut.gg 把 `FC27 - Placeholder1` 当外观商品展示）。
+// 图片零新增上传：球员卡复用 fc27/images/<playerEaId>_card.webp（CI 本就双传兜底名）；
+//   进化/球员包复用通行证通用素材 fc27/images/sp/evo.webp / pack.webp；
+//   外观统一用 fc27/images/ts/cosmetic.webp（唯一新增图，见 scripts/upload_token_store_icons.js）。
 //
 // 用法：
 //   node scripts/gen_token_store.js --ver 27                 实时抓取 + 上云
@@ -162,6 +164,7 @@ function itemTypeOf(raw) {
   if (t === 'player') return 'player';
   if (t === 'pack') return 'pack';
   if (t === 'evolution') return 'evo';
+  if (t === 'cosmetic') return 'cosmetic';
   return null;
 }
 
@@ -183,6 +186,8 @@ function imagePathOf(item, type) {
   }
   if (type === 'evo') return 'fc27/images/sp/evo.webp';
   if (type === 'pack') return 'fc27/images/sp/pack.webp';
+  // 外观道具（皮肤/庆祝动作等）无独立卡面，统一用一张透明底外观图标
+  if (type === 'cosmetic') return 'fc27/images/ts/cosmetic.webp';
   return '';
 }
 
@@ -192,7 +197,8 @@ function normalizeItem(raw, ctx) {
   const type = itemTypeOf(raw && raw.itemType);
   if (!type) return { reason: 'type:' + String((raw && raw.itemType) || '') };
   const name = String((raw && raw.name) || '');
-  if (/placeholder/i.test(name)) return { reason: 'placeholder' };
+  // 不再按 placeholder 关键字丢商品：fut.gg 自己把 `FC27 - Placeholder1`（外观）当商品展示，
+  // 端上原样显示，与官网口径一致。
 
   const now = ctx.now;
   const end = Date.parse((raw && raw.endTime) || '');
@@ -277,12 +283,15 @@ function slim(storeData, tokenData, labels, evoMap, ver, nowMs, source) {
     const meta = metaById[tid] || {};
     const display = String(meta.displayName || meta.shortName || ('' + tid));
     const tokenZh = zhOf(labels, 'eventToken.' + tid);
+    // 页签用短名：中文优先（「收藏馆代币」→「收藏馆」），否则回落 CDN 英文 shortName
+    const shortNameZh = tokenZh ? (tokenZh.replace(/\s*代币\s*$/, '').trim() || null) : null;
     stores.push({
       tokenId: Number(tid) || tid,
       name: display,
       nameZh: tokenZh || null,
       title: tokenZh ? (tokenZh + '商店') : display,
       shortName: meta.shortName || '',
+      shortNameZh: shortNameZh || null,
       slug: meta.slug || '',
       startTime: meta.startTime || '',
       endTime: meta.endTime || '',

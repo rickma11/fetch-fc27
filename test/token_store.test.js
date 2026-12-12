@@ -1,6 +1,8 @@
 // 代币商城数据管线单测：只测纯函数，不联网、不连云、不写文件。
-// 守住四条口径：① 只留 player/pack/evolution 三类；② 中文回落英文；
-//   ③ 占位/过期/无商品商店被过滤；④ 图片路径全部指向既有云图（零新增上传）。
+// 守住五条口径：① 保留 player/pack/evolution/cosmetic 四类（未知类型仍丢）；
+//   ② 中文回落英文，页签短名去「代币」；③ 占位不再过滤、过期照过滤；
+//   ④ 图片路径只有 cosmetic 用唯一新增的 /ts/ 图，其余全为既有云图；
+//   ⑤ 进化详情直达不查表。
 const assert = require('assert');
 const T = require('../scripts/gen_token_store');
 
@@ -44,11 +46,12 @@ const rawItems = [
 ];
 
 console.log('字段判定：');
-t('itemTypeOf 三类映射 + 未知类型丢弃', function () {
+t('itemTypeOf 四类映射 + 未知类型丢弃', function () {
   assert.strictEqual(T.itemTypeOf('player'), 'player');
   assert.strictEqual(T.itemTypeOf('PACK'), 'pack');
   assert.strictEqual(T.itemTypeOf('evolution'), 'evo');
-  assert.strictEqual(T.itemTypeOf('cosmetic'), null);
+  assert.strictEqual(T.itemTypeOf('cosmetic'), 'cosmetic');
+  assert.strictEqual(T.itemTypeOf('banner'), null);
   assert.strictEqual(T.itemTypeOf(null), null);
 });
 t('zhOf 取 [英文, 中文] 的第二项', function () {
@@ -65,11 +68,12 @@ t('parsePlayerEaId 优先 playerItemEaId，兜底 URL', function () {
   assert.strictEqual(T.parsePlayerEaId({ playerUrl: '/players/50592574-kevin-schade/27-50592574/' }), 50592574);
   assert.strictEqual(T.parsePlayerEaId({}), 0);
 });
-t('imagePathOf 全部指向既有云图（零新增前缀）', function () {
+t('imagePathOf：外观走唯一新增图，其余全为既有云图', function () {
   assert.strictEqual(T.imagePathOf({ playerItemEaId: 180175 }, 'player'), 'fc27/images/180175_card.webp');
   assert.strictEqual(T.imagePathOf({}, 'evo'), 'fc27/images/sp/evo.webp');
   assert.strictEqual(T.imagePathOf({}, 'pack'), 'fc27/images/sp/pack.webp');
-  assert.strictEqual(T.imagePathOf({}, 'cosmetic'), '');
+  assert.strictEqual(T.imagePathOf({}, 'cosmetic'), 'fc27/images/ts/cosmetic.webp');
+  assert.strictEqual(T.imagePathOf({}, 'banner'), '');
 });
 
 console.log('单条归一：');
@@ -109,10 +113,23 @@ t('直达不查表：evoMap 键值错配也不会串到别的进化', function (
   const r = T.normalizeItem(rawItems[2], { labels: labels, evoMap: badMap, now: NOW });
   assert.strictEqual(r.item.evoDetailId, '2683');
 });
-t('占位 / 过期 / 未知类型各自被过滤', function () {
-  assert.strictEqual(T.normalizeItem(rawItems[3], { now: NOW }).reason, 'type:cosmetic');
-  assert.strictEqual(T.normalizeItem(rawItems[4], { now: NOW }).reason, 'placeholder');
+t('外观项通过：图像走外观图标，名字原样保留', function () {
+  const r = T.normalizeItem(rawItems[3], { now: NOW });
+  assert.ok(r.item, r.reason);
+  assert.strictEqual(r.item.type, 'cosmetic');
+  assert.strictEqual(r.item.name, 'Tornado');
+  assert.strictEqual(r.item.imagePath, 'fc27/images/ts/cosmetic.webp');
+});
+t('Placeholder 不再被丢（fut.gg 原样展示当商品）', function () {
+  const r = T.normalizeItem(rawItems[4], { now: NOW });
+  assert.ok(r.item, r.reason);
+  assert.strictEqual(r.item.name, 'FC27 - Placeholder1');
+  assert.strictEqual(r.item.imagePath, 'fc27/images/sp/pack.webp');
+});
+t('过期 / 未知类型各自被过滤', function () {
   assert.strictEqual(T.normalizeItem(rawItems[5], { now: NOW }).reason, 'expired');
+  const unk = T.normalizeItem({ id: 2, itemType: 'banner', name: 'X', endTime: END }, { now: NOW });
+  assert.strictEqual(unk.reason, 'type:banner');
 });
 t('缺球员 eaId 的球员项被丢弃（不产空图）', function () {
   assert.strictEqual(T.normalizeItem({ id: 1, itemType: 'player', name: 'No EAID', endTime: END }, { now: NOW }).reason, 'no-player-eaid');
@@ -121,23 +138,31 @@ t('缺球员 eaId 的球员项被丢弃（不产空图）', function () {
 console.log('分组产出：');
 const out = T.slim({ items: rawItems, storeExpiresAt: END }, tokens, labels, evoMap, 27, NOW, 'snapshot');
 t('只输出有商品的商店，且顺序沿用 event-tokens', function () {
-  assert.deepStrictEqual(out.stores.map(s => s.tokenId), [5, 1]);
+  assert.deepStrictEqual(out.stores.map(s => s.tokenId), [5, 1, 2]);
   assert.strictEqual(out.stores[0].title, '英超 Barclaysmen 代币商店');
-  assert.strictEqual(out.stores[0].itemCount, 2);
-  assert.strictEqual(out.stores[1].itemCount, 2);
+  assert.strictEqual(out.stores[0].itemCount, 3);
+  assert.strictEqual(out.stores[1].itemCount, 3);
+  assert.strictEqual(out.stores[2].itemCount, 1);
 });
-t('过滤计数完整', function () {
-  assert.deepStrictEqual(out.skipped, { 'type': 2, 'placeholder': 1, 'expired': 1 });
+t('页签短名：中文去「代币」，无中文回落 null', function () {
+  assert.strictEqual(out.stores[0].shortNameZh, '英超 Barclaysmen');
+  assert.strictEqual(out.stores[1].shortNameZh, '收藏馆');
+  assert.strictEqual(out.stores[2].shortNameZh, null);
+  assert.strictEqual(out.stores[2].title, 'Champions Token');
 });
-t('三类齐全，无 cosmetic 混入', function () {
+t('过滤计数完整（只剩过期）', function () {
+  assert.deepStrictEqual(out.skipped, { 'expired': 1 });
+});
+t('四类齐全（含外观）', function () {
   const types = out.stores.reduce((a, s) => a.concat(s.items.map(i => i.type)), []);
-  assert.deepStrictEqual(types.sort(), ['evo', 'pack', 'player', 'player']);
+  assert.deepStrictEqual(types.sort(), ['cosmetic', 'cosmetic', 'evo', 'pack', 'pack', 'player', 'player']);
 });
-t('所有商品图片均为既有云路径，无 fc27/images/ts 新增前缀', function () {
+t('图片路径：只有外观走 /ts/，其余为既有云图', function () {
   out.stores.forEach(function (s) {
     s.items.forEach(function (i) {
       assert.ok(/^fc27\/images\//.test(i.imagePath), i.imagePath);
-      assert.ok(i.imagePath.indexOf('/ts/') < 0, i.imagePath);
+      if (i.type === 'cosmetic') assert.strictEqual(i.imagePath, 'fc27/images/ts/cosmetic.webp');
+      else assert.ok(i.imagePath.indexOf('/ts/') < 0, i.imagePath);
     });
   });
 });
