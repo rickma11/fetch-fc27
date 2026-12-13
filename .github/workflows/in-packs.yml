@@ -1,0 +1,65 @@
+name: In Packs (fut.gg → CloudBase storage)
+
+# FC27 卡池球员名单（fut.gg in-packs / pool_id=110）→ 上云 fc27/data/in_packs.json
+#   数据源：https://www.fut.gg/api/fut/players/v2/27/?pool_id=110
+#   直连被 Cloudflare 403 ⇒ Playwright 过 CF 后同源 fetch；名单只存 eaId + 展示字段，零图片上传。
+#   条数上下限守卫（10~500）防 pool_id 失效后清空或灌全量；内容 hash 幂等。
+# ⚠️ 完全独立：独立 concurrency 组（in-packs），不碰 fetch-fc27.yml / season-pass.yml / token-store.yml，
+#   不改业务数据库集合、不提交 git（产物只在云存储 + meta_fc27/in_packs）。
+#   触发：仅 workflow_dispatch，由 cron-job.org POST 触发（与项目既有调度口径一致）。
+#     URL: https://api.github.com/repos/rickma11/fetch-fc27/actions/workflows/in-packs.yml/dispatches
+#     Body: {"ref":"main","inputs":{"fc_ver":"27"}}
+on:
+  workflow_dispatch:
+    inputs:
+      fc_ver:
+        description: 'FC 主版本（默认 27）'
+        type: string
+        default: '27'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: in-packs
+  cancel-in-progress: false
+
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: npm install
+
+      - name: Install Playwright Chromium
+        run: |
+          for i in 1 2 3; do
+            echo "== playwright install attempt $i =="
+            if npx playwright install --with-deps chromium; then
+              echo "playwright install OK"
+              break
+            fi
+            echo "attempt $i failed, retrying in 20s"
+            sleep 20
+          done
+
+      - name: Run in-packs tests
+        run: node test/in_packs_test.js
+
+      - name: Gen in-packs (fetch fut.gg → upload to CloudBase storage)
+        env:
+          TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
+          TCB_SECRET_ID: ${{ secrets.TCB_SECRET_ID }}
+          TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
+        run: node scripts/gen_in_packs.js --ver ${{ github.event.inputs.fc_ver || '27' }}
