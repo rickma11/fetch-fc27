@@ -227,6 +227,27 @@ function extractEvoSourceMap(text) {
   });
   return map;
 }
+
+// 进化来源映射 · 按 fut.gg 进化 ID（2026-12-12 新增，治本口径）：
+//   背景：商城包来源的进化（如穿刺闪电/五连电击一类礼包）fut.gg 原始记录**完全没有任何来源字段**，
+//     且 coinsCost/pointsCost/tokenCost 全是 0 ⇒ 端上/云端的结构判定必然落到「免费进化」，
+//     带 totalTrainingTime 的还会错进「训练营」。
+//   为什么按 id 而不是英文名：sourceMap 以英文名为键，新旧同名条目会互相串号（静态充能/全力过载等
+//     新旧同名），Gitee 手录还可能带错字（曾出现 "(Forked Lightning" 多一个左括号）⇒ 按名永远命中不了。
+//     futgg_id 是稳定的数值主键，同名/错字都不影响。
+//   ⚠️ 与 sourceMap 并存、不替代：sourceMap 继续供「任务奖励/装饰」右侧小字按名查（历史口径）。
+function extractEvoSourceById(text) {
+  let arr;
+  try { arr = JSON.parse(text); } catch (e) { throw new Error('进化词典不是合法 JSON：' + e.message); }
+  if (!Array.isArray(arr)) throw new Error('进化词典顶级结构不是数组');
+  const map = {};
+  arr.forEach(function (it) {
+    const id = it && it.futgg_id != null ? String(it.futgg_id).trim() : '';
+    const src = it && (it.source || '').toString().trim();
+    if (id && src) map[id] = src;
+  });
+  return map;
+}
 // 白名单：mp.weixin.qq.com 单篇文章（支持 /s/ 短链 和 /s?__biz= 长链；允许 http/https；拒绝合集/非 mp 域名）
 function isMpWeixinUrl(u) {
   const s = String(u == null ? '' : u).trim();
@@ -422,7 +443,8 @@ async function buildDict() {
   // ③ evolutions（进化名中文）＋ 来源映射
   const evoMap = extractEvolutions(evoText);
   const evoSource = extractEvoSourceMap(evoText);
-  const evolutions = { map: evoMap, sourceMap: evoSource, count: Object.keys(evoMap).length };
+  const evoSourceById = extractEvoSourceById(evoText);
+  const evolutions = { map: evoMap, sourceMap: evoSource, sourceById: evoSourceById, count: Object.keys(evoMap).length };
   // ⑦b awards（全量奖励名 英文→中文）：Gitee miniapp-dictionaries.json#AWARDS 为种子真源，
   //    与 basic/evolutions 同口径在模块加载时抽取；fut.gg 全局 pack.*/item.* 只补 Gitee 缺口。
   //    ⚠️ 与 basic 分开存储：奖励名是独立业务分类，改它不碰稀有度/短语译名；端上 awardZh 优先查本段。

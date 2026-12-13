@@ -188,6 +188,39 @@ function isRarityOnlyOf(rec) {
 }
 
 // 返回来源 key；'' = 记录缺失/无法判定（端上回落显示「EVO」）
+// ── 商城包来源集合（2026-12-12，与端上 utils/evolutions.js#sourceOf ②b 严格同源）──
+//   商城包礼包类进化在 fut.gg 原始记录里**没有任何来源字段**、三项花费全 0 ⇒ 结构判定必然落到
+//   「免费进化」（带 totalTrainingTime 的还会错进「训练营」）。真源＝Gitee evolutions1.json#source
+//   含「商城包」，经 gen_dict_static 小时级发布进云端词典 evolutions.sourceById（futgg_id → source）。
+//   ⚠️ 必须有 fallback：读不到（本地校验 / 云端未发布 / 网络失败）就空集合回落结构判定，
+//      绝不让本步骤抛错——daily-content 一旦挂掉，小程序「每日更新」弹窗会整日停在旧日期（规则 125A）。
+let STORE_PACK_IDS = Object.create(null);
+
+async function loadStorePackIds(app) {
+  const out = Object.create(null);
+  if (!app) return out;
+  try {
+    // ⚠️ 必须用 where({_id}) 而不是 doc(id).get()：2026-12-12 实测后者返回空 data（同 gen_dict_static
+    //    2026-11-27 的坑），会让 sourceById 永远读不到 ⇒ 商城包一直被错标成免费/训练营。
+    const metaRes = await app.database().collection('meta_fc27').where({ _id: 'dict_basic' }).limit(1).get();
+    const meta = (metaRes && metaRes.data && metaRes.data[0]) || null;
+    const fid = (meta && meta.fileID) || '';
+    if (!fid) { console.warn('[gen_daily_content] 词典元文档无 fileID，商城包来源回落结构判定'); return out; }
+    const dl = await app.downloadFile({ fileID: fid });
+    const buf = dl && (dl.fileContent || dl.buffer);
+    if (!buf) { console.warn('[gen_daily_content] 词典下载为空，商城包来源回落结构判定'); return out; }
+    const dict = JSON.parse(Buffer.from(buf).toString('utf8'));
+    const byId = (dict && dict.evolutions && dict.evolutions.sourceById) || {};
+    Object.keys(byId).forEach(function (k) {
+      if (/商城包/.test(String(byId[k] || ''))) out[String(k)] = 1;
+    });
+    console.log('[gen_daily_content] 商城包来源命中 ' + Object.keys(out).length + ' 条');
+  } catch (e) {
+    console.warn('[gen_daily_content] 商城包来源读取失败，回落结构判定：' + (e && e.message));
+  }
+  return out;
+}
+
 function evoSourceKey(rec) {
   if (!rec) return '';
   const name = String(rec.name || '');
@@ -200,6 +233,10 @@ function evoSourceKey(rec) {
   // 紧贴装饰之后、优先于一切「获取方式」信号（这些进化本身仍付费），确保即便同时挂了
   // isRewardEvolution / objectiveGroupName 也归 PlayStyles Lab（与端上 sourceOf 同源）。
   if (rec && rec.categorySlug === 'playstyle-lab') return 'playstyleLab';
+  // 商城包：结构信号完全缺失，必须按 futgg_id 命中词典（见 loadStorePackIds 注释）。
+  //   位置与端上 sourceOf 一致：装饰/官方实验室之后、SP/训练营之前 —— 商城包名字也可能带 [SP n]
+  //   或挂 totalTrainingTime，先判商城包才不会被抢走。
+  if (STORE_PACK_IDS[String(rec && (rec.id != null ? rec.id : rec._id))]) return 'storePack';
   if (/\[SP\+\s*(\d+)?\s*\]/i.test(name)) return 'seasonPassPremium';
   if (/\[SP\s*(\d+)?\s*\]/i.test(name)) return 'seasonPass';
   if (Number(rec.totalTrainingTime || 0) > 0 || /training camp/i.test(name)) return 'trainingCamp';
@@ -253,6 +290,8 @@ async function run() {
   // （仅上传路径需要云；本地校验不连云）
   let app = null;
   if (!NO_UPLOAD) app = genStatic.initCloud();
+  // 商城包来源集合：必须赶在 evoSourceKey 首次调用之前加载（本地校验模式 app=null ⇒ 空集合回落）。
+  STORE_PACK_IDS = await loadStorePackIds(app);
 
   // 3) 算「今日新增」挑战（SBC / EVO：createdAt 北京日期 == 今天）
   const newChallenges = [];
