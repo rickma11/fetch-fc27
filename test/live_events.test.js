@@ -70,7 +70,7 @@ ok(!OUT.events.some(e => e.eaId === 400), '已结束事件被过滤');
 ok(!OUT.events.some(e => e.eaId === 401), '脏日期事件被过滤');
 eq(OUT.events.find(e => e.eaId === 484).name, '节日淘汰锦标赛', '活动中文名走 labels');
 eq(OUT.events.find(e => e.eaId === 484).desc, '在球场上欢庆赛季', '活动描述中文走 labels');
-eq(OUT.events.find(e => e.eaId === 484).tab, '实时赛事', '页签名中文走 labels');
+eq(OUT.events.find(e => e.eaId === 484).tab, '实时活动', '标签恒为实时活动（活动口径统一）');
 eq(OUT.events.find(e => e.eaId === 999).name, 'Event 999', '中文缺失回落英文');
 eq(OUT.events.find(e => e.eaId === 485).refreshTime, null, 'null 刷新时间原样保留');
 ok(OUT.events.find(e => e.eaId === 484).refreshTime.endsWith('18:00:00.000Z'), '非空刷新时间保留');
@@ -80,6 +80,37 @@ eq(OUT.events.find(e => e.eaId === 484).gameLengthText, '5 分钟', '半场时�
 ok(OUT.events.every(e => e.kind === 'live'), 'API 条目全部标 live');
 ok(OUT.events[0].startTime <= OUT.events[1].startTime, '按 startTime 升序');
 ok(Array.isArray(OUT.events[0].tags) && OUT.events[0].tags.length === 3, 'tags 保留');
+
+console.log('\n== 短名 / 标签分离 / 标签中文（2026-12-14 迭代）==');
+const L2 = { labels: Object.assign({}, LABELS.labels) };
+L2.labels['liveEvent.476'] = ['Premier League Barclaysmen', '英超 Barclaysmen'];
+L2.labels['liveEventTab.21'] = ['Premier League Barclaysmen', '英超 Barclaysmen'];  // 官方坑：与活动名相同
+L2.labels['liveEvent.485'] = ['FC Pro Open Cup 2', 'FC Pro Open Cup 2'];
+L2.labels['liveEventTab.13'] = ['FC Pro', 'FC Pro'];
+L2.labels['liveEvent.484'] = ['Festive Knockout Tournament', '节日淘汰锦标赛'];
+const RAW2 = { data: [
+  ev(476, '2026-12-03T08:00:00Z', '2027-01-14T07:30:00Z', null,
+     { name: 'Premier League Barclaysmen', tabEaId: 21, tabName: 'Premier League Barclaysmen', tags: ['Classic Match', 'Competitive', 'Seasonal'] }),
+  ev(485, '2026-12-15T00:00:00Z', '2026-12-22T23:59:59Z', null,
+     { name: 'FC Pro Open Cup 2', tabEaId: 13, tabName: 'FC Pro', tags: ['9 Half Length', 'Precision Shooting', 'Solo'] }),
+  ev(484, '2026-12-11T18:00:00Z', '2026-12-18T17:30:00Z', '2026-12-14T18:00:00Z'),
+  ev(486, '2026-12-18T18:00:00Z', '2026-12-25T17:30:00Z', '2026-12-21T18:00:00Z'),
+  ev(999, '2026-12-19T18:00:00Z', '2026-12-26T17:30:00Z', null)
+] };
+const OUT2 = G.normalizeEvents(RAW2, L2, 27, Date.parse(NOW), 'snapshot');
+const e476 = OUT2.events.find(e => e.eaId === 476);
+const e485 = OUT2.events.find(e => e.eaId === 485);
+eq(e476.name, '英超 Barclaysmen', '476 活动名照官方中文');
+eq(e476.tab, '实时活动', '476 标签恒为实时活动（与名字区分开）');
+eq(e476.shortName, '英超 Barclaysmen', '476 页签名==活动名 ⇒ 短名回落活动名');
+eq(e485.tab, '实时活动', '485 标签也是实时活动（页签名不再当标签）');
+eq(e485.shortName, 'FC Pro', '485 短名取专属页签名 FC Pro');
+eq(e485.name, 'FC Pro Open Cup 2', '485 完整名仍保留给详情页');
+eq(OUT2.events.find(e => e.eaId === 484).shortName, '节日淘汰锦标赛', '通用页签名 ⇒ 短名=活动名');
+eq(e485.tagsZh.join('、'), '9 分钟半场、精准射门、单人', 'tag 中文映射');
+eq(e485.tagText, '9 分钟半场、精准射门、单人', 'tagText 可直接展示');
+eq(e476.tagText, '经典比赛、竞技、赛季限定', '476 tag 中文映射');
+ok(e485.tags[0] === '9 Half Length', '原始英文 tags 仍保留');
 
 console.log('\n== 固定周程 ==');
 eq(G.FIXED.length, 3, '只保留 3 条游戏模式');

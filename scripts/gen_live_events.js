@@ -50,6 +50,24 @@ const FIXED = [
   { key: 'squadBattlesReward', name: 'Squad Battles 奖励', utcDow: 0, utcHour: 8, utcMinute: 0 }
 ];
 
+// 活动口径（用户 2026-12-14 定稿）：全端统一「活动」，不用「赛事」。
+//   tab 固定 = 实时活动（不再用 fut.gg 的 liveEventTab 值）：
+//     · eaId=476 官方 liveEventTab.21 与活动名同为「英超 Barclaysmen」⇒ 标签/名字必须分开；
+//     · eaId=485 官方 liveEventTab.13 =「FC Pro」⇒ 该值改作 shortName（列表短名），标签仍为实时活动。
+const TAB_LIVE = '实时活动';
+const GENERIC_TAB = /^(live events|real-time events|实时赛事|实时活动)$/i;
+
+// fut.gg 官方 labels 字典没有 tag 的中文条目，这里按页面展示口径手写映射；未命中保留英文。
+const TAG_ZH = {
+  '3 Rounds': '3 轮', '4 Rounds': '4 轮', '5 Rounds': '5 轮',
+  '9 Half Length': '9 分钟半场', 'Half Length': '半场时长',
+  'Precision Shooting': '精准射门', 'Solo': '单人', 'Online': '在线',
+  'Classic Match': '经典比赛', 'Tournament': '锦标赛', 'Gauntlet': '闯关',
+  'Competitive': '竞技', 'Seasonal': '赛季限定', 'Unranked': '非排位',
+  'ELO': 'ELO 排名', 'Matchmaking': '匹配赛'
+};
+function tagZh(t) { return TAG_ZH[t] || String(t); }
+
 function parseArgs(argv) {
   const o = { ver: Number(process.env.FC_VER || 27), noUpload: false, fromFile: '', labelsFile: '', now: '' };
   for (let i = 2; i < argv.length; i++) {
@@ -198,15 +216,22 @@ function normalizeEvents(raw, labels, ver, nowMs, source) {
 
     seen.add(eaId);
     const nameEn = String(e.name || '');
+    const nameZh = zhFrom(L['liveEvent.' + eaId], nameEn);
     const tabEaId = Number(e.tabEaId) || 0;
+    const tabRaw = zhFrom(L['liveEventTab.' + tabEaId], String(e.tabName || ''));
+    // 短名规则：页签名是「FC Pro」这类专属名（非通用「实时赛事」且≠活动名）时用页签名，
+    // 否则用活动名。这样列表显示「FC Pro 开始」，详情页仍是完整名「FC Pro Open Cup 2」。
+    const shortName = (tabRaw && !GENERIC_TAB.test(tabRaw) && tabRaw !== nameZh) ? tabRaw : nameZh;
+    const rawTags = Array.isArray(e.tags) ? e.tags.map(function (t) { return String(t); }) : [];
     events.push({
       eaId: eaId,
       slug: String(e.slug || ''),
-      name: zhFrom(L['liveEvent.' + eaId], nameEn),
+      name: nameZh,
+      shortName: shortName,
       nameEn: nameEn,
       desc: zhFrom(L['liveEventDescription.' + eaId], String(e.description || '')),
-      tab: zhFrom(L['liveEventTab.' + tabEaId], String(e.tabName || '实时赛事')),
-      kind: 'live',                       // 端上标签：实时赛事
+      tab: TAB_LIVE,                      // 标签恒为「实时活动」，与活动名分离（476 修复）
+      kind: 'live',
       startTime: startTime,
       endTime: endTime,
       // null 必须原样保留：端上不能把 null 误判成「已刷新」。
@@ -222,7 +247,9 @@ function normalizeEvents(raw, labels, ver, nowMs, source) {
       playerGroup: String(e.playerGroup || ''),
       playerGroupText: GROUP_ZH[e.playerGroup] || String(e.playerGroup || ''),
       competitionType: String(e.competitionType || ''),
-      tags: Array.isArray(e.tags) ? e.tags.map(function (t) { return String(t); }) : []
+      tags: rawTags,
+      tagsZh: rawTags.map(tagZh),
+      tagText: rawTags.map(tagZh).join('、')
     });
   }
 
