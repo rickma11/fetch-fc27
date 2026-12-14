@@ -1,0 +1,72 @@
+name: Live Events (fut.gg → CloudBase storage)
+
+# FC27 赛事倒计时 → 上云 fc27/data/live_events.json
+#   数据源（两份同源）：
+#     https://www.fut.gg/api/fut/live-events/27/
+#     https://www.fut.gg/api/localization/27/labels/zh-cn/
+#   中文名走官方 labels（liveEvent.{eaId} / liveEventTab.{tabEaId}），新活动自动有中文；
+#   过滤非法日期（实测 fut.gg 有 48 日脏值）与已结束事件；attemptRefreshTime=null 原样保留。
+#   只存展示字段、零图片上传；条数守卫 + 内容 hash 幂等。
+#
+# ⚠️ 完全独立：独立 concurrency 组（live-events），不碰 fetch-fc27.yml / in-packs.yml /
+#   token-store.yml / season-pass.yml，不改业务数据库集合、不提交 git（产物只在云存储 + meta_fc27/live_events）。
+#   触发：仅 workflow_dispatch，由 cron-job.org POST 触发：
+#     URL: https://api.github.com/repos/rickma11/fetch-fc27/actions/workflows/live-events.yml/dispatches
+#     Body: {"ref":"main","inputs":{"fc_ver":"27"}}
+#   cron-job.org 建议每天 2 次（UTC，fut.gg 日切 UTC 18:00 = 北京 02:00）：
+#     40 18 * * *  （北京 02:40，日切后 40 分钟）
+#     40 6  * * *  （北京 14:40，兜住 00:00Z 边界活动）
+on:
+  workflow_dispatch:
+    inputs:
+      fc_ver:
+        description: 'FC 主版本（默认 27）'
+        type: string
+        default: '27'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-events
+  cancel-in-progress: false
+
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: npm install
+
+      - name: Install Playwright Chromium
+        run: |
+          for i in 1 2 3; do
+            echo "== playwright install attempt $i =="
+            if npx playwright install --with-deps chromium; then
+              echo "playwright install OK"
+              break
+            fi
+            echo "attempt $i failed, retrying in 20s"
+            sleep 20
+          done
+
+      - name: Run live-events tests
+        run: node test/live_events.test.js
+
+      - name: Gen live events (fetch fut.gg → upload to CloudBase storage)
+        env:
+          TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
+          TCB_SECRET_ID: ${{ secrets.TCB_SECRET_ID }}
+          TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
+        run: node scripts/gen_live_events.js --ver ${{ github.event.inputs.fc_ver || '27' }}
