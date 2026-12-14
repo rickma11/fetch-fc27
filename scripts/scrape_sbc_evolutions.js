@@ -67,7 +67,31 @@ const EMPTY_HASH = 'd7517139';
   page.on('console', m => { const t = m.text(); if (/error|fail/i.test(t)) console.log('[browser]', t); });
 
   console.log('打开 fut.gg 过 Cloudflare ...');
-  await page.goto('https://www.fut.gg/sbc/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  // R108 复盘：入口 goto 没有任何重试，曾因 runner 出口 DNS/路由瞬时抖动（约 1.5 分钟）+ CF 边缘 502
+  // 直接 FATAL。后面 CF 轮询已自带 30 次×3s 重试，唯独这一步漏了。这里补 2~3 次重试（间隔 15s）。
+  const GOTO_MAX_RETRIES = 3;          // 最多 3 次重试（共 4 次尝试）
+  const GOTO_RETRY_INTERVAL = 15000;   // 15s，落在 10~20s 区间
+  let gotoOk = false;
+  let gotoLastErr = null;
+  for (let attempt = 1; attempt <= GOTO_MAX_RETRIES + 1; attempt++) {
+    try {
+      await page.goto('https://www.fut.gg/sbc/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+      gotoOk = true;
+      if (attempt > 1) console.log(`page.goto 成功（第 ${attempt} 次尝试，前面 ${attempt - 1} 次失败已自动重试）`);
+      break;
+    } catch (e) {
+      gotoLastErr = e;
+      if (attempt <= GOTO_MAX_RETRIES) {
+        console.error(`page.goto 第 ${attempt}/${GOTO_MAX_RETRIES + 1} 次失败：${e.message}；${GOTO_RETRY_INTERVAL / 1000}s 后重试`);
+        await sleep(GOTO_RETRY_INTERVAL);
+      }
+    }
+  }
+  if (!gotoOk) {
+    console.error(`page.goto 重试 ${GOTO_MAX_RETRIES} 次仍失败，放弃。最后错误：${gotoLastErr && gotoLastErr.message}`);
+    await browser.close();
+    process.exit(1);
+  }
 
   // 轮询 SBC 列表第 1 页，直到 200 —— 既验证 CF 通关、又确认 SBC 端点可达
   let passed = false;

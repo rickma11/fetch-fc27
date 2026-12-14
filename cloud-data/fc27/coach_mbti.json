@@ -1,5 +1,6 @@
 {
   "enabled": 1,
   "entryEnabled": 1,
-  "note": "教练MBTI 活动开关；下架把 enabled 改 0 后跑 node scripts/gen_coach_mbti_config.js，秒级生效"
+  "homeEntryEnabled": 0,
+  "note": "教练MBTI 活动开关；下架把 enabled 改 0 后跑 node scripts/gen_coach_mbti_config.js，秒级生效。homeEntryEnabled=0 只关首页 FAB/弹脸，「其他」页限时活动入口不受影响（2026-12-10 用户口径）"
 }

@@ -1,8 +1,11 @@
 // 教练MBTI 活动开关发布器（远程 kill-switch，2026-11-13）。
 //
-// 真源 = cloud-data/fc27/coach_mbti.json  { enabled: 0|1, entryEnabled: 0|1 }
+// 真源 = cloud-data/fc27/coach_mbti.json  { enabled: 0|1, entryEnabled: 0|1, homeEntryEnabled: 0|1 }
 //   · enabled       活动总开关。0 = 整体下架：弹脸/FAB 隐藏，且三页 onLoad 全部拒绝进入。
-//   · entryEnabled  入口开关。0 = 只关弹脸/FAB（已通过分享/收藏进入的用户仍可玩完）。
+//   · entryEnabled  通用入口开关。0 = 所有入口消失（「其他」页限时活动入口读它）。
+//   · homeEntryEnabled **首页专属**入口开关（2026-12-10 新增）。0 = 只关首页 FAB/弹脸，
+//                    「其他」页的限时活动入口不受影响。⚠️ 缺字段默认 **1（开）**，与前两个相反：
+//                    新字段上线到发布之间有窗口期，按 0 处理会让首页入口在窗口期内自己消失。
 //   端上 utils/coachMbti.js 走 cloudJson.fetchObject('coach_mbti',{fresh:true}) 读，fail-closed。
 //
 // 产物 = fc27/data/coach_mbti/coach_mbti_<ts>.json（对象型 JSON）
@@ -114,29 +117,38 @@ async function run() {
   // 安全默认：字段缺失/非法一律视为 0（关闭），绝不因手误把活动放出来
   const enabled = (raw.enabled === 1) ? 1 : 0;
   const entryEnabled = (raw.entryEnabled === 1) ? 1 : 0;
+  // homeEntryEnabled（2026-12-10 新增，首页专属入口开关）：语义与上面两个相反 —— 缺字段默认 **1（开）**。
+  //   原因：这是新加的字段，端上发版后到运营发布新字段之间存在窗口期；
+  //   若按 0 处理，该窗口期内首页入口会被误关（用户可见的「入口自己消失」）。
+  //   只有显式写 0（或 '0'）才关首页入口。enabled 仍是总闸门，整体下架照常生效。
+  const rawHome = (raw.homeEntryEnabled === 0 || raw.homeEntryEnabled === '0') ? 0 : 1;
   const payload = {
     enabled: enabled,
     entryEnabled: entryEnabled,
+    homeEntryEnabled: rawHome,
     ver: 1,
     note: String(raw.note || '')
   };
   console.log('[coach_mbti] enabled=' + enabled + ' entryEnabled=' + entryEnabled +
-    (DRY ? '（--dry 只打印不写云）' : ''));
+    ' homeEntryEnabled=' + rawHome + (DRY ? '（--dry 只打印不写云）' : ''));
   if (DRY) { console.log('payload = ' + JSON.stringify(payload)); return; }
 
   const app = initCloud();
 
-  let prevEnabled = -1, prevEntry = -1, prevFileId = '';
+  let prevEnabled = -1, prevEntry = -1, prevHome = -1, prevFileId = '';
   try {
     const old = await app.database().collection(META_COLLECTION).doc(META_DOC).get();
     const od = (old && old.data) || {};
     const d = Array.isArray(od) ? (od[0] || {}) : od;
     prevEnabled = (d.enabled === 1) ? 1 : 0;
     prevEntry = (d.entryEnabled === 1) ? 1 : 0;
+    // 老元文档没有 homeEntryEnabled 字段 ⇒ 视作 1（开），与端上缺字段默认一致
+    prevHome = (d.homeEntryEnabled === 0 || d.homeEntryEnabled === '0') ? 0 : 1;
     prevFileId = d.fileID || '';
   } catch (e) { /* 首轮无元文档 */ }
-  if (!FORCE && prevEnabled === enabled && prevEntry === entryEnabled) {
-    console.log('[coach_mbti] 开关未变 → 跳过（如需强制重传加 --force）。当前线上：enabled=' + prevEnabled);
+  if (!FORCE && prevEnabled === enabled && prevEntry === entryEnabled && prevHome === rawHome) {
+    console.log('[coach_mbti] 开关未变 → 跳过（如需强制重传加 --force）。当前线上：enabled=' + prevEnabled +
+      ' entryEnabled=' + prevEntry + ' homeEntryEnabled=' + prevHome);
     return;
   }
 
@@ -150,7 +162,7 @@ async function run() {
   console.log('  已上传: ' + cloudPath + ' (' + buf.length + ' bytes)');
 
   await app.database().collection(META_COLLECTION).doc(META_DOC).set({
-    enabled: enabled, entryEnabled: entryEnabled,
+    enabled: enabled, entryEnabled: entryEnabled, homeEntryEnabled: rawHome,
     fetchedAt: payload.updatedAt, count: 1, fileID: fileID,
     hash: String(ts), ts: ts, forceVersion: ts,
     updatedAt: payload.updatedAt, updatedAtCn: payload.updatedAtCn
@@ -162,7 +174,8 @@ async function run() {
     catch (e) { console.log('  ⚠️ 清理旧文件失败（不影响本次）: ' + e.message); }
   }
   console.log('=== ✅ 开关已发布，端上即时生效：' +
-    (enabled ? '活动开启' : '🔴 活动已下架（弹脸/FAB 隐藏 + 三页拒绝进入）') + ' ===');
+    (enabled ? '活动开启' : '🔴 活动已下架（弹脸/FAB 隐藏 + 三页拒绝进入）') +
+    ' | 首页入口 homeEntryEnabled=' + rawHome + (rawHome ? '（开）' : '（关，仅首页 FAB/弹脸隐藏；其他页限时活动入口不受影响）') + ' ===');
 }
 
 run()
