@@ -111,13 +111,24 @@ eq(e485.tagsZh.join('、'), '9 分钟半场、精准射门、单人', 'tag 中�
 eq(e485.tagText, '9 分钟半场、精准射门、单人', 'tagText 可直接展示');
 eq(e476.tagText, '经典比赛、竞技、赛季限定', '476 tag 中文映射');
 ok(e485.tags[0] === '9 Half Length', '原始英文 tags 仍保留');
+const COMBINED_OUT = G.normalizeEvents({ data: [
+  ev(777, '2026-12-15T18:00:00Z', '2026-12-22T17:30:00Z', null, { matchMode: 'COMBINED' }),
+  ev(778, '2026-12-16T18:00:00Z', '2026-12-23T17:30:00Z', null),
+  ev(779, '2026-12-17T18:00:00Z', '2026-12-24T17:30:00Z', null),
+  ev(780, '2026-12-18T18:00:00Z', '2026-12-25T17:30:00Z', null),
+  ev(781, '2026-12-19T18:00:00Z', '2026-12-26T17:30:00Z', null)
+] }, LABELS);
+eq(COMBINED_OUT.events.find(e => e.eaId === 777).matchModeText, '组合', '比赛 COMBINED → 组合');
 
 console.log('\n== 固定周程 ==');
-eq(G.FIXED.length, 3, '只保留 3 条游戏模式');
-eq(G.FIXED[0].key, 'champFinal', '冠军决赛');
-eq(G.FIXED[1].key, 'rivalsReward', 'Rivals 奖励');
-eq(G.FIXED[2].key, 'squadBattlesReward', 'Squad Battles 奖励');
-ok(G.FIXED.every(f => f.utcHour === 8), 'UTC 锚点均 08:00（北京 16:00）');
+eq(G.FIXED.length, 4, '只保留 4 条游戏模式（含冠军决赛开始）');
+eq(G.FIXED[0].key, 'champFinal', '冠军决赛结束');
+eq(G.FIXED[1].key, 'champFinalStart', '冠军决赛开始');
+eq(G.FIXED[1].utcDow, 5, '冠军决赛开始 = UTC 周五');
+eq(G.FIXED[1].utcHour, 19, '冠军决赛开始 = UTC 19:00（北京周六 03:00）');
+eq(G.FIXED[2].key, 'rivalsReward', 'Rivals 奖励');
+eq(G.FIXED[3].key, 'squadBattlesReward', 'Squad Battles 奖励');
+eq(G.FIXED.filter(f => f.utcHour === 8).length, 3, '其余 3 条 UTC 锚点 08:00（北京 16:00）');
 ok(G.FIXED.every(f => f.key.indexOf('reset') < 0), '不含重置/内容更新类');
 
 console.log('\n== 守卫 ==');
@@ -146,9 +157,10 @@ eq(noMore.nextEnd, null, '全部结束后无「即将结束」');
 
 console.log('\n== 固定周程展开（未来 7×24h）==');
 const fixed = G.expandFixed(OUT.fixed, Date.parse(NOW), 168);
-eq(fixed.length, 3, '7 天内 3 条各 1 次');
+eq(fixed.length, 4, '7 天内 4 条各 1 次');
 ok(fixed.every(x => x.kind === 'fixed'), '标 fixed');
-ok(fixed[0].time <= fixed[1].time && fixed[1].time <= fixed[2].time, '按时间升序');
+ok(fixed.every((x, i) => i === 0 || fixed[i - 1].time <= x.time), '按时间升序');
+ok(fixed.some(x => x.name === '冠军决赛开始'), '冠军决赛开始实例在窗口内');
 ok(fixed.every(x => Date.parse(x.time) >= Date.parse(NOW)), '不早于 now');
 const narrow = G.expandFixed(OUT.fixed, Date.parse(NOW), 24);
 ok(narrow.length <= fixed.length, '窗口缩小实例不增多');

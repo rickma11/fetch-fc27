@@ -19,7 +19,7 @@
 //   元文档 meta_fc{ver}/live_events（hash 幂等：内容未变跳过发布）
 //   本地 cloud-data/fc{ver}/live_events.json
 //
-// 固定周程 7 条里只保留 3 条「游戏模式」（冠决赛/Rivals/Squad Battles），
+// 固定周程 7 条里只保留 4 条「游戏模式」（冠决赛开始+结束/Rivals/Squad Battles），
 // 丢弃 Rush 刷新（重置）、本周最佳阵容（内容更新）、代币商店重置（重置）、新活动（内容更新）。
 // 端上按 UTC 锚点循环展开，所以这里只下发规则、不下发实例。
 //
@@ -43,9 +43,13 @@ const MAX_EVENTS = 80;  // 高于此值视为接口改版
 const MIN_LABELS = 1000;
 const SLEEP = ms => new Promise(r => setTimeout(r, ms));
 
-// 固定周程：只留 3 条「游戏模式」。utcDow 以 JS 为准（0=周日）。
+// 固定周程：只留 4 条「游戏模式」（用户 2026-12-15 补入「冠军决赛开始」）。
+//   · 冠军决赛开始 = UTC 周五 19:00（北京周六 03:00），fut.gg 首页 This week 标 GAME MODE；
+//   · 冠军决赛结束 = UTC 周二 08:00（北京周三 16:00）。两者是不同时刻，不能互相替代。
+// utcDow 以 JS 为准（0=周日）。
 const FIXED = [
   { key: 'champFinal', name: '冠军决赛结束', utcDow: 2, utcHour: 8, utcMinute: 0 },
+  { key: 'champFinalStart', name: '冠军决赛开始', utcDow: 5, utcHour: 19, utcMinute: 0 },
   { key: 'rivalsReward', name: 'Rivals 奖励', utcDow: 4, utcHour: 8, utcMinute: 0 },
   { key: 'squadBattlesReward', name: 'Squad Battles 奖励', utcDow: 0, utcHour: 8, utcMinute: 0 }
 ];
@@ -179,7 +183,7 @@ function zhFrom(pair, fallback) {
 }
 
 // 详情页枚举的中文化（labels 字典没有这几个 key，与 fut.gg 页面展示口径一致）。
-const MODE_ZH = { ONLINE: '在线', OFFLINE: '离线' };
+const MODE_ZH = { ONLINE: '在线', OFFLINE: '离线', COMBINED: '组合' };
 const GROUP_ZH = { SOLO_ONLY: '单人', SOLO: '单人', ONLINE: '在线' };
 function gameLengthZh(n) {
   const v = Number(n);
