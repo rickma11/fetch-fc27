@@ -1,15 +1,13 @@
 {
   "ver": 27,
-  "fetchedAt": "2026-12-20T01:52:34.433Z",
+  "fetchedAt": "2026-12-20T02:15:18.379Z",
   "sbc": {
     "totalCount": 46,
     "count": 46
   },
-  "evolutions": "failed",
-  "errors": [
-    {
-      "source": "evolutions",
-      "message": "ver is not defined"
-    }
-  ]
+  "evolutions": {
+    "active": 112,
+    "all": 281
+  },
+  "errors": []
 }
