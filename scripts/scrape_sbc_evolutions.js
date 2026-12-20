@@ -152,36 +152,63 @@ const EMPTY_HASH = 'd7517139';
     }
   }
 
-  // ---------- Evolutions（r2.fut.gg 静态 CDN）----------
+  // ---------- Evolutions ----------
+  // R(2026-12-20)：r2.fut.gg 的 /manifest.json 在浏览器内 fetch 持续被 Cloudflare 拦
+  // （TypeError: Failed to fetch，连跑 3 次 CI 全中招，但脚本吞错仍报 success ⇒ 静默断更）。
+  // 改走 fut.gg 前端同源的 S3 直连域名（从其 bundle 挖出，AWS 直连无 CF challenge），
+  // Node 原生 fetch 即可，不再依赖浏览器上下文；r2 保留兜底。
+  // 输出形状不变：{ ver, manifestKeys, activeHash, allHash, active[], all[], fetchedAt }
   let evo = null;
   if (!ARGS.noEvo) {
-    try {
-      evo = await page.evaluate(async (ver) => {
+    const crypto = require('crypto');
+    const md5 = s => crypto.createHash('md5').update(s).digest('hex').slice(0, 8);
+    const keyOf = { 'active-evolutions': 'active', 'all-evolutions': 'all' };
+    const S3_BASE = `https://s3.eu-west-2.amazonaws.com/game-assets.fut.gg/${VER}/cdn-data`;
+    const R2_BASE = `https://r2.fut.gg/${VER}`;
+
+    // 取一份列表：先 S3 直连，失败再 r2（在浏览器页内 fetch）。返回 { list, hash }。
+    async function fetchList(key) {
+      const s3Url = `${S3_BASE}/${key}.json`;
+      try {
+        const r = await fetch(s3Url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(30000) });
+        if (r.ok) {
+          const txt = await r.text();
+          const arr = JSON.parse(txt);
+          const list = Array.isArray(arr) ? arr : (arr.data || []);
+          console.log(`  ${key} [S3]: ${list.length} 条`);
+          return { list, hash: md5(txt) };
+        }
+        console.error(`  ${key} [S3] status=${r.status}，尝试 r2 兜底`);
+      } catch (e) {
+        console.error(`  ${key} [S3] 失败：${e.message}，尝试 r2 兜底`);
+      }
+      // 兜底：r2 静态 CDN（浏览器页内 fetch，可能仍被 CF 拦）
+      const out = await page.evaluate(async ({ base, key }) => {
         const sleep = ms => new Promise(r => setTimeout(r, ms));
-        const manUrl = `https://r2.fut.gg/${ver}/manifest.json`;
-        const mr = await fetch(manUrl, { headers: { Accept: 'application/json' } });
+        const mr = await fetch(`${base}/manifest.json`, { headers: { Accept: 'application/json' } });
         if (!mr.ok) throw new Error(`manifest status=${mr.status}`);
         const manifest = await mr.json();
-        const out = { ver: String(ver), manifestKeys: Object.keys(manifest), active: [], all: [] };
-        for (const key of ['active-evolutions', 'all-evolutions']) {
-          const hash = manifest[key];
-          if (!hash || hash === 'd7517139') {
-            console.log(`  ${key}: 无数据（hash=${hash || '空'}）`);
-            out[key.replace('-evolutions', '') + 'Hash'] = hash || '';
-            continue;
-          }
-          out[key.replace('-evolutions', '') + 'Hash'] = hash;
-          const url = `https://r2.fut.gg/${ver}/${key}.v1.${hash}.json`;
-          const r = await fetch(url, { headers: { Accept: 'application/json' } });
-          if (!r.ok) throw new Error(`${key} status=${r.status}`);
-          const arr = await r.json();
-          const list = Array.isArray(arr) ? arr : (arr.data || []);
-          out[key.replace('-evolutions', '')] = list;
-          console.log(`  ${key}: ${list.length} 条`);
-          await sleep(300);
-        }
-        return out;
-      }, VER);
+        const hash = manifest[key];
+        if (!hash || hash === 'd7517139') return { list: [], hash: hash || '' };
+        const r = await fetch(`${base}/${key}.v1.${hash}.json`, { headers: { Accept: 'application/json' } });
+        if (!r.ok) throw new Error(`${key} status=${r.status}`);
+        const arr = await r.json();
+        await sleep(300);
+        return { list: Array.isArray(arr) ? arr : (arr.data || []), hash };
+      }, { base: R2_BASE, key });
+      console.log(`  ${key} [r2]: ${out.list.length} 条`);
+      return out;
+    }
+
+    try {
+      const out = { ver: String(ver), manifestKeys: [], active: [], all: [] };
+      const a = await fetchList('active-evolutions');
+      out.active = a.list; out.activeHash = a.hash;
+      const b = await fetchList('all-evolutions');
+      out.all = b.list; out.allHash = b.hash;
+      out.manifestKeys = ['active-evolutions', 'all-evolutions'];
+      if (!out.all.length) throw new Error('进化数据为空（S3 与 r2 均未取到）');
+      evo = out;
       evo.fetchedAt = fetchedAt;
       console.log(`Evolutions 完成：active=${evo.active.length} all=${evo.all.length}`);
       fs.writeFileSync(path.join(ARGS.out, 'evolutions.json'), JSON.stringify(evo, null, 2));
