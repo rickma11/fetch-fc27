@@ -1,6 +1,6 @@
 {
   "ver": 27,
-  "fetchedAt": "2026-12-19T23:22:33.724Z",
+  "fetchedAt": "2026-12-20T01:52:34.433Z",
   "sbc": {
     "totalCount": 46,
     "count": 46
@@ -9,7 +9,7 @@
   "errors": [
     {
       "source": "evolutions",
-      "message": "page.evaluate: TypeError: Failed to fetch (r2.fut.gg)\n    at https://assets.fut.gg/ts/assets/index-LmwDq-2d.js:3:55651\n    at eval (eval at evaluate (:311:30), <anonymous>:4:26)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+      "message": "ver is not defined"
     }
   ]
 }
