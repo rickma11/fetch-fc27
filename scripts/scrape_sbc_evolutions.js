@@ -201,7 +201,7 @@ const EMPTY_HASH = 'd7517139';
     }
 
     try {
-      const out = { ver: String(ver), manifestKeys: [], active: [], all: [] };
+      const out = { ver: String(VER), manifestKeys: [], active: [], all: [] };
       const a = await fetchList('active-evolutions');
       out.active = a.list; out.activeHash = a.hash;
       const b = await fetchList('all-evolutions');
