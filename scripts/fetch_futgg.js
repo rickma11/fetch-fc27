@@ -102,6 +102,38 @@ function chemArrayOf(item) {
   return null;
 }
 
+// 稀有度化学兜底表（rarityEaId → 7 元档案）：给 gen_squad_chem.js 在「球员级 chem 字段
+// 尚未回填」时兜底，键是 rarityEaId（数字结构键，不是名字）。
+// ⚠️ 2026-12-22：只在**同稀有度全组档案完全一致**时入表 —— 组内任一球员无 chem（按全 0 计）
+//   或档案不同 ⇒ 视为「混合稀有度」，整个稀有度不入表（「不在表里」= 无兜底加成；
+//   自带 chem 的球员仍照常走球员级 chem）。
+// 根因：rarity 55「Festive Showdown Upgrade」/ 54 里混入个别带 [1,0,0,0,0,0,0] 的 Hero/升级卡，
+//   旧的「逐字段取并集」把满化放大到同稀有度的普通卡（Havertz 被误标满化）。
+function rarityChemOf(listPlayers) {
+  const ZERO = [0, 0, 0, 0, 0, 0, 0];
+  const ZERO_KEY = ZERO.join(',');
+  const groups = {};
+  (listPlayers || []).forEach(function (p) {
+    const id = p && p.rarity && p.rarity.eaId;
+    if (id == null) return;
+    const v = ZERO.slice();
+    if (Array.isArray(p.chem)) for (let i = 0; i < 7; i++) v[i] = Number(p.chem[i]) || 0;
+    const key = v.join(',');
+    const g = groups[id] || (groups[id] = { key: key, mixed: false, count: 0 });
+    g.count++;
+    if (g.key !== key) g.mixed = true;
+  });
+  const m = {};
+  const skipped = [];
+  Object.keys(groups).forEach(function (k) {
+    const g = groups[k];
+    if (g.mixed || g.key === ZERO_KEY) { skipped.push(k + '(' + g.count + '张)'); return; }
+    m[k] = g.key.split(',').map(Number);
+  });
+  if (skipped.length) console.log('  稀有度化学兜底：跳过混合/全0稀有度', skipped.length, '个:', skipped.slice(0, 12).join(' '));
+  return m;
+}
+
 // 半身像路径归一：fut.gg 对「真实照片尚未就绪」的球员会返回**占位图**路径
 // （实测 `27/players/prelaunch-photos-v2/{eaId}.webp`）—— 它非空，但根本不是真实半身像。
 // 若当成真图写库会连坏两处：
@@ -528,25 +560,8 @@ async function main() {
       });
       return m;
     })(),
-    // 稀有度化学档案聚合（rarityEaId → 7 元档案）：给 gen_squad_chem.js 在「球员级 chem 字段
-    // 尚未回填」时兜底（例如某天只跑了增量、roster 里那批卡还没带上 chem）。取各字段最大值（并集）。
-    // 全 0 的稀有度不入表 —— 「不在表里」= 无化学加成。键是 rarityEaId（数字结构键，不是名字）。
-    rarityChem: (function () {
-      const m = {};
-      listPlayers.forEach(function (p) {
-        const id = p.rarity && p.rarity.eaId;
-        if (id == null || !p.chem) return;
-        const cur = m[id];
-        if (!cur) { m[id] = p.chem.slice(); return; }
-        for (let i = 0; i < 7; i++) if (p.chem[i] > cur[i]) cur[i] = p.chem[i];
-      });
-      Object.keys(m).forEach(function (k) {
-        let any = false;
-        for (let i = 0; i < 7; i++) if (m[k][i]) any = true;
-        if (!any) delete m[k];
-      });
-      return m;
-    })(),
+    // 稀有度化学档案聚合：只收「全组一致」的稀有度，混合稀有度不入表（见 rarityChemOf）
+    rarityChem: rarityChemOf(listPlayers),
     accs: uniqSorted(listPlayers.map(function (p) { return p.accelerateType; })),
     updatedAt: new Date().toISOString()
   };
@@ -646,4 +661,4 @@ if (require.main === module) {
 // 之前它缺了 sig.js 的归一化函数导入，CI 全量跑完才发现六维全 0 —— 必须有单测兜住。
 // buildDetail / pickArr / chemArrayOf 也一并导出，供「详情空数组不得覆盖列表值」与
 // 「化学档案采集」的回归断言直接调用。
-module.exports = { pickPlayer, buildDetail, pickArr, chemArrayOf };
+module.exports = { pickPlayer, buildDetail, pickArr, chemArrayOf, rarityChemOf };

@@ -4,7 +4,7 @@
 // 更糟的是同一处错误也存在于 sig.js 的签名里 → 即使 EA 改了卡，增量也判「无变化」。
 // 所以这里必须直接断言 pickPlayer 的产物，不能只测 sig.js。
 const assert = require('assert');
-const { pickPlayer, buildDetail, pickArr, chemArrayOf } = require('../scripts/fetch_futgg');
+const { pickPlayer, buildDetail, pickArr, chemArrayOf, rarityChemOf } = require('../scripts/fetch_futgg');
 
 let pass = 0, fail = 0;
 function t(name, fn) {
@@ -205,6 +205,31 @@ t('pickPlayer 带出 chem；普通卡**不带**这个键', function () {
 t('Partnerships 型：不满化学但有 extraSquadLeague', function () {
   const p = pickPlayer({ eaId: 103, commonName: 'Partner Guy', isFullChemistry: false, extraSquadLeagueChemistry: true });
   assert.deepStrictEqual(p.chem, [0, 0, 0, 0, 0, 1, 0]);
+});
+t('rarityChemOf：同稀有度全组一致才入表（Hero/Icon 正常保留）', function () {
+  const m = rarityChemOf([
+    { eaId: 1, rarity: { eaId: 12 }, chem: [1, 0, 0, 0, 0, 1, 0] },
+    { eaId: 2, rarity: { eaId: 12 }, chem: [1, 0, 0, 0, 0, 1, 0] },
+    { eaId: 3, rarity: { eaId: 11 }, chem: [1, 0, 0, 0, 0, 0, 0] }
+  ]);
+  assert.deepStrictEqual(m, { 12: [1, 0, 0, 0, 0, 1, 0], 11: [1, 0, 0, 0, 0, 0, 0] });
+});
+t('rarityChemOf：混合稀有度（个别卡带 chem）不入表，杜绝 Havertz 误标满化', function () {
+  const m = rarityChemOf([
+    { eaId: 10, rarity: { eaId: 55 }, chem: [1, 0, 0, 0, 0, 0, 0] }, // Roy Makaay
+    { eaId: 20, rarity: { eaId: 55 } },                                // Havertz（无 chem）
+    { eaId: 30, rarity: { eaId: 55 } }
+  ]);
+  assert.deepStrictEqual(m, {}, '组内只要有 1 张无 chem / 档案不同，整个稀有度都不能进兜底表');
+});
+t('rarityChemOf：全 0 稀有度 / 无 rarity 的卡不入表，档案互异不入表', function () {
+  const m = rarityChemOf([
+    { eaId: 1, rarity: { eaId: 1 } }, { eaId: 2, rarity: { eaId: 1 } },
+    { eaId: 3, chem: [1, 0, 0, 0, 0, 0, 0] },
+    { eaId: 4, rarity: { eaId: 54 }, chem: [1, 0, 0, 0, 0, 0, 0] },
+    { eaId: 5, rarity: { eaId: 54 }, chem: [0, 0, 0, 0, 0, 1, 0] }
+  ]);
+  assert.deepStrictEqual(m, {});
 });
 
 console.log('\n结果: 通过 ' + pass + ' / 失败 ' + fail);
