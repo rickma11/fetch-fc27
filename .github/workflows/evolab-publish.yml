@@ -1,0 +1,68 @@
+name: Evo Lab Publish (evolab)
+
+# 独立 workflow（2026-12-22）：从 fetch-fc27.yml 拆出的 evolab 静态数据发布步骤。
+# 为什么独立：
+#   ① 物理隔离 —— 该步骤曾卡在分片上传 62 分钟，堵住主线后续 18 步；独立后失败/卡死只影响自己。
+#   ② 数据更新鲜 —— workflow_run 等主线「Fetch FC27 Daily」成功后才跑，读到的是本轮刚落库的
+#      players_fc27 / details_fc27（原第 17 步在主线第 21 步 upload_db 之前，读的是上一轮数据）。
+#   ③ 主线省下约 90 秒。
+#
+# 触发：主线 success 后自动触发（workflow_run）+ 手动补跑（workflow_dispatch）。
+# cron-job.org：不需要。手动补跑在 Actions 页面点 Run workflow 即可。
+#
+# 并发：concurrency 串行（cancel-in-progress: false）—— 绝不跑一半就取消，避免 stamp 不一致。
+# 新鲜度守卫：脚本内比对 get_evolutions.fetchedAt ≤ 6h，挡住 images-only 空跑（不落库的 run）。
+# 看门狗：脚本内每次 publishObject 包 120s 超时，卡住就快速失败，不拖垮整条流水线。
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Fetch FC27 Daily"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evolab-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Publish Evo Lab static JSON (evolab)
+        env:
+          TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
+          TCB_SECRET_ID: ${{ secrets.TCB_SECRET_ID }}
+          TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
+        run: node scripts/gen_evolab_static.js 27
+
+      # 独立 workflow 失败不能静默：用 job 级 timeout（15min）+ 脚本内看门狗（120s）双层兜底。
+      # 不用 job 级 timeout 直接 kill runner 导致通知步不跑 —— 这里 publish 步不设超时。
+      - name: Notify on failure (Server酱)
+        if: failure()
+        env:
+          SCT_SENDKEY: ${{ secrets.SCT_SENDKEY }}
+        run: |
+          if [ -z "$SCT_SENDKEY" ]; then
+            echo "[跳过] 未配置 SCT_SENDKEY，不推送 Server酱。"
+            exit 0
+          fi
+          # ⚠️ 必须用 API 域名 sctapi.ftqq.com（sct.ftqq.com 是官网，POST 被拦/GET 只返网页）。
+          curl -s -G -o /dev/null -w "SCT(http): %{http_code}\n" \
+            --data-urlencode "title=【OAO fetch-fc27】Evo Lab 发布失败" \
+            --data-urlencode "desp=evolab-publish 独立 workflow 失败，需排查（看门狗/云库/网络）。run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            "https://sctapi.ftqq.com/$SCT_SENDKEY.send"

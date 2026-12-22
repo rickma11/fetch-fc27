@@ -36,6 +36,12 @@ const MIN_OVR = 75;
 // 增长守卫（规则：体积逼近「上传 ≤2M」红线前先告警）
 const SIZE_WARN_BYTES = 1.8 * 1024 * 1024;
 const COUNT_WARN = 6500;
+// 独立 workflow 守卫（2026-12-22）：workflow_run 在主线 success 后触发，但主线 images-only /
+// 空跑也 success 却不落库 → 用 get_evolutions.fetchedAt 判断是否本轮真落库（≤6h 才发布）。
+const FRESHNESS_HOURS = 6;
+const FORCE = process.argv.indexOf('--force') >= 0;
+// 看门狗：单次 publishObject 卡死时快速失败（2026-12-22 曾卡 62min），不拖垮整条流水线。
+const PUBLISH_TIMEOUT_MS = 120000;
 // 🔴 载荷分片（2026-12-22 P1）：wx.storage 单 key 上限 1MB —— 根对象 evos 约 57KB，
 //    players 固定切 4 片（evolab_p0..p3，每片约 270KB，各片独立走 meta_fc27/<name> + 端上日缓存）。
 //    names 固定不变（片数固定，避免孤儿对象）；每片自带 stamp 供端上校验与根一致。
@@ -253,11 +259,45 @@ function buildPlayers(players, detMap, nameZh) {
   return { ATTR_KEYS, POS_NAMES, rows };
 }
 
+// 新鲜度守卫：本轮主线真落库（get_evolutions.fetchedAt ≤6h）才发；空跑/手补旧数据需 --force。
+// 注意：--no-upload 本地干跑不查（只校验数据），workflow_dispatch 正常跑也走守卫。
+async function guardFreshness(db) {
+  if (NO_UPLOAD || FORCE) {
+    console.log('[evolab] 守卫跳过（--no-upload 或 --force）');
+    return;
+  }
+  let fa = '';
+  try {
+    const r = await db.collection('meta_fc27').doc('get_evolutions').get();
+    const raw = (r && r.data) || null;
+    const m = Array.isArray(raw) ? (raw[0] || null) : raw;
+    fa = (m && m.fetchedAt) || '';
+  } catch (e) { console.log('[evolab] 守卫读 meta 失败（保守放行）: ' + e.message); return; }
+  const ageH = fa ? (Date.now() - Date.parse(fa)) / 3600000 : Infinity;
+  if (!isFinite(ageH) || ageH > FRESHNESS_HOURS) {
+    console.log('[evolab] ⏭️ 跳过发布：get_evolutions.fetchedAt=' + (fa || '缺失') +
+      '（距今 ' + (isFinite(ageH) ? ageH.toFixed(1) + 'h' : '未知') + ' > ' + FRESHNESS_HOURS + 'h），主线疑似空跑未落库。' +
+      '如需强制发布旧数据用 --force。');
+    process.exit(0);
+  }
+  console.log('[evolab] 守卫通过：数据距今 ' + ageH.toFixed(1) + 'h');
+}
+
+// 看门狗：超时后 reject，由 main 的 catch 统一 process.exit(1) → job 失败 → 告警步触发。
+function withTimeout(p, ms, label) {
+  let timer;
+  return Promise.race([
+    p,
+    new Promise(function (_, rej) { timer = setTimeout(function () { rej(new Error(label + ' 超时 ' + (ms / 1000) + 's（看门狗）')); }, ms); })
+  ]).then(function (v) { clearTimeout(timer); return v; }, function (e) { clearTimeout(timer); throw e; });
+}
+
 async function main() {
   const cfg = resolve();
   if (cfg.missing.length) { console.error(cfg.hint); process.exit(1); }
   const app = cloudbase.init({ env: cfg.ENV_ID, secretId: cfg.SECRET_ID, secretKey: cfg.SECRET_KEY, timeout: 180000 });
   const db = app.database();
+  await guardFreshness(db);
 
   const evoRaw = await fetchEvolutions(db);
   const EVOS = buildEvos(evoRaw);
@@ -331,8 +371,11 @@ async function main() {
   }
   // 先发分片、最后发根对象：客户端拿到的根 stamp 与分片 stamp 一致才算完整快照；
   // publishObject 各自复用上传重试 + 回读校验 + 元文档 + 清理旧文件。
-  for (let i = 0; i < SHARD_COUNT; i++) await publishObject(app, shardNames[i], shardObjs[i]);
-  await publishObject(app, 'evolab', root);
+  // 每次包 120s 看门狗：任一对象卡住就快速失败（不静默挂死），由 workflow 告警步通知。
+  for (let i = 0; i < SHARD_COUNT; i++) {
+    await withTimeout(publishObject(app, shardNames[i], shardObjs[i]), PUBLISH_TIMEOUT_MS, '发布 ' + shardNames[i]);
+  }
+  await withTimeout(publishObject(app, 'evolab', root), PUBLISH_TIMEOUT_MS, '发布 evolab 根对象');
   console.log('✅ gen_evolab_static 完成（根 1 + 分片 ' + SHARD_COUNT + '）');
 }
 
