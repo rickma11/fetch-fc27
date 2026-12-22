@@ -259,6 +259,19 @@ jobs:
           TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
         run: node scripts/gen_static_lists.js 27
 
+      # Evo Lab 静态数据（2026-12-22）：进化定义 + OVR>=75 球员（全量日重算，不是增量）
+      # → publishObject('evolab') → fc27/data/evolab/ + meta_fc27/evolab；端上 cloudJson 直读。
+      # 阈值 MIN_OVR 写在脚本里；minOvr/playerCount 随 JSON 下发（端上规则文案不硬编码）。
+      # continue-on-error：失败不阻断主抓取（端上读不到会提示「数据加载失败，请重试」）。
+      - name: Publish Evo Lab static JSON (evolab)
+        if: ${{ steps.mode.outputs.skip_db != 'true' }}
+        continue-on-error: true
+        env:
+          TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
+          TCB_SECRET_ID: ${{ secrets.TCB_SECRET_ID }}
+          TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
+        run: node scripts/gen_evolab_static.js 27
+
       # 详情六维对账（2026-12-03）：抓详情前先比对 players_fc27 与 details_fc27 六维，
       # 差值 >=2 的卡写入 detail_reconcile.json，由 fetch_ci.js 并入 changedIds 强制重抓。
       # 解决「详情接口临时异常→列表签名不变→脏值永久滞留」的 ABA 问题（不依赖具体数值99）。
