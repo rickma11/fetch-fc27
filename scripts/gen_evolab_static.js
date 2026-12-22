@@ -36,6 +36,11 @@ const MIN_OVR = 75;
 // 增长守卫（规则：体积逼近「上传 ≤2M」红线前先告警）
 const SIZE_WARN_BYTES = 1.8 * 1024 * 1024;
 const COUNT_WARN = 6500;
+// 🔴 载荷分片（2026-12-22 P1）：wx.storage 单 key 上限 1MB —— 根对象 evos 约 57KB，
+//    players 固定切 4 片（evolab_p0..p3，每片约 270KB，各片独立走 meta_fc27/<name> + 端上日缓存）。
+//    names 固定不变（片数固定，避免孤儿对象）；每片自带 stamp 供端上校验与根一致。
+const SHARD_COUNT = 4;
+const SHARD_WARN_BYTES = 0.9 * 1024 * 1024;
 
 // 需要下发的 requirements 键（matcher 真正消费的）；其余展示型键丢弃
 const KEEP_REQ = new Set([
@@ -272,33 +277,63 @@ async function main() {
     console.log('ℹ️ 未在 KEEP_REQ 的 requirements 键（按两端同口径忽略）：' + unknownKeys.map(k => k + '×' + UNKNOWN_REQ[k]).join(', '));
   }
 
-  const payload = {
+  const stamp = new Date().toISOString();
+  const shardNames = [];
+  for (let i = 0; i < SHARD_COUNT; i++) shardNames.push('evolab_p' + i);
+  const root = {
     v: 1,
-    generatedAt: new Date().toISOString(),
+    generatedAt: stamp,
+    stamp: stamp,
     minOvr: MIN_OVR,
     playerCount: rows.length,
     attrKeys: ATTR_KEYS,
     posNames: POS_NAMES,
-    evos: EVOS,
-    players: rows
+    shards: shardNames,
+    shardCount: SHARD_COUNT,
+    evos: EVOS
   };
-
-  const bytes = Buffer.byteLength(JSON.stringify(payload));
-  console.log('[evolab] 载荷体积 ' + (bytes / 1024).toFixed(0) + ' KB（evos ' + EVOS.length + ' / players ' + rows.length + '）');
-  if (bytes > SIZE_WARN_BYTES) {
-    console.log('⚠️ 体积告警：' + (bytes / 1024 / 1024).toFixed(2) + 'MB 已超 ' + (SIZE_WARN_BYTES / 1024 / 1024).toFixed(1) + 'MB —— 接近云存储 2M 上传红线，请上调 MIN_OVR（当前 ' + MIN_OVR + '）或拆分 attrs 对象');
+  // 固定 4 片、按顺序均分（端上按 shards 顺序 concat 即还原原 players 顺序）
+  const shardObjs = [];
+  const per = Math.ceil(rows.length / SHARD_COUNT);
+  for (let i = 0; i < SHARD_COUNT; i++) {
+    const slice = rows.slice(i * per, (i + 1) * per);
+    shardObjs.push({ v: 1, generatedAt: stamp, stamp: stamp, si: i, count: slice.length, rows: slice });
   }
+
+  const rootBytes = Buffer.byteLength(JSON.stringify(root));
+  const shardBytes = shardObjs.map(o => Buffer.byteLength(JSON.stringify(o)));
+  const totalBytes = rootBytes + shardBytes.reduce((a, b) => a + b, 0);
+  console.log('[evolab] 根对象 ' + (rootBytes / 1024).toFixed(0) + ' KB（evos ' + EVOS.length + '） + 分片 ' +
+    shardBytes.map((b, i) => 'evolab_p' + i + '=' + (b / 1024).toFixed(0) + 'KB/' + shardObjs[i].count + '人').join(', ') +
+    ' → 合计 ' + (totalBytes / 1024).toFixed(0) + ' KB（players ' + rows.length + ' 人）');
+  if (totalBytes > SIZE_WARN_BYTES) {
+    console.log('⚠️ 体积告警：合计 ' + (totalBytes / 1024 / 1024).toFixed(2) + 'MB 已超 ' + (SIZE_WARN_BYTES / 1024 / 1024).toFixed(1) + 'MB —— 接近云存储 2M 上传红线，请上调 MIN_OVR（当前 ' + MIN_OVR + '）或增加分片');
+  }
+  shardBytes.forEach((b, i) => {
+    if (b > SHARD_WARN_BYTES) {
+      console.log('⚠️ 分片体积告警：evolab_p' + i + ' = ' + (b / 1024).toFixed(0) + 'KB 已超 ' + (SHARD_WARN_BYTES / 1024).toFixed(0) + 'KB（接近 wx.storage 单 key 1MB 上限，请调大 SHARD_COUNT）');
+    }
+  });
   if (rows.length > COUNT_WARN) {
     console.log('⚠️ 人数告警：' + rows.length + ' 人已超 ' + COUNT_WARN + ' —— 端上列表/解析会变慢，请评估上调 MIN_OVR（当前 ' + MIN_OVR + '）');
   }
 
   if (NO_UPLOAD) {
+    // 本地干跑同时落一份「单对象」快照供端上离线单测（evolab_engine_test.js）使用，避免依赖云上旧快照
+    try {
+      const outFile = path.join(ROOT, 'cloud-data', 'evolab.local.json');
+      fs.mkdirSync(path.dirname(outFile), { recursive: true });
+      fs.writeFileSync(outFile, JSON.stringify(Object.assign({}, root, { players: rows })));
+      console.log('[evolab] 本地快照 → ' + outFile);
+    } catch (e) { console.log('⚠️ 本地快照写入失败（不影响校验）: ' + e.message); }
     console.log('[evolab] --no-upload：跳过上传（上面即校验结果）');
     return;
   }
-  // publishObject 复用 gen_static_lists 的上传重试 + 回读校验 + 元文档 + 清理旧文件
-  await publishObject(app, 'evolab', payload);
-  console.log('✅ gen_evolab_static 完成');
+  // 先发分片、最后发根对象：客户端拿到的根 stamp 与分片 stamp 一致才算完整快照；
+  // publishObject 各自复用上传重试 + 回读校验 + 元文档 + 清理旧文件。
+  for (let i = 0; i < SHARD_COUNT; i++) await publishObject(app, shardNames[i], shardObjs[i]);
+  await publishObject(app, 'evolab', root);
+  console.log('✅ gen_evolab_static 完成（根 1 + 分片 ' + SHARD_COUNT + '）');
 }
 
 if (require.main === module) {
