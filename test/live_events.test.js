@@ -117,7 +117,7 @@ const COMBINED_OUT = G.normalizeEvents({ data: [
   ev(779, '2026-12-17T18:00:00Z', '2026-12-24T17:30:00Z', null),
   ev(780, '2026-12-18T18:00:00Z', '2026-12-25T17:30:00Z', null),
   ev(781, '2026-12-19T18:00:00Z', '2026-12-26T17:30:00Z', null)
-] }, LABELS);
+] }, LABELS, 27, Date.parse(NOW), 'snapshot');
 eq(COMBINED_OUT.events.find(e => e.eaId === 777).matchModeText, '组合', '比赛 COMBINED → 组合');
 
 console.log('\n== 固定周程 ==');
