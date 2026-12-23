@@ -1,7 +1,7 @@
 {
   "ver": 27,
   "count": 48,
-  "fetchedAt": "2026-12-23T16:12:41.076Z",
+  "fetchedAt": "2026-12-23T18:07:37.898Z",
   "groups": [
     {
       "id": 2758,
@@ -11,7 +11,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "完成冰雪战利品目标以获取奖励！所有奖励都不可交易。",
       "startTime": "2026-12-19T18:00:00Z",
       "endTime": "2027-01-01T17:59:59Z",
@@ -104,7 +104,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "完成冬季外卡制作升级 SBC 最多 100 次以获取额外奖励。所有奖励都不可交易。",
       "startTime": "2026-12-18T18:00:00Z",
       "endTime": "2027-01-29T17:59:59Z",
@@ -380,344 +380,68 @@
       "descriptionEn": "Complete the Winter Wildcards Crafting Upgrade SBC up to 100 times to earn bonus rewards. All rewards are untradeable."
     },
     {
-      "id": 2754,
-      "slug": "286-winter-wildcards-daily-play-completionist",
-      "name": "冬季外卡每日参赛完美主义者",
+      "id": 2753,
+      "slug": "285-winter-wonderland-league-bonus-objective",
+      "name": "冬季仙境联赛奖励目标",
       "category": {
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
-      "description": "反复完成冬季外卡每日参赛目标以获取奖励！所有奖励都不可交易。",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
+      "description": "完成这些冬季仙境联赛奖励目标以获取奖励。所有奖励都不可交易。",
       "startTime": "2026-12-18T18:00:00Z",
       "endTime": "2026-12-25T17:59:59Z",
-      "tasksCount": 6,
+      "tasksCount": 4,
       "isNew": false,
       "isExpired": false,
       "isPermanent": false,
       "isLocked": false,
       "awards": [
         {
-          "type": "EVENT_TOKEN",
-          "name": "150 PL Barclaysmen Tokens",
+          "type": "PACK",
+          "name": "Winter Wildcards Guarantee Pack",
           "count": 1,
-          "eventToken": 150
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13806,
-          "name": "完成 6 次",
-          "description": "完成冬季外卡每日参赛目标 6 次。",
-          "awards": [
-            {
-              "type": "PLAYER_ITEM",
-              "name": "Koni De Winter",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/ja/27-50597422.67d86a3b2e01ebac9de6524e42f2351e572f93b085ba03bd0dbb5cb3d2df5990.webp",
-              "playerItem": {
-                "name": "Koni De Winter",
-                "eaId": 50597422,
-                "rating": 0,
-                "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-50597422.7ed61c13f11f9c7c7b430ac5a51e2bc237afb2a28b321ff2f2a4f12b9453f186.webp"
-              }
-            }
-          ],
-          "nameEn": "6 Completions",
-          "descriptionEn": "Complete the Winter Wildcards Daily Play Objective 6 times."
-        },
-        {
-          "id": 13807,
-          "name": "完成 5 次",
-          "description": "完成冬季外卡每日参赛目标 5 次。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "75 PL Barclaysmen Tokens",
-              "count": 1,
-              "eventToken": 75
-            },
-            {
-              "type": "EVO_UNLOCK",
-              "name": "Winter Wildcards Premium Badge",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
-            }
-          ],
-          "nameEn": "5 Completions",
-          "descriptionEn": "Complete the Winter Wildcards Daily Play Objective 5 times."
-        },
-        {
-          "id": 13808,
-          "name": "完成 4 次",
-          "description": "完成冬季外卡每日参赛目标 4 次。",
-          "awards": [
-            {
-              "type": "PLAYER_ITEM",
-              "name": "Joe Snowdon",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/ja/27-50594972.0a22fe7fe4c082f90ede43b59c797795dc9587dfcf317fd2851af17240646369.webp",
-              "playerItem": {
-                "name": "Joe Snowdon",
-                "eaId": 50594972,
-                "rating": 0,
-                "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-50594972.cb1c2beed1e972489d54dbc6a67147668ce223f33106c08d0631842289789afa.webp"
-              }
-            }
-          ],
-          "nameEn": "4 Completions",
-          "descriptionEn": "Complete the Winter Wildcards Daily Play Objective 4 times."
-        },
-        {
-          "id": 13809,
-          "name": "完成 3 次",
-          "description": "完成冬季外卡每日参赛目标 3 次。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "50 PL Barclaysmen Tokens",
-              "count": 1,
-              "eventToken": 50
-            },
-            {
-              "type": "XP",
-              "name": "200 SP",
-              "count": 1,
-              "xp": 200
-            }
-          ],
-          "nameEn": "3 Completions",
-          "descriptionEn": "Complete the Winter Wildcards Daily Play Objective 3 times."
-        },
-        {
-          "id": 13810,
-          "name": "完成 2 次",
-          "description": "完成冬季外卡每日参赛目标 2 次。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "25 PL Barclaysmen Tokens",
-              "count": 1,
-              "eventToken": 25
-            },
-            {
-              "type": "XP",
-              "name": "50 SP",
-              "count": 1,
-              "xp": 50
-            }
-          ],
-          "nameEn": "2 Completions",
-          "descriptionEn": "Complete the Winter Wildcards Daily Play Objective 2 times."
-        },
-        {
-          "id": 13811,
-          "name": "完成 1 次",
-          "description": "完成冬季外卡每日参赛目标 1 次。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "25 PL Barclaysmen Tokens",
-              "count": 1,
-              "eventToken": 25
-            },
-            {
-              "type": "PLAYER_ITEM",
-              "name": "Victor Osimhen (Loan)",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/ja/27-117672805.ce38ae5bac0db6b456f16925b1ea3493bbc3c4f30e73d37d0e5de8f7592165bd.webp",
-              "playerItem": {
-                "name": "Victor Osimhen",
-                "eaId": 117672805,
-                "rating": 0,
-                "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-117672805.dc7176b5a5cb5d81900b592a15cb455605d939b5faff0c67105a79d33c0ebf4f.webp"
-              }
-            }
-          ],
-          "nameEn": "1 Completion",
-          "descriptionEn": "Complete the Winter Wildcards Daily Play Objective 1 time."
-        }
-      ],
-      "nameEn": "Winter Wildcards Daily Play Completionist",
-      "descriptionEn": "Complete the Winter Wildcards Daily Play Objective again and again to earn rewards! All rewards are untradeable."
-    },
-    {
-      "id": 2756,
-      "slug": "290-winter-wildcards-daily-play",
-      "name": "冬季外卡每日参赛",
-      "category": {
-        "slug": "campaigns",
-        "name": "Campaigns"
-      },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
-      "description": "完成冬季外卡每日参赛目标以获取奖励！所有奖励都不可交易。",
-      "startTime": "2026-12-18T18:00:00Z",
-      "endTime": "2026-12-25T17:59:59Z",
-      "tasksCount": 2,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "EVENT_TOKEN",
-          "name": "25 PL Barclaysmen Tokens",
-          "count": 1,
-          "eventToken": 25
-        },
-        {
-          "type": "XP",
-          "name": "50 SP",
-          "count": 1,
-          "xp": 50
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13819,
-          "name": "入 2 球",
-          "description": "在任意 FUT 游戏模式中攻入 2 球。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "Hunter",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003111.png"
-            }
-          ],
-          "nameEn": "Score 2",
-          "descriptionEn": "Score 2 goals in any FUT game mode."
-        },
-        {
-          "id": 13820,
-          "name": "赢 1 场",
-          "description": "在任意 FUT 游戏模式中赢下 1 场比赛。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "Shadow",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003113.png"
-            }
-          ],
-          "nameEn": "Win 1",
-          "descriptionEn": "Win 1 match in any FUT game mode."
-        }
-      ],
-      "nameEn": "Winter Wildcards Daily Play",
-      "descriptionEn": "Complete the Winter Wildcards Daily Play objectives to earn rewards! All rewards are untradeable."
-    },
-    {
-      "id": 2752,
-      "slug": "284-winter-wonderland-league-objective",
-      "name": "冬季仙境联赛目标",
-      "category": {
-        "slug": "campaigns",
-        "name": "Campaigns"
-      },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
-      "description": "完成这些冬季仙境联赛目标以获取奖励。所有奖励都不可交易。",
-      "startTime": "2026-12-18T18:00:00Z",
-      "endTime": "2026-12-25T17:59:59Z",
-      "tasksCount": 9,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "PLAYER_ITEM",
-          "name": "Pablo Aimar",
-          "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/ja/27-83897039.36a1cf2ba31be8ae8e0b255c3f0cbac0dd0805bd612113e73122395328bba0f6.webp",
-          "playerItem": {
-            "name": "Pablo Aimar",
-            "eaId": 83897039,
-            "rating": 0,
-            "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-83897039.2d092dfd188c1f98ba189d2817f398b1f7ac55c7b01c74c68e2d068800ae180e.webp"
+          "pack": {
+            "name": "Winter Wildcards Guarantee Pack",
+            "description": "Contains 1 Winter Wildcards Player Item (not including Heroes or Icons)."
           }
-        },
-        {
-          "type": "EVENT_TOKEN",
-          "name": "250 PL Barclaysmen Tokens",
-          "count": 1,
-          "eventToken": 250
         }
       ],
       "objectives": [
         {
-          "id": 13793,
-          "name": "在 14 场比赛中进球",
-          "description": "在 14 场冬季仙境联赛比赛中进球。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "4X 84+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "4x 84+ Gold Players Pack",
-                "description": "Contains 4 Gold Player Items, rated 84 or higher."
-              }
-            }
-          ],
-          "nameEn": "Score in 14",
-          "descriptionEn": "Score in 14 separate matches in the Winter Wonderland League."
-        },
-        {
-          "id": 13794,
-          "name": "在 12 场比赛中进球",
-          "description": "在 12 场冬季仙境联赛比赛中进球。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "4X 83+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "4x 83+ Gold Players Pack",
-                "description": "Contains 4 Gold Player Items, rated 83 or higher."
-              }
-            }
-          ],
-          "nameEn": "Score in 12",
-          "descriptionEn": "Score in 12 separate matches in the Winter Wonderland League."
-        },
-        {
-          "id": 13795,
-          "name": "赢 9 场",
-          "description": "在冬季仙境联赛中赢下 9 场比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "4X 82+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "4x 82+ Gold Players Pack",
-                "description": "Contains 4 Gold Player Items, rated 82 or higher."
-              }
-            }
-          ],
-          "nameEn": "Win 9",
-          "descriptionEn": "Win 9 separate matches in the Winter Wonderland League."
-        },
-        {
-          "id": 13796,
+          "id": 13802,
           "name": "在 8 场比赛中进球",
-          "description": "在 8 场冬季仙境联赛比赛中进球。",
+          "description": "派出包含至少 1 名冬季外卡球员的首发阵容，在 8 场冬季仙境联赛比赛中进球。",
           "awards": [
             {
               "type": "EVENT_TOKEN",
-              "name": "150 PL Barclaysmen Tokens",
+              "name": "125 PL Barclaysmen Tokens",
               "count": 1,
-              "eventToken": 150
+              "eventToken": 125
             }
           ],
           "nameEn": "Score in 8",
-          "descriptionEn": "Score in 8 separate matches in the Winter Wonderland League."
+          "descriptionEn": "Score in 8 separate matches in the Winter Wonderland League while having min. 1 Winter Wildcards in your starting XI."
         },
         {
-          "id": 13797,
-          "name": "赢 7 场",
-          "description": "在冬季仙境联赛中赢下 7 场比赛。",
+          "id": 13803,
+          "name": "在 6 场比赛中进球",
+          "description": "派出包含至少 1 名冬季外卡球员的首发阵容，在 6 场冬季仙境联赛比赛中进球。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "100 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 100
+            }
+          ],
+          "nameEn": "Score in 6",
+          "descriptionEn": "Score in 6 separate matches in the Winter Wonderland League while having min. 1 Winter Wildcards in your Starting XI."
+        },
+        {
+          "id": 13804,
+          "name": "在 3 场比赛中进球",
+          "description": "派出包含至少 1 名冬季外卡球员的首发阵容，在 3 场冬季仙境联赛比赛中进球。",
           "awards": [
             {
               "type": "PACK",
@@ -729,69 +453,24 @@
               }
             }
           ],
-          "nameEn": "Win 7",
-          "descriptionEn": "Win 7 separate matches in the Winter Wonderland League."
-        },
-        {
-          "id": 13798,
-          "name": "在 6 场比赛中进球",
-          "description": "在 6 场冬季仙境联赛比赛中进球。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "100 PL Barclaysmen Tokens",
-              "count": 1,
-              "eventToken": 100
-            }
-          ],
-          "nameEn": "Score in 6",
-          "descriptionEn": "Score in 6 separate matches in the Winter Wonderland League."
-        },
-        {
-          "id": 13799,
-          "name": "赢 5 场",
-          "description": "在冬季仙境联赛中赢下 5 场比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "3X 82+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "3x 82+ Gold Players Pack",
-                "description": "Contains 3 Gold Player Items, rated 82 or higher."
-              }
-            }
-          ],
-          "nameEn": "Win 5",
-          "descriptionEn": "Win 5 separate matches in the Winter Wonderland League."
-        },
-        {
-          "id": 13800,
-          "name": "在 3 场比赛中进球",
-          "description": "在 3 场冬季仙境联赛比赛中进球。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "50 PL Barclaysmen Tokens",
-              "count": 1,
-              "eventToken": 50
-            }
-          ],
           "nameEn": "Score in 3",
-          "descriptionEn": "Score in 3 separate matches in the Winter Wonderland League."
+          "descriptionEn": "Score in 3 separate matches in the Winter Wonderland League while having min. 1 Winter Wildcards in your starting XI."
         },
         {
-          "id": 13801,
+          "id": 13805,
           "name": "入 1 球",
           "description": "在 1 场冬季仙境联赛比赛中进球。",
           "awards": [
             {
-              "type": "PACK",
-              "name": "5X 81+ Gold Players Pack",
+              "type": "PLAYER_ITEM",
+              "name": "Ángel Di María (Loan)",
               "count": 1,
-              "pack": {
-                "name": "5x 81+ Gold Players Pack",
-                "description": "Contains 5 Gold Player Items, rated 81 or higher."
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/ja/27-50515546.ec5873be319d75241722b70c1414b426f50d0bc8ba4956ebc4f370034e162eec.webp",
+              "playerItem": {
+                "name": "Ángel Di María",
+                "eaId": 50515546,
+                "rating": 0,
+                "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-50515546.a64766d691c3c38e156e2f64927784253103c39225036759001104729c23d5da.webp"
               }
             }
           ],
@@ -799,8 +478,8 @@
           "descriptionEn": "Score in 1 match in the Winter Wonderland League."
         }
       ],
-      "nameEn": "Winter Wonderland League Objective",
-      "descriptionEn": "Complete these Winter Wonderland League objectives to earn rewards. All rewards are untradeable."
+      "nameEn": "Winter Wonderland League Bonus Objective",
+      "descriptionEn": "Complete these Winter Wonderland League Bonus objectives to earn rewards. All rewards are untradeable."
     },
     {
       "id": 2751,
@@ -810,7 +489,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "挑战终极试炼 6，完成 10 项挑战中的 8 项以获取专属奖励！所有奖励均不可交易。",
       "startTime": "2026-12-18T18:00:00Z",
       "endTime": "2026-12-25T17:59:59Z",
@@ -1028,106 +707,232 @@
       "descriptionEn": "Complete 8 of 10 challenges in the Ultimate Gauntlet 6 and earn exclusive rewards! All rewards are untradable."
     },
     {
-      "id": 2753,
-      "slug": "285-winter-wonderland-league-bonus-objective",
-      "name": "冬季仙境联赛奖励目标",
+      "id": 2756,
+      "slug": "290-winter-wildcards-daily-play",
+      "name": "冬季外卡每日参赛",
       "category": {
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
-      "description": "完成这些冬季仙境联赛奖励目标以获取奖励。所有奖励都不可交易。",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
+      "description": "完成冬季外卡每日参赛目标以获取奖励！所有奖励都不可交易。",
       "startTime": "2026-12-18T18:00:00Z",
       "endTime": "2026-12-25T17:59:59Z",
-      "tasksCount": 4,
+      "tasksCount": 2,
       "isNew": false,
       "isExpired": false,
       "isPermanent": false,
       "isLocked": false,
       "awards": [
         {
-          "type": "PACK",
-          "name": "Winter Wildcards Guarantee Pack",
+          "type": "EVENT_TOKEN",
+          "name": "25 PL Barclaysmen Tokens",
           "count": 1,
-          "pack": {
-            "name": "Winter Wildcards Guarantee Pack",
-            "description": "Contains 1 Winter Wildcards Player Item (not including Heroes or Icons)."
-          }
+          "eventToken": 25
+        },
+        {
+          "type": "XP",
+          "name": "50 SP",
+          "count": 1,
+          "xp": 50
         }
       ],
       "objectives": [
         {
-          "id": 13802,
-          "name": "在 8 场比赛中进球",
-          "description": "派出包含至少 1 名冬季外卡球员的首发阵容，在 8 场冬季仙境联赛比赛中进球。",
+          "id": 13819,
+          "name": "入 2 球",
+          "description": "在任意 FUT 游戏模式中攻入 2 球。",
           "awards": [
             {
-              "type": "EVENT_TOKEN",
-              "name": "125 PL Barclaysmen Tokens",
+              "type": "ITEM",
+              "name": "Hunter",
               "count": 1,
-              "eventToken": 125
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003111.png"
             }
           ],
-          "nameEn": "Score in 8",
-          "descriptionEn": "Score in 8 separate matches in the Winter Wonderland League while having min. 1 Winter Wildcards in your starting XI."
+          "nameEn": "Score 2",
+          "descriptionEn": "Score 2 goals in any FUT game mode."
         },
         {
-          "id": 13803,
-          "name": "在 6 场比赛中进球",
-          "description": "派出包含至少 1 名冬季外卡球员的首发阵容，在 6 场冬季仙境联赛比赛中进球。",
+          "id": 13820,
+          "name": "赢 1 场",
+          "description": "在任意 FUT 游戏模式中赢下 1 场比赛。",
           "awards": [
             {
-              "type": "EVENT_TOKEN",
-              "name": "100 PL Barclaysmen Tokens",
+              "type": "ITEM",
+              "name": "Shadow",
               "count": 1,
-              "eventToken": 100
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5003113.png"
             }
           ],
-          "nameEn": "Score in 6",
-          "descriptionEn": "Score in 6 separate matches in the Winter Wonderland League while having min. 1 Winter Wildcards in your Starting XI."
-        },
+          "nameEn": "Win 1",
+          "descriptionEn": "Win 1 match in any FUT game mode."
+        }
+      ],
+      "nameEn": "Winter Wildcards Daily Play",
+      "descriptionEn": "Complete the Winter Wildcards Daily Play objectives to earn rewards! All rewards are untradeable."
+    },
+    {
+      "id": 2754,
+      "slug": "286-winter-wildcards-daily-play-completionist",
+      "name": "冬季外卡每日参赛完美主义者",
+      "category": {
+        "slug": "campaigns",
+        "name": "Campaigns"
+      },
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
+      "description": "反复完成冬季外卡每日参赛目标以获取奖励！所有奖励都不可交易。",
+      "startTime": "2026-12-18T18:00:00Z",
+      "endTime": "2026-12-25T17:59:59Z",
+      "tasksCount": 6,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
         {
-          "id": 13804,
-          "name": "在 3 场比赛中进球",
-          "description": "派出包含至少 1 名冬季外卡球员的首发阵容，在 3 场冬季仙境联赛比赛中进球。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "5X 82+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "5x 82+ Gold Players Pack",
-                "description": "Contains 5 Gold Player Items, rated 82 or higher."
-              }
-            }
-          ],
-          "nameEn": "Score in 3",
-          "descriptionEn": "Score in 3 separate matches in the Winter Wonderland League while having min. 1 Winter Wildcards in your starting XI."
-        },
+          "type": "EVENT_TOKEN",
+          "name": "150 PL Barclaysmen Tokens",
+          "count": 1,
+          "eventToken": 150
+        }
+      ],
+      "objectives": [
         {
-          "id": 13805,
-          "name": "入 1 球",
-          "description": "在 1 场冬季仙境联赛比赛中进球。",
+          "id": 13806,
+          "name": "完成 6 次",
+          "description": "完成冬季外卡每日参赛目标 6 次。",
           "awards": [
             {
               "type": "PLAYER_ITEM",
-              "name": "Ángel Di María (Loan)",
+              "name": "Koni De Winter",
               "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/ja/27-50515546.ec5873be319d75241722b70c1414b426f50d0bc8ba4956ebc4f370034e162eec.webp",
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/ja/27-50597422.67d86a3b2e01ebac9de6524e42f2351e572f93b085ba03bd0dbb5cb3d2df5990.webp",
               "playerItem": {
-                "name": "Ángel Di María",
-                "eaId": 50515546,
+                "name": "Koni De Winter",
+                "eaId": 50597422,
                 "rating": 0,
-                "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-50515546.a64766d691c3c38e156e2f64927784253103c39225036759001104729c23d5da.webp"
+                "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-50597422.7ed61c13f11f9c7c7b430ac5a51e2bc237afb2a28b321ff2f2a4f12b9453f186.webp"
               }
             }
           ],
-          "nameEn": "Score 1",
-          "descriptionEn": "Score in 1 match in the Winter Wonderland League."
+          "nameEn": "6 Completions",
+          "descriptionEn": "Complete the Winter Wildcards Daily Play Objective 6 times."
+        },
+        {
+          "id": 13807,
+          "name": "完成 5 次",
+          "description": "完成冬季外卡每日参赛目标 5 次。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "75 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 75
+            },
+            {
+              "type": "EVO_UNLOCK",
+              "name": "Winter Wildcards Premium Badge",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
+            }
+          ],
+          "nameEn": "5 Completions",
+          "descriptionEn": "Complete the Winter Wildcards Daily Play Objective 5 times."
+        },
+        {
+          "id": 13808,
+          "name": "完成 4 次",
+          "description": "完成冬季外卡每日参赛目标 4 次。",
+          "awards": [
+            {
+              "type": "PLAYER_ITEM",
+              "name": "Joe Snowdon",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/ja/27-50594972.0a22fe7fe4c082f90ede43b59c797795dc9587dfcf317fd2851af17240646369.webp",
+              "playerItem": {
+                "name": "Joe Snowdon",
+                "eaId": 50594972,
+                "rating": 0,
+                "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-50594972.cb1c2beed1e972489d54dbc6a67147668ce223f33106c08d0631842289789afa.webp"
+              }
+            }
+          ],
+          "nameEn": "4 Completions",
+          "descriptionEn": "Complete the Winter Wildcards Daily Play Objective 4 times."
+        },
+        {
+          "id": 13809,
+          "name": "完成 3 次",
+          "description": "完成冬季外卡每日参赛目标 3 次。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "50 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 50
+            },
+            {
+              "type": "XP",
+              "name": "200 SP",
+              "count": 1,
+              "xp": 200
+            }
+          ],
+          "nameEn": "3 Completions",
+          "descriptionEn": "Complete the Winter Wildcards Daily Play Objective 3 times."
+        },
+        {
+          "id": 13810,
+          "name": "完成 2 次",
+          "description": "完成冬季外卡每日参赛目标 2 次。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "25 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 25
+            },
+            {
+              "type": "XP",
+              "name": "50 SP",
+              "count": 1,
+              "xp": 50
+            }
+          ],
+          "nameEn": "2 Completions",
+          "descriptionEn": "Complete the Winter Wildcards Daily Play Objective 2 times."
+        },
+        {
+          "id": 13811,
+          "name": "完成 1 次",
+          "description": "完成冬季外卡每日参赛目标 1 次。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "25 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 25
+            },
+            {
+              "type": "PLAYER_ITEM",
+              "name": "Victor Osimhen (Loan)",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/ja/27-117672805.ce38ae5bac0db6b456f16925b1ea3493bbc3c4f30e73d37d0e5de8f7592165bd.webp",
+              "playerItem": {
+                "name": "Victor Osimhen",
+                "eaId": 117672805,
+                "rating": 0,
+                "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-117672805.dc7176b5a5cb5d81900b592a15cb455605d939b5faff0c67105a79d33c0ebf4f.webp"
+              }
+            }
+          ],
+          "nameEn": "1 Completion",
+          "descriptionEn": "Complete the Winter Wildcards Daily Play Objective 1 time."
         }
       ],
-      "nameEn": "Winter Wonderland League Bonus Objective",
-      "descriptionEn": "Complete these Winter Wonderland League Bonus objectives to earn rewards. All rewards are untradeable."
+      "nameEn": "Winter Wildcards Daily Play Completionist",
+      "descriptionEn": "Complete the Winter Wildcards Daily Play Objective again and again to earn rewards! All rewards are untradeable."
     },
     {
       "id": 2755,
@@ -1137,7 +942,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "勇斗严寒。送出冷若冰霜的传球，轰出破冰劲射，坚守阵地征服风暴，赢取满满一雪橇的奖励。所有奖励都不可交易。",
       "startTime": "2026-12-18T18:00:00Z",
       "endTime": "2027-01-01T17:59:59Z",
@@ -1283,6 +1088,201 @@
       "descriptionEn": "Brave the elements. Thread icy passes, unleash shattering strikes, hold your ground to conquer the storm and earn a sleighful of rewards. All rewards are untradeable."
     },
     {
+      "id": 2752,
+      "slug": "284-winter-wonderland-league-objective",
+      "name": "冬季仙境联赛目标",
+      "category": {
+        "slug": "campaigns",
+        "name": "Campaigns"
+      },
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
+      "description": "完成这些冬季仙境联赛目标以获取奖励。所有奖励都不可交易。",
+      "startTime": "2026-12-18T18:00:00Z",
+      "endTime": "2026-12-25T17:59:59Z",
+      "tasksCount": 9,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "PLAYER_ITEM",
+          "name": "Pablo Aimar",
+          "count": 1,
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/ja/27-83897039.36a1cf2ba31be8ae8e0b255c3f0cbac0dd0805bd612113e73122395328bba0f6.webp",
+          "playerItem": {
+            "name": "Pablo Aimar",
+            "eaId": 83897039,
+            "rating": 0,
+            "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-83897039.2d092dfd188c1f98ba189d2817f398b1f7ac55c7b01c74c68e2d068800ae180e.webp"
+          }
+        },
+        {
+          "type": "EVENT_TOKEN",
+          "name": "250 PL Barclaysmen Tokens",
+          "count": 1,
+          "eventToken": 250
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13793,
+          "name": "在 14 场比赛中进球",
+          "description": "在 14 场冬季仙境联赛比赛中进球。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "4X 84+ Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "4x 84+ Gold Players Pack",
+                "description": "Contains 4 Gold Player Items, rated 84 or higher."
+              }
+            }
+          ],
+          "nameEn": "Score in 14",
+          "descriptionEn": "Score in 14 separate matches in the Winter Wonderland League."
+        },
+        {
+          "id": 13794,
+          "name": "在 12 场比赛中进球",
+          "description": "在 12 场冬季仙境联赛比赛中进球。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "4X 83+ Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "4x 83+ Gold Players Pack",
+                "description": "Contains 4 Gold Player Items, rated 83 or higher."
+              }
+            }
+          ],
+          "nameEn": "Score in 12",
+          "descriptionEn": "Score in 12 separate matches in the Winter Wonderland League."
+        },
+        {
+          "id": 13795,
+          "name": "赢 9 场",
+          "description": "在冬季仙境联赛中赢下 9 场比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "4X 82+ Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "4x 82+ Gold Players Pack",
+                "description": "Contains 4 Gold Player Items, rated 82 or higher."
+              }
+            }
+          ],
+          "nameEn": "Win 9",
+          "descriptionEn": "Win 9 separate matches in the Winter Wonderland League."
+        },
+        {
+          "id": 13796,
+          "name": "在 8 场比赛中进球",
+          "description": "在 8 场冬季仙境联赛比赛中进球。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "150 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 150
+            }
+          ],
+          "nameEn": "Score in 8",
+          "descriptionEn": "Score in 8 separate matches in the Winter Wonderland League."
+        },
+        {
+          "id": 13797,
+          "name": "赢 7 场",
+          "description": "在冬季仙境联赛中赢下 7 场比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "5X 82+ Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "5x 82+ Gold Players Pack",
+                "description": "Contains 5 Gold Player Items, rated 82 or higher."
+              }
+            }
+          ],
+          "nameEn": "Win 7",
+          "descriptionEn": "Win 7 separate matches in the Winter Wonderland League."
+        },
+        {
+          "id": 13798,
+          "name": "在 6 场比赛中进球",
+          "description": "在 6 场冬季仙境联赛比赛中进球。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "100 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 100
+            }
+          ],
+          "nameEn": "Score in 6",
+          "descriptionEn": "Score in 6 separate matches in the Winter Wonderland League."
+        },
+        {
+          "id": 13799,
+          "name": "赢 5 场",
+          "description": "在冬季仙境联赛中赢下 5 场比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "3X 82+ Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "3x 82+ Gold Players Pack",
+                "description": "Contains 3 Gold Player Items, rated 82 or higher."
+              }
+            }
+          ],
+          "nameEn": "Win 5",
+          "descriptionEn": "Win 5 separate matches in the Winter Wonderland League."
+        },
+        {
+          "id": 13800,
+          "name": "在 3 场比赛中进球",
+          "description": "在 3 场冬季仙境联赛比赛中进球。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "50 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 50
+            }
+          ],
+          "nameEn": "Score in 3",
+          "descriptionEn": "Score in 3 separate matches in the Winter Wonderland League."
+        },
+        {
+          "id": 13801,
+          "name": "入 1 球",
+          "description": "在 1 场冬季仙境联赛比赛中进球。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "5X 81+ Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "5x 81+ Gold Players Pack",
+                "description": "Contains 5 Gold Player Items, rated 81 or higher."
+              }
+            }
+          ],
+          "nameEn": "Score 1",
+          "descriptionEn": "Score in 1 match in the Winter Wonderland League."
+        }
+      ],
+      "nameEn": "Winter Wonderland League Objective",
+      "descriptionEn": "Complete these Winter Wonderland League objectives to earn rewards. All rewards are untradeable."
+    },
+    {
       "id": 2750,
       "slug": "229-weekly-objectives",
       "name": "每周目标",
@@ -1290,7 +1290,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "完成每周目标以获取赛季积分！",
       "startTime": "2026-12-17T18:00:00Z",
       "endTime": "2026-12-24T17:59:59Z",
@@ -1388,6 +1388,66 @@
       "descriptionEn": "Complete Weekly Objectives to earn SP!"
     },
     {
+      "id": 2749,
+      "slug": "222-daily-objectives",
+      "name": "每日目标",
+      "category": {
+        "slug": "seasonal",
+        "name": "Seasonal"
+      },
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
+      "description": "游玩并完成每 24 小时刷新一次的每日目标以获取赛季积分！",
+      "startTime": "2026-12-17T18:00:00Z",
+      "endTime": "2026-12-24T17:59:59Z",
+      "tasksCount": 2,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "XP",
+          "name": "10 SP",
+          "count": 1,
+          "xp": 10
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13776,
+          "name": "踢 1 场",
+          "description": "参加 1 场任意 FUT 游戏模式比赛。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "10 SP",
+              "count": 1,
+              "xp": 10
+            }
+          ],
+          "nameEn": "Play 1",
+          "descriptionEn": "Play 1 match in any FUT game mode."
+        },
+        {
+          "id": 13777,
+          "name": "成功破门",
+          "description": "在任意 FUT 游戏模式中攻入 2 球。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "10 SP",
+              "count": 1,
+              "xp": 10
+            }
+          ],
+          "nameEn": "Scoring Success",
+          "descriptionEn": "Score 2 goals in any FUT game mode."
+        }
+      ],
+      "nameEn": "Daily Objectives",
+      "descriptionEn": "Play, complete and earn SP from daily objective every 24 hours!"
+    },
+    {
       "id": 2748,
       "slug": "214-weekly-rush-points",
       "name": "每周 Rush 积分",
@@ -1395,7 +1455,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "与队友联手完成 Rush 奖励目标，获取 Rush 积分和组合包奖励！所有奖励都不可交易。",
       "startTime": "2026-12-17T18:00:00Z",
       "endTime": "2026-12-24T17:59:59Z",
@@ -1493,66 +1553,6 @@
       "descriptionEn": "Complete Rush Bonuses alongside your teammates to earn Rush Points and pack rewards! All rewards are untradeable."
     },
     {
-      "id": 2749,
-      "slug": "222-daily-objectives",
-      "name": "每日目标",
-      "category": {
-        "slug": "seasonal",
-        "name": "Seasonal"
-      },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
-      "description": "游玩并完成每 24 小时刷新一次的每日目标以获取赛季积分！",
-      "startTime": "2026-12-17T18:00:00Z",
-      "endTime": "2026-12-24T17:59:59Z",
-      "tasksCount": 2,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "XP",
-          "name": "10 SP",
-          "count": 1,
-          "xp": 10
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13776,
-          "name": "踢 1 场",
-          "description": "参加 1 场任意 FUT 游戏模式比赛。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "10 SP",
-              "count": 1,
-              "xp": 10
-            }
-          ],
-          "nameEn": "Play 1",
-          "descriptionEn": "Play 1 match in any FUT game mode."
-        },
-        {
-          "id": 13777,
-          "name": "成功破门",
-          "description": "在任意 FUT 游戏模式中攻入 2 球。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "10 SP",
-              "count": 1,
-              "xp": 10
-            }
-          ],
-          "nameEn": "Scoring Success",
-          "descriptionEn": "Score 2 goals in any FUT game mode."
-        }
-      ],
-      "nameEn": "Daily Objectives",
-      "descriptionEn": "Play, complete and earn SP from daily objective every 24 hours!"
-    },
-    {
       "id": 2747,
       "slug": "280-barclaysmen-underdogs",
       "name": "Barclaysmen 黑马",
@@ -1560,7 +1560,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "向该时代令人难忘的黑马征程致敬，获取专属奖励！所有奖励都不可交易。",
       "startTime": "2026-12-17T08:00:00Z",
       "endTime": "2027-01-14T07:59:59Z",
@@ -1683,7 +1683,7 @@
         "slug": "fc-pro",
         "name": "FC Pro"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "在 Twitch/EASPORTSFC 或 YouTube/EASPORTSFCPRO 上收看 FC Pro 公开赛直播，感受激情并获取观赛奖励！所有奖励都不可交易。",
       "startTime": "2026-12-12T18:00:00Z",
       "endTime": "2026-12-28T17:59:59Z",
@@ -1788,13 +1788,13 @@
         "slug": "fc-pro",
         "name": "FC Pro"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "在 FC Pro 公开赛杯 2 中展现您的技巧，完成该目标组并获取奖励。所有奖励都不可交易。",
       "startTime": "2026-12-11T18:00:00Z",
       "endTime": "2026-12-23T17:59:59Z",
       "tasksCount": 2,
       "isNew": false,
-      "isExpired": false,
+      "isExpired": true,
       "isPermanent": false,
       "isLocked": false,
       "awards": [
@@ -1848,7 +1848,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "重温曼联标志性的复兴，获取专属奖励！所有奖励均不可交易。",
       "startTime": "2026-12-10T18:00:00Z",
       "endTime": "2027-01-14T07:59:59Z",
@@ -1935,7 +1935,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "完成这些目标以获取奖励。所有奖励都不可交易。",
       "startTime": "2026-12-04T18:00:00Z",
       "endTime": "2027-01-14T07:59:59Z",
@@ -1989,7 +1989,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "完成这些目标以获取奖励。所有奖励都不可交易。",
       "startTime": "2026-12-03T18:00:00Z",
       "endTime": "2027-01-14T17:59:59Z",
@@ -2087,6 +2087,180 @@
       "descriptionEn": "Complete these objectives to earn rewards. All rewards are untradeable."
     },
     {
+      "id": 2725,
+      "slug": "246-welcome-to-premier-league-barclaysmen",
+      "name": "欢迎来到英超 Barclaysmen",
+      "category": {
+        "slug": "seasonal",
+        "name": "Seasonal"
+      },
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
+      "description": "欢迎来到英超 Barclaysmen！完成此目标以获取奖励。所有奖励都不可交易。",
+      "startTime": "2026-12-03T08:00:00Z",
+      "endTime": "2027-01-14T07:59:59Z",
+      "tasksCount": 3,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "PACK",
+          "name": "Premier League Starting Xi Pack",
+          "count": 1,
+          "pack": {
+            "name": "Premier League Starting XI Pack",
+            "description": "Contains 1 GK, 4 Defenders, 3 Midfielders and 3 Attackers, rated 75 or higher, all from the Premier League. All items untradeable."
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13679,
+          "name": "踢 5 场",
+          "description": "在任意 FUT 游戏模式中完成 5 场比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "82+ Premier League Gold Player Pack",
+              "count": 1,
+              "pack": {
+                "name": "82+ Premier League Gold Player Pack",
+                "description": "Contains 1 Premier League Gold Player Item, rated 82 or higher."
+              }
+            }
+          ],
+          "nameEn": "Play 5",
+          "descriptionEn": "Play 5 matches in any FUT game mode."
+        },
+        {
+          "id": 13680,
+          "name": "参加 3 场比赛",
+          "description": "参加 3 场任意 FUT 游戏模式比赛。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "Coin Boost",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004069.png"
+            }
+          ],
+          "nameEn": "Play 3",
+          "descriptionEn": "Play 3 matches in any FUT game mode."
+        },
+        {
+          "id": 13681,
+          "name": "进行 1 比赛",
+          "description": "在任意 FUT 游戏模式中进行 1 场比赛。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "Coin Boost",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004066.png"
+            }
+          ],
+          "nameEn": "Play 1",
+          "descriptionEn": "Play 1 match in any FUT game mode."
+        }
+      ],
+      "nameEn": "Welcome to Premier League Barclaysmen",
+      "descriptionEn": "Welcome to Premier League Barclaysmen! Complete this objective to earn rewards. All rewards are untradeable."
+    },
+    {
+      "id": 2726,
+      "slug": "264-london-blues",
+      "name": "伦敦蓝军",
+      "category": {
+        "slug": "seasonal",
+        "name": "Seasonal"
+      },
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
+      "description": "庆祝切尔西在时代之初的统治地位，获取专属奖励！所有奖励均不可交易。",
+      "startTime": "2026-12-03T08:00:00Z",
+      "endTime": "2027-01-14T07:59:59Z",
+      "tasksCount": 3,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "PLAYER_ITEM",
+          "name": "Frank Lampard (Loan)",
+          "count": 1,
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/ja/27-83891551.5fd152b751632df86a39c8d51de7825132a570b57bd87f3f094b701b7c1e7195.webp",
+          "playerItem": {
+            "name": "Frank Lampard",
+            "eaId": 83891551,
+            "rating": 0,
+            "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-83891551.1f841c8edc28b0f30f10b78a7fe67ac03dc62f196deb83decbe9ecc3c1ad9804.webp"
+          }
+        },
+        {
+          "type": "EVENT_TOKEN",
+          "name": "300 PL Barclaysmen Tokens",
+          "count": 1,
+          "eventToken": 300
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13682,
+          "name": "年度最佳球员",
+          "description": "在英超 Barclaysmen 实时赛事中使用英格兰球员以直塞球助攻至少 2 个进球。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "100 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 100
+            }
+          ],
+          "descriptionEn": "Assist at least 2 goals in the PL Barclaysmen Live Event with a through ball using a player from England.",
+          "nameEn": "POTY"
+        },
+        {
+          "id": 13683,
+          "name": "冠军",
+          "description": "在英超 Barclaysmen 实时赛事中完成 10 场比赛，首发 11 人中需包含至少 1 名切尔西男足球员。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "100 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 100
+            },
+            {
+              "type": "ITEM",
+              "name": "Badge",
+              "count": 1,
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/ut-placeholder.png"
+            }
+          ],
+          "nameEn": "Champions",
+          "descriptionEn": "Play 10 matches in the PL Barclaysmen Live Event with min. 1 Men’s Chelsea player in your starting 11."
+        },
+        {
+          "id": 13684,
+          "name": "金靴奖",
+          "description": "在英超 Barclaysmen 实时赛事中使用法国球员打进 5 球。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "100 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 100
+            }
+          ],
+          "nameEn": "Golden Boot",
+          "descriptionEn": "Score 5 goals in the PL Barclaysmen Live Event with a player from France."
+        }
+      ],
+      "nameEn": "London Blues",
+      "descriptionEn": "Celebrate Chelsea's dominance at the start of the era and earn exclusive rewards! All rewards are untradable."
+    },
+    {
       "id": 2727,
       "slug": "270-season-3-pl-barclaysmen-tiered-objective",
       "name": "第 3 赛季英超 Barclaysmen 层级目标",
@@ -2094,7 +2268,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "在英超 Barclaysmen 实时赛事中赚取积分。排名越高，在 1 月 14 日目标组结束时获得的奖励就越好！所有奖励均不可交易。",
       "startTime": "2026-12-03T08:00:00Z",
       "endTime": "2027-01-14T07:59:57Z",
@@ -2212,180 +2386,6 @@
       "descriptionEn": "Earn points in the PL Barclaysmen Live Event. The higher you rank, the better your reward will be when the Objective Group ends on January 14th! All rewards are untradable."
     },
     {
-      "id": 2725,
-      "slug": "246-welcome-to-premier-league-barclaysmen",
-      "name": "欢迎来到英超 Barclaysmen",
-      "category": {
-        "slug": "seasonal",
-        "name": "Seasonal"
-      },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
-      "description": "欢迎来到英超 Barclaysmen！完成此目标以获取奖励。所有奖励都不可交易。",
-      "startTime": "2026-12-03T08:00:00Z",
-      "endTime": "2027-01-14T07:59:59Z",
-      "tasksCount": 3,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "PACK",
-          "name": "Premier League Starting Xi Pack",
-          "count": 1,
-          "pack": {
-            "name": "Premier League Starting XI Pack",
-            "description": "Contains 1 GK, 4 Defenders, 3 Midfielders and 3 Attackers, rated 75 or higher, all from the Premier League. All items untradeable."
-          }
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13679,
-          "name": "踢 5 场",
-          "description": "在任意 FUT 游戏模式中完成 5 场比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "82+ Premier League Gold Player Pack",
-              "count": 1,
-              "pack": {
-                "name": "82+ Premier League Gold Player Pack",
-                "description": "Contains 1 Premier League Gold Player Item, rated 82 or higher."
-              }
-            }
-          ],
-          "nameEn": "Play 5",
-          "descriptionEn": "Play 5 matches in any FUT game mode."
-        },
-        {
-          "id": 13680,
-          "name": "参加 3 场比赛",
-          "description": "参加 3 场任意 FUT 游戏模式比赛。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "Coin Boost",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004069.png"
-            }
-          ],
-          "nameEn": "Play 3",
-          "descriptionEn": "Play 3 matches in any FUT game mode."
-        },
-        {
-          "id": 13681,
-          "name": "进行 1 比赛",
-          "description": "在任意 FUT 游戏模式中进行 1 场比赛。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "Coin Boost",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/5004066.png"
-            }
-          ],
-          "nameEn": "Play 1",
-          "descriptionEn": "Play 1 match in any FUT game mode."
-        }
-      ],
-      "nameEn": "Welcome to Premier League Barclaysmen",
-      "descriptionEn": "Welcome to Premier League Barclaysmen! Complete this objective to earn rewards. All rewards are untradeable."
-    },
-    {
-      "id": 2726,
-      "slug": "264-london-blues",
-      "name": "伦敦蓝军",
-      "category": {
-        "slug": "seasonal",
-        "name": "Seasonal"
-      },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
-      "description": "庆祝切尔西在时代之初的统治地位，获取专属奖励！所有奖励均不可交易。",
-      "startTime": "2026-12-03T08:00:00Z",
-      "endTime": "2027-01-14T07:59:59Z",
-      "tasksCount": 3,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "PLAYER_ITEM",
-          "name": "Frank Lampard (Loan)",
-          "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/ja/27-83891551.5fd152b751632df86a39c8d51de7825132a570b57bd87f3f094b701b7c1e7195.webp",
-          "playerItem": {
-            "name": "Frank Lampard",
-            "eaId": 83891551,
-            "rating": 0,
-            "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-83891551.1f841c8edc28b0f30f10b78a7fe67ac03dc62f196deb83decbe9ecc3c1ad9804.webp"
-          }
-        },
-        {
-          "type": "EVENT_TOKEN",
-          "name": "300 PL Barclaysmen Tokens",
-          "count": 1,
-          "eventToken": 300
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13682,
-          "name": "年度最佳球员",
-          "description": "在英超 Barclaysmen 实时赛事中使用英格兰球员以直塞球助攻至少 2 个进球。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "100 PL Barclaysmen Tokens",
-              "count": 1,
-              "eventToken": 100
-            }
-          ],
-          "descriptionEn": "Assist at least 2 goals in the PL Barclaysmen Live Event with a through ball using a player from England.",
-          "nameEn": "POTY"
-        },
-        {
-          "id": 13683,
-          "name": "冠军",
-          "description": "在英超 Barclaysmen 实时赛事中完成 10 场比赛，首发 11 人中需包含至少 1 名切尔西男足球员。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "100 PL Barclaysmen Tokens",
-              "count": 1,
-              "eventToken": 100
-            },
-            {
-              "type": "ITEM",
-              "name": "Badge",
-              "count": 1,
-              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/ut-placeholder.png"
-            }
-          ],
-          "nameEn": "Champions",
-          "descriptionEn": "Play 10 matches in the PL Barclaysmen Live Event with min. 1 Men’s Chelsea player in your starting 11."
-        },
-        {
-          "id": 13684,
-          "name": "金靴奖",
-          "description": "在英超 Barclaysmen 实时赛事中使用法国球员打进 5 球。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "100 PL Barclaysmen Tokens",
-              "count": 1,
-              "eventToken": 100
-            }
-          ],
-          "nameEn": "Golden Boot",
-          "descriptionEn": "Score 5 goals in the PL Barclaysmen Live Event with a player from France."
-        }
-      ],
-      "nameEn": "London Blues",
-      "descriptionEn": "Celebrate Chelsea's dominance at the start of the era and earn exclusive rewards! All rewards are untradable."
-    },
-    {
       "id": 2721,
       "slug": "244-premier-league-barclaysmen-era-home-kit",
       "name": "英格兰足球超级联赛 Barclaysmen 时代主场球衣",
@@ -2393,7 +2393,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "完成此目标以获取英格兰足球超级联赛 Barclaysmen 时代主场球衣！所有奖励都不可交易。",
       "startTime": "2026-12-01T18:00:00Z",
       "endTime": "2026-12-31T17:59:59Z",
@@ -2441,7 +2441,7 @@
         "slug": "fc-pro",
         "name": "FC Pro"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "通过完成目标收集 FC Pro 战队队徽和球衣。所有奖励都不可交易。",
       "startTime": "2026-11-23T18:00:00Z",
       "endTime": "2027-09-30T17:59:59Z",
@@ -2767,7 +2767,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "了解收藏馆的基本玩法！为藏集评级并完成藏集，达到 S 级，并在探索收藏馆各项内容的过程中逐步提升收藏馆等级。所有奖励均不可交易。",
       "startTime": "2026-09-25T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -2890,7 +2890,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "完成此目标并从下列阵容基础球员物品中选择 1 件获取：Miley（英超）、Moi Gómez（EA SPORTS 西甲）、Banzuzi（德甲）或 Danois（法甲）。所有奖励均不可交易。",
       "startTime": "2026-09-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -2934,7 +2934,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "完成以 AFC 里士满及其经理 Ted Lasso 为主题的挑战，获取专属奖励！所有奖励均不可交易。",
       "startTime": "2026-09-11T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3065,6 +3065,91 @@
       "descriptionEn": "Complete challenges celebrating manager Ted Lasso and AFC Richmond to earn exclusive rewards! All rewards are untradeable."
     },
     {
+      "id": 2576,
+      "slug": "43-rivals-milestone",
+      "name": "Rivals 里程碑",
+      "category": {
+        "slug": "milestones",
+        "name": "Milestones"
+      },
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
+      "description": "终极技术考验在 Division Rivals 中等待着您。与对手一决高下并夺取胜利。",
+      "startTime": "2026-08-17T17:00:00Z",
+      "endTime": "2031-10-01T16:59:59Z",
+      "tasksCount": 3,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "PACK",
+          "name": "2X 82+ Gold Players Pack",
+          "count": 1,
+          "pack": {
+            "name": "2x 82+ Gold Players Pack",
+            "description": "Contains 2 Gold Player Items, rated 82 or higher."
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13054,
+          "name": "踢 15 场",
+          "description": "参加 15 场 Rivals 比赛。",
+          "awards": [
+            {
+              "type": "COINS",
+              "name": "5,000 Coins",
+              "count": 1,
+              "coins": 5000
+            },
+            {
+              "type": "PACK",
+              "name": "75+ Gold Player Pack",
+              "count": 1,
+              "pack": {
+                "name": "75+ Gold Player Pack",
+                "description": "Contains 1 Gold Player Item, rated 75 or higher."
+              }
+            }
+          ],
+          "nameEn": "Play 15",
+          "descriptionEn": "Play 15 Rivals matches."
+        },
+        {
+          "id": 13055,
+          "name": "踢 10 场",
+          "description": "参加 10 场 Rivals 比赛。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "1 Of 2 78+ Gold Player Pick",
+              "count": 1
+            }
+          ],
+          "nameEn": "Play 10",
+          "descriptionEn": "Play 10 Rivals matches."
+        },
+        {
+          "id": 13056,
+          "name": "踢 5 场",
+          "description": "参加 5 场 Rivals 比赛。",
+          "awards": [
+            {
+              "type": "ITEM",
+              "name": "1 Of 2 77+ Gold Player Pick",
+              "count": 1
+            }
+          ],
+          "nameEn": "Play 5",
+          "descriptionEn": "Play 5 Rivals matches."
+        }
+      ],
+      "nameEn": "Rivals Milestone",
+      "descriptionEn": "The ultimate test of skill awaits in Division Rivals. Battle against the competition and emerge victorious."
+    },
+    {
       "id": 2575,
       "slug": "42-squad-battles-milestone",
       "name": "Squad Battles 里程碑",
@@ -3072,7 +3157,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "挑战已然开启。踏上 Squad Battles 赛场，一路过关斩将。",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3165,7 +3250,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "熟悉实时赛事比赛。",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3244,7 +3329,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "运筹帷幄，成为转会市场大师！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3334,7 +3419,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "游玩 Draft 模式，开辟辉煌之路！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3423,7 +3508,7 @@
         "slug": "foundations",
         "name": "Foundations"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "PVE 实时赛事提供了全新的玩法。参与角逐、获取奖励、一路升级、登上巅峰。所有奖励均不可交易。",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3567,7 +3652,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "与好友组队，开始合作模式之旅！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3662,7 +3747,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "组队并与其他玩家一同完成 Rush 奖励目标，力争在 Rush 中称王称霸！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3797,7 +3882,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "完成时刻挑战以获取星星，展现您的足球统治力！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3887,7 +3972,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "构建您自己的道路，成为阵容创建大师！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3970,7 +4055,7 @@
         "slug": "foundations",
         "name": "Foundations"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "完成所有基础目标组，证明您的价值以获取丰厚奖励。所有奖励都不可交易。",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4072,91 +4157,6 @@
       "descriptionEn": "Prove your worth by completing each of the Foundation Objectives groups to earn big rewards. All rewards are untradeable."
     },
     {
-      "id": 2576,
-      "slug": "43-rivals-milestone",
-      "name": "Rivals 里程碑",
-      "category": {
-        "slug": "milestones",
-        "name": "Milestones"
-      },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
-      "description": "终极技术考验在 Division Rivals 中等待着您。与对手一决高下并夺取胜利。",
-      "startTime": "2026-08-17T17:00:00Z",
-      "endTime": "2031-10-01T16:59:59Z",
-      "tasksCount": 3,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "PACK",
-          "name": "2X 82+ Gold Players Pack",
-          "count": 1,
-          "pack": {
-            "name": "2x 82+ Gold Players Pack",
-            "description": "Contains 2 Gold Player Items, rated 82 or higher."
-          }
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13054,
-          "name": "踢 15 场",
-          "description": "参加 15 场 Rivals 比赛。",
-          "awards": [
-            {
-              "type": "COINS",
-              "name": "5,000 Coins",
-              "count": 1,
-              "coins": 5000
-            },
-            {
-              "type": "PACK",
-              "name": "75+ Gold Player Pack",
-              "count": 1,
-              "pack": {
-                "name": "75+ Gold Player Pack",
-                "description": "Contains 1 Gold Player Item, rated 75 or higher."
-              }
-            }
-          ],
-          "nameEn": "Play 15",
-          "descriptionEn": "Play 15 Rivals matches."
-        },
-        {
-          "id": 13055,
-          "name": "踢 10 场",
-          "description": "参加 10 场 Rivals 比赛。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "1 Of 2 78+ Gold Player Pick",
-              "count": 1
-            }
-          ],
-          "nameEn": "Play 10",
-          "descriptionEn": "Play 10 Rivals matches."
-        },
-        {
-          "id": 13056,
-          "name": "踢 5 场",
-          "description": "参加 5 场 Rivals 比赛。",
-          "awards": [
-            {
-              "type": "ITEM",
-              "name": "1 Of 2 77+ Gold Player Pick",
-              "count": 1
-            }
-          ],
-          "nameEn": "Play 5",
-          "descriptionEn": "Play 5 Rivals matches."
-        }
-      ],
-      "nameEn": "Rivals Milestone",
-      "descriptionEn": "The ultimate test of skill awaits in Division Rivals. Battle against the competition and emerge victorious."
-    },
-    {
       "id": 2577,
       "slug": "44-champions-milestone",
       "name": "冠军赛里程碑",
@@ -4164,7 +4164,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "舞台已经搭好！向所有人证明您有实力成为黄金史上最佳！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4254,7 +4254,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "提升您的收藏馆评分，达到新等级并获取奖励，打造终极俱乐部展览！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4361,7 +4361,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "使用一手球员（通过组合包、目标和 SBC 获得）组建一支阵容并达成这些里程碑！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4451,7 +4451,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "积累进球和助攻，成为进球/助攻大师！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4622,7 +4622,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "构建您自己的道路，成为阵容创建大师！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4721,7 +4721,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "运筹帷幄，成为转会市场大师！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4880,7 +4880,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "参加实时赛事比赛，感受胜利喜悦！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4967,7 +4967,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "持续奋战一整年，证明自己是 Squad Battles 专家！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -5054,7 +5054,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "击败您的 Rivals 对手，证明自己才是史上最佳！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -5134,111 +5134,6 @@
       "descriptionEn": "Beat your Rivals to prove you are the G.O.A.T!"
     },
     {
-      "id": 2586,
-      "slug": "52-champions-mastery",
-      "name": "冠军赛大师",
-      "category": {
-        "slug": "mastery",
-        "name": "Mastery"
-      },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
-      "description": "舞台已经搭好！向所有人证明您有实力成为黄金史上最佳！",
-      "startTime": "2026-08-17T17:00:00Z",
-      "endTime": "2031-10-01T16:59:59Z",
-      "tasksCount": 3,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "COINS",
-          "name": "50,000 Coins",
-          "count": 1,
-          "coins": 50000
-        },
-        {
-          "type": "PACK",
-          "name": "86+ Gold Player Pack",
-          "count": 1,
-          "pack": {
-            "name": "86+ Gold Player Pack",
-            "description": "Contains 1 Gold Player Item, rated 86 or higher."
-          }
-        },
-        {
-          "type": "ITEM",
-          "name": "Stadium Trophy",
-          "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/10600056.png"
-        },
-        {
-          "type": "EVENT_TOKEN",
-          "name": "25 Champions Tokens",
-          "count": 1,
-          "eventToken": 25
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13092,
-          "name": "赢 100 场",
-          "description": "赢得 100 场冠军赛比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "Jumbo Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "Jumbo Gold Players Pack",
-                "description": "Includes 24 Gold Player Items, with 2 guaranteed to be rated 83 or higher."
-              }
-            }
-          ],
-          "nameEn": "Win 100",
-          "descriptionEn": "Win 100 Champions matches."
-        },
-        {
-          "id": 13093,
-          "name": "赢 50 场",
-          "description": "赢得 50 场冠军赛比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "Giant Gold Pack",
-              "count": 1,
-              "pack": {
-                "name": "Giant Gold Pack",
-                "description": "Contains 30 Gold Items, including at least 10 Player Items with 1 guaranteed to be 82+ and 4 guaranteed to be 75-82."
-              }
-            }
-          ],
-          "nameEn": "Win 50",
-          "descriptionEn": "Win 50 Champions matches."
-        },
-        {
-          "id": 13094,
-          "name": "赢 25 场",
-          "description": "赢得 25 场冠军赛比赛。",
-          "awards": [
-            {
-              "type": "PACK",
-              "name": "10X 78+ Gold Players Pack",
-              "count": 1,
-              "pack": {
-                "name": "10x 78+ Gold Players Pack",
-                "description": "Contains 10 Gold Player Items, rated 78 or higher."
-              }
-            }
-          ],
-          "nameEn": "Win 25",
-          "descriptionEn": "Win 25 Champions matches."
-        }
-      ],
-      "nameEn": "Champions Mastery",
-      "descriptionEn": "The stage is set! Show everyone you have what it takes to be the Golden G.O.A.T!"
-    },
-    {
       "id": 2564,
       "slug": "27-rising-through-the-ranks",
       "name": "扶摇直上",
@@ -5246,7 +5141,7 @@
         "slug": "foundations",
         "name": "Foundations"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "所有伟大的俱乐部无论在球场内外都需要精心打理。完成这些维护目标以获取奖励。所有奖励均不可交易。",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -5397,7 +5292,7 @@
         "slug": "foundations",
         "name": "Foundations"
       },
-      "_fetchedAt": "2026-12-23T16:12:41.076Z",
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
       "description": "完成这些阵容创建挑战以获取奖励并补强您的阵容。所有奖励均不可交易。",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -5494,6 +5389,111 @@
       ],
       "nameEn": "First Team Dreams",
       "descriptionEn": "Complete these Squad Building Challenges to earn rewards and improve your squad. All rewards are untradeable."
+    },
+    {
+      "id": 2586,
+      "slug": "52-champions-mastery",
+      "name": "冠军赛大师",
+      "category": {
+        "slug": "mastery",
+        "name": "Mastery"
+      },
+      "_fetchedAt": "2026-12-23T18:07:37.898Z",
+      "description": "舞台已经搭好！向所有人证明您有实力成为黄金史上最佳！",
+      "startTime": "2026-08-17T17:00:00Z",
+      "endTime": "2031-10-01T16:59:59Z",
+      "tasksCount": 3,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "COINS",
+          "name": "50,000 Coins",
+          "count": 1,
+          "coins": 50000
+        },
+        {
+          "type": "PACK",
+          "name": "86+ Gold Player Pack",
+          "count": 1,
+          "pack": {
+            "name": "86+ Gold Player Pack",
+            "description": "Contains 1 Gold Player Item, rated 86 or higher."
+          }
+        },
+        {
+          "type": "ITEM",
+          "name": "Stadium Trophy",
+          "count": 1,
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/2027/items/10600056.png"
+        },
+        {
+          "type": "EVENT_TOKEN",
+          "name": "25 Champions Tokens",
+          "count": 1,
+          "eventToken": 25
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13092,
+          "name": "赢 100 场",
+          "description": "赢得 100 场冠军赛比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "Jumbo Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "Jumbo Gold Players Pack",
+                "description": "Includes 24 Gold Player Items, with 2 guaranteed to be rated 83 or higher."
+              }
+            }
+          ],
+          "nameEn": "Win 100",
+          "descriptionEn": "Win 100 Champions matches."
+        },
+        {
+          "id": 13093,
+          "name": "赢 50 场",
+          "description": "赢得 50 场冠军赛比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "Giant Gold Pack",
+              "count": 1,
+              "pack": {
+                "name": "Giant Gold Pack",
+                "description": "Contains 30 Gold Items, including at least 10 Player Items with 1 guaranteed to be 82+ and 4 guaranteed to be 75-82."
+              }
+            }
+          ],
+          "nameEn": "Win 50",
+          "descriptionEn": "Win 50 Champions matches."
+        },
+        {
+          "id": 13094,
+          "name": "赢 25 场",
+          "description": "赢得 25 场冠军赛比赛。",
+          "awards": [
+            {
+              "type": "PACK",
+              "name": "10X 78+ Gold Players Pack",
+              "count": 1,
+              "pack": {
+                "name": "10x 78+ Gold Players Pack",
+                "description": "Contains 10 Gold Player Items, rated 78 or higher."
+              }
+            }
+          ],
+          "nameEn": "Win 25",
+          "descriptionEn": "Win 25 Champions matches."
+        }
+      ],
+      "nameEn": "Champions Mastery",
+      "descriptionEn": "The stage is set! Show everyone you have what it takes to be the Golden G.O.A.T!"
     }
   ]
 }

@@ -1,9 +1,905 @@
 {
   "ver": "27",
-  "totalCount": 45,
+  "totalCount": 46,
   "totalPages": 2,
-  "count": 45,
+  "count": 46,
   "sets": [
+    {
+      "id": 5558,
+      "game": "27",
+      "eaId": 325,
+      "slug": "27-325-antoine-griezmann",
+      "categoryEaId": 1,
+      "name": "Antoine Griezmann",
+      "description": "Earn a special Winter Wildcards Antoine Griezmann.",
+      "imagePath": "2027/sbcs/325.png",
+      "endTime": "2026-12-30T18:00:01.174581Z",
+      "createdAt": "2026-12-23T18:00:24.177770Z",
+      "isRepeatable": false,
+      "numberOfRepeats": 0,
+      "repeatRefreshInterval": 0,
+      "repeatabilityMode": "NON_REPEATABLE",
+      "challengesCount": 1,
+      "challengeEaIds": [
+        449
+      ],
+      "awardsIds": [
+        24896
+      ],
+      "url": "/sbc/players/27-325-antoine-griezmann/",
+      "poolId": null,
+      "metadata": null,
+      "relatedArticle": null,
+      "isNew": true,
+      "hasStreamlinedChallenges": true,
+      "scoreRequirement": 50000,
+      "cost": 40080,
+      "costPc": 44600,
+      "pool": null,
+      "awards": [
+        {
+          "id": 24896,
+          "game": "27",
+          "count": 1,
+          "isUntradeable": true,
+          "loanAmount": null,
+          "other": null,
+          "otherCode": null,
+          "coins": null,
+          "eventToken": null,
+          "eventTokenId": null,
+          "pack": null,
+          "packEaId": null,
+          "playerEaId": 117635277,
+          "evolutionName": null,
+          "evolutionEaId": null,
+          "evolutionSlug": null,
+          "pool": null,
+          "evolution": null,
+          "loanDays": null,
+          "player": {
+            "upgrade": null,
+            "chemistry": 0,
+            "metarank": null,
+            "ggRatingRoles": null,
+            "momentumPercentage": null,
+            "currentDbPrice": null,
+            "showIgsBlob": false,
+            "id": 173158,
+            "eaId": 117635277,
+            "overall": 88,
+            "commonName": "Antoine Griezmann",
+            "cardName": "Griezmann",
+            "rarityName": "Winter Wildcards Red",
+            "rarityEaId": 59,
+            "textColor": "ffdf92",
+            "overallColor": "ffdf92",
+            "lineColor": "961d25",
+            "url": "/players/194765-antoine-griezmann/27-117635277/",
+            "cardImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-117635277.de3ef563978adc6002f916034d17066347a37c566df982089b01b8d4b3bbfcf7.webp",
+            "isEvolutionPlayerItem": false,
+            "isProvisional": false,
+            "holographicType": null,
+            "standardItemEaId": null,
+            "gradingScore": 12450,
+            "hasCompleteFaceStats": true,
+            "slug": "27-117635277",
+            "basePlayerSlug": "194765-antoine-griezmann",
+            "game": "27",
+            "basePlayerEaId": 194765,
+            "firstName": "Antoine",
+            "lastName": "Griezmann",
+            "nickname": null,
+            "faceStatsV2": {
+              "facePace": 83,
+              "faceShooting": 88,
+              "facePassing": 88,
+              "faceDribbling": 90,
+              "faceDefending": 64,
+              "facePhysicality": 78,
+              "gkFaceDiving": 0,
+              "gkFaceHandling": 0,
+              "gkFaceKicking": 0,
+              "gkFaceReflexes": 0,
+              "gkFaceSpeed": 0,
+              "gkFacePositioning": 0
+            },
+            "gender": 1,
+            "uniqueClub": {
+              "id": 5053,
+              "eaId": 112606,
+              "game": "27",
+              "slug": "112606-orlando-city",
+              "name": "Orlando City",
+              "sisterClubEaId": null,
+              "siblingClubEaId": 116307,
+              "leagueEaId": 39,
+              "isWomen": false,
+              "hasOwnPage": true,
+              "isIconClub": false,
+              "imagePath": "2027/club/112606.ac103ad3766ca661a0141e8b2d347c7ed2dfdc4212165d4ded2de0ada261aabf.png",
+              "lightImagePath": "2027/club-light/112606.cf1b4a2e031dc952ba434bc048c147341bbb987731cb5d4ba98167ca63f1c87c.png",
+              "primaryColor": null,
+              "pastAndPresentHighlightedPlayerItemEaIds": null,
+              "competitionIds": [
+                48
+              ],
+              "fixtureIds": [
+                14978,
+                14727,
+                14857,
+                14738,
+                14613,
+                14869,
+                14746,
+                15004,
+                15007,
+                14754,
+                14839,
+                14884,
+                15013,
+                15017,
+                14634,
+                21298,
+                14899,
+                14904,
+                14651,
+                15036,
+                14916,
+                14664,
+                14793,
+                15051,
+                14680,
+                14811,
+                15067,
+                14942,
+                15076,
+                14825,
+                14700,
+                14965,
+                14711,
+                15096,
+                14591
+              ],
+              "attackRating": null,
+              "midfieldRating": null,
+              "defenseRating": null,
+              "overallRating": null,
+              "url": "/clubs/112606-orlando-city/",
+              "searchAliases": [
+                "Orlando City SC"
+              ],
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/club/112606.ac103ad3766ca661a0141e8b2d347c7ed2dfdc4212165d4ded2de0ada261aabf.png",
+              "lightImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/club-light/112606.cf1b4a2e031dc952ba434bc048c147341bbb987731cb5d4ba98167ca63f1c87c.png"
+            },
+            "uniqueClubEaId": 112606,
+            "uniqueClubSlug": "112606-orlando-city",
+            "club": {
+              "id": 5053,
+              "eaId": 112606,
+              "game": "27",
+              "slug": "112606-orlando-city",
+              "name": "Orlando City",
+              "sisterClubEaId": null,
+              "siblingClubEaId": 116307,
+              "leagueEaId": 39,
+              "isWomen": false,
+              "hasOwnPage": true,
+              "isIconClub": false,
+              "imagePath": "2027/club/112606.ac103ad3766ca661a0141e8b2d347c7ed2dfdc4212165d4ded2de0ada261aabf.png",
+              "lightImagePath": "2027/club-light/112606.cf1b4a2e031dc952ba434bc048c147341bbb987731cb5d4ba98167ca63f1c87c.png",
+              "primaryColor": null,
+              "pastAndPresentHighlightedPlayerItemEaIds": null,
+              "competitionIds": [
+                48
+              ],
+              "fixtureIds": [
+                14978,
+                14727,
+                14857,
+                14738,
+                14613,
+                14869,
+                14746,
+                15004,
+                15007,
+                14754,
+                14839,
+                14884,
+                15013,
+                15017,
+                14634,
+                21298,
+                14899,
+                14904,
+                14651,
+                15036,
+                14916,
+                14664,
+                14793,
+                15051,
+                14680,
+                14811,
+                15067,
+                14942,
+                15076,
+                14825,
+                14700,
+                14965,
+                14711,
+                15096,
+                14591
+              ],
+              "attackRating": null,
+              "midfieldRating": null,
+              "defenseRating": null,
+              "overallRating": null,
+              "url": "/clubs/112606-orlando-city/",
+              "searchAliases": [
+                "Orlando City SC"
+              ],
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/club/112606.ac103ad3766ca661a0141e8b2d347c7ed2dfdc4212165d4ded2de0ada261aabf.png",
+              "lightImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/club-light/112606.cf1b4a2e031dc952ba434bc048c147341bbb987731cb5d4ba98167ca63f1c87c.png"
+            },
+            "nation": {
+              "id": 1140,
+              "eaId": 18,
+              "slug": "france",
+              "name": "France",
+              "imagePath": "2027/nation/18.1913b72e6c1685cc8b67c4126ed88119ac29293b1fc11688ebfb464631a7a654.png",
+              "url": "/nations/france/",
+              "countryCode": "",
+              "searchAliases": [],
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/nation/18.1913b72e6c1685cc8b67c4126ed88119ac29293b1fc11688ebfb464631a7a654.png"
+            },
+            "league": {
+              "id": 366,
+              "eaId": 39,
+              "slug": "major-league-soccer",
+              "name": "Major League Soccer",
+              "imagePath": "2027/league/39.ea32ac1d4c5aeb379cec48a5132b135cd9c8767b603cd69fe3083092b4ef9eb3.png",
+              "imageLightPath": "2027/league-light/39.ea32ac1d4c5aeb379cec48a5132b135cd9c8767b603cd69fe3083092b4ef9eb3.png",
+              "nationEaId": 95,
+              "url": "/leagues/major-league-soccer/",
+              "searchAliases": [
+                "MLS"
+              ],
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/league/39.ea32ac1d4c5aeb379cec48a5132b135cd9c8767b603cd69fe3083092b4ef9eb3.png",
+              "imageLightUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/league-light/39.ea32ac1d4c5aeb379cec48a5132b135cd9c8767b603cd69fe3083092b4ef9eb3.png"
+            },
+            "imagePath": "2027/player-item/27-117635277.7f1a1da966475d314a5618febd2e314bb3ea6095a459ffc53c1de8f49023376a.webp",
+            "cardImagePath": "2027/futgg-player-item-card/27-117635277.de3ef563978adc6002f916034d17066347a37c566df982089b01b8d4b3bbfcf7.webp",
+            "simpleCardImagePath": "2027/player-item-simple-card/27-117635277.05c96ec60e4e5f67464c8b56ab1aa16eddd1efca69911fc8660b845b1f3bf355.webp",
+            "clubImagePath": "2027/club/112606.ac103ad3766ca661a0141e8b2d347c7ed2dfdc4212165d4ded2de0ada261aabf.png",
+            "clubLightImagePath": "2027/club-light/112606.cf1b4a2e031dc952ba434bc048c147341bbb987731cb5d4ba98167ca63f1c87c.png",
+            "playerScore": 0,
+            "leagueLightImagePath": "2027/league-light/39.ea32ac1d4c5aeb379cec48a5132b135cd9c8767b603cd69fe3083092b4ef9eb3.png",
+            "nationImagePath": "2027/nation/18.1913b72e6c1685cc8b67c4126ed88119ac29293b1fc11688ebfb464631a7a654.png",
+            "leagueImagePath": "2027/league/39.ea32ac1d4c5aeb379cec48a5132b135cd9c8767b603cd69fe3083092b4ef9eb3.png",
+            "socialImagePath": "2027/player-item-social-small/27-117635277.89b66eadb52deac556bfb02bb2e7262d60ca1cbe941cf7f583bf096bdecfcf1e.webp",
+            "rarityId": 793,
+            "raritySquadId": null,
+            "rarityGroupId": null,
+            "rarityGroupName": null,
+            "secondaryRarityGroupId": null,
+            "secondaryRarityGroupName": null,
+            "rarityImagePath": "2027/rarities-level-0-large/59.27ae49bae65d1f73bec3fd21b2f0153cc2d0605da68442985ec0a94aa0a74b35.png",
+            "animatedRarityImagePath": null,
+            "animatedRarityImagesPath": null,
+            "animatedRarityImagesFrameCount": null,
+            "animatedRarityImagesDelay": null,
+            "animatedRarityImagesFps": null,
+            "compactRarityImagePath": "2027/rarities-level-0-small/59.12b96a1b918481217d6ccf94973ffdda612a7c137615fe6c8e4a54abbd169869.png",
+            "isBrightColorScheme": false,
+            "isIcon": false,
+            "isHero": false,
+            "position": "CAM",
+            "positionId": 18,
+            "alternativePositionIds": [
+              14,
+              25
+            ],
+            "faceStats": [
+              {
+                "identifier": "face_pace",
+                "fullName": "Pace",
+                "defKey": "facePace",
+                "name": "PAC",
+                "rating": 83,
+                "upgrade": 0
+              },
+              {
+                "identifier": "face_shooting",
+                "fullName": "Shooting",
+                "defKey": "faceShooting",
+                "name": "SHO",
+                "rating": 88,
+                "upgrade": 0
+              },
+              {
+                "identifier": "face_passing",
+                "fullName": "Passing",
+                "defKey": "facePassing",
+                "name": "PAS",
+                "rating": 88,
+                "upgrade": 0
+              },
+              {
+                "identifier": "face_dribbling",
+                "fullName": "Dribbling",
+                "defKey": "faceDribbling",
+                "name": "DRI",
+                "rating": 90,
+                "upgrade": 0
+              },
+              {
+                "identifier": "face_defending",
+                "fullName": "Defending",
+                "defKey": "faceDefending",
+                "name": "DEF",
+                "rating": 64,
+                "upgrade": 0
+              },
+              {
+                "identifier": "face_physicality",
+                "fullName": "Physicality",
+                "defKey": "facePhysicality",
+                "name": "PHY",
+                "rating": 78,
+                "upgrade": 0
+              }
+            ],
+            "shadowColor": [],
+            "foot": "Left",
+            "weakFoot": 4,
+            "skillMoves": 4,
+            "defensiveWorkrate": null,
+            "attackingWorkrate": null,
+            "isDynamic": true,
+            "isSpecial": true,
+            "evolutionName": null,
+            "evolutionId": null,
+            "cosmeticEvolution": null,
+            "cosmetics": [],
+            "renderOnlyAsHtml": false,
+            "isSbc": true,
+            "isObjective": false,
+            "price": 40080,
+            "isMyEvolutionsPlayerItem": false,
+            "isGgClubPlayerItem": false,
+            "isFullChemistry": false,
+            "extraLeagueChemistry": 0,
+            "extraNationChemistry": 0,
+            "extraClubChemistry": 0,
+            "extraSquadLeagueChemistry": false,
+            "extraSquadNationChemistry": false,
+            "hasExtraChemistry": false,
+            "hasPrice": false,
+            "playStylePlusEaIds": [
+              16
+            ],
+            "rolesPlus": [],
+            "rolesPlusPlus": [
+              118,
+              119,
+              120,
+              121,
+              122,
+              131,
+              132,
+              133,
+              134,
+              141,
+              142,
+              143,
+              144
+            ],
+            "numberOfEvolutions": 0,
+            "pointCost": 0,
+            "coinCost": 0,
+            "playStyleEaIds": [
+              0,
+              34,
+              37,
+              5,
+              7,
+              38
+            ],
+            "height": 176,
+            "age": 35,
+            "birthDate": 19910321,
+            "attributeStrength": 74,
+            "accelerateType": "EXPLOSIVE",
+            "totalIgs": 2428,
+            "quality": "GOLD",
+            "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-117635277.7f1a1da966475d314a5618febd2e314bb3ea6095a459ffc53c1de8f49023376a.webp",
+            "rarityImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/rarities-level-0-large/59.27ae49bae65d1f73bec3fd21b2f0153cc2d0605da68442985ec0a94aa0a74b35.png",
+            "animatedRarityImageUrl": null,
+            "animatedRarityImagesUrl": null,
+            "compactRarityImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/rarities-level-0-small/59.12b96a1b918481217d6ccf94973ffdda612a7c137615fe6c8e4a54abbd169869.png",
+            "clubImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/club/112606.ac103ad3766ca661a0141e8b2d347c7ed2dfdc4212165d4ded2de0ada261aabf.png",
+            "clubLightImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/club-light/112606.cf1b4a2e031dc952ba434bc048c147341bbb987731cb5d4ba98167ca63f1c87c.png",
+            "nationImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/nation/18.1913b72e6c1685cc8b67c4126ed88119ac29293b1fc11688ebfb464631a7a654.png",
+            "leagueLightImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/league-light/39.ea32ac1d4c5aeb379cec48a5132b135cd9c8767b603cd69fe3083092b4ef9eb3.png",
+            "leagueImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/league/39.ea32ac1d4c5aeb379cec48a5132b135cd9c8767b603cd69fe3083092b4ef9eb3.png",
+            "simpleCardImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item-simple-card/27-117635277.05c96ec60e4e5f67464c8b56ab1aa16eddd1efca69911fc8660b845b1f3bf355.webp",
+            "socialImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=1200/2027/player-item-social-small/27-117635277.89b66eadb52deac556bfb02bb2e7262d60ca1cbe941cf7f583bf096bdecfcf1e.webp",
+            "isCurrentGame": true,
+            "createdAt": "2026-12-23T18:00:29.126736Z",
+            "dominantColor": "961d25",
+            "contentTypeId": 27,
+            "alternativePositions": [
+              "CM",
+              "ST"
+            ],
+            "totalIgsBoost": 0,
+            "evolutionIgsBoost": 0,
+            "metarankScore": null,
+            "loanDuration": null,
+            "ggr": null
+          }
+        }
+      ],
+      "challenges": [
+        {
+          "id": 14878,
+          "eaId": 449,
+          "game": "27",
+          "challengeType": "ONE_CLICK_CHALLENGE",
+          "scoreRequirement": 50000,
+          "eligibilityOperation": "AND",
+          "setEaId": 325,
+          "name": "Antoine Griezmann",
+          "description": "Earn a special Winter Wildcards Antoine Griezmann.",
+          "imagePath": "2027/sbcs/challenges/449.png",
+          "awardsIds": [],
+          "cheapestSolutionId": null,
+          "cheapestSolutionPrice": 40080,
+          "cheapestSolutionUrl": null,
+          "cheapestSolutionPcId": null,
+          "cheapestSolutionPricePc": 44600,
+          "cheapestSolutionPcUrl": null,
+          "requirementsText": [
+            "Rating: Min. 45"
+          ],
+          "requirements": [
+            {
+              "code": "player_overall_rating_min",
+              "scope": "min",
+              "count": null,
+              "values": [
+                45
+              ],
+              "ratingMax": null,
+              "entities": []
+            }
+          ],
+          "isStreamlined": true,
+          "awards": [],
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/challenges/449.png",
+          "playerUrl": null,
+          "hasPlayerAward": false
+        }
+      ],
+      "category": {
+        "id": 37,
+        "game": "27",
+        "eaId": 1,
+        "name": "Players",
+        "slug": "players",
+        "setCount": 0
+      },
+      "allAwards": [
+        {
+          "id": 24896,
+          "game": "27",
+          "count": 1,
+          "isUntradeable": true,
+          "loanAmount": null,
+          "other": null,
+          "otherCode": null,
+          "coins": null,
+          "eventToken": null,
+          "eventTokenId": null,
+          "pack": null,
+          "packEaId": null,
+          "playerEaId": 117635277,
+          "evolutionName": null,
+          "evolutionEaId": null,
+          "evolutionSlug": null,
+          "pool": null,
+          "evolution": null,
+          "loanDays": null,
+          "player": {
+            "upgrade": null,
+            "chemistry": 0,
+            "metarank": null,
+            "ggRatingRoles": null,
+            "momentumPercentage": null,
+            "currentDbPrice": null,
+            "showIgsBlob": false,
+            "id": 173158,
+            "eaId": 117635277,
+            "overall": 88,
+            "commonName": "Antoine Griezmann",
+            "cardName": "Griezmann",
+            "rarityName": "Winter Wildcards Red",
+            "rarityEaId": 59,
+            "textColor": "ffdf92",
+            "overallColor": "ffdf92",
+            "lineColor": "961d25",
+            "url": "/players/194765-antoine-griezmann/27-117635277/",
+            "cardImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-117635277.de3ef563978adc6002f916034d17066347a37c566df982089b01b8d4b3bbfcf7.webp",
+            "isEvolutionPlayerItem": false,
+            "isProvisional": false,
+            "holographicType": null,
+            "standardItemEaId": null,
+            "gradingScore": 12450,
+            "hasCompleteFaceStats": true,
+            "slug": "27-117635277",
+            "basePlayerSlug": "194765-antoine-griezmann",
+            "game": "27",
+            "basePlayerEaId": 194765,
+            "firstName": "Antoine",
+            "lastName": "Griezmann",
+            "nickname": null,
+            "faceStatsV2": {
+              "facePace": 83,
+              "faceShooting": 88,
+              "facePassing": 88,
+              "faceDribbling": 90,
+              "faceDefending": 64,
+              "facePhysicality": 78,
+              "gkFaceDiving": 0,
+              "gkFaceHandling": 0,
+              "gkFaceKicking": 0,
+              "gkFaceReflexes": 0,
+              "gkFaceSpeed": 0,
+              "gkFacePositioning": 0
+            },
+            "gender": 1,
+            "uniqueClub": {
+              "id": 5053,
+              "eaId": 112606,
+              "game": "27",
+              "slug": "112606-orlando-city",
+              "name": "Orlando City",
+              "sisterClubEaId": null,
+              "siblingClubEaId": 116307,
+              "leagueEaId": 39,
+              "isWomen": false,
+              "hasOwnPage": true,
+              "isIconClub": false,
+              "imagePath": "2027/club/112606.ac103ad3766ca661a0141e8b2d347c7ed2dfdc4212165d4ded2de0ada261aabf.png",
+              "lightImagePath": "2027/club-light/112606.cf1b4a2e031dc952ba434bc048c147341bbb987731cb5d4ba98167ca63f1c87c.png",
+              "primaryColor": null,
+              "pastAndPresentHighlightedPlayerItemEaIds": null,
+              "competitionIds": [
+                48
+              ],
+              "fixtureIds": [
+                14978,
+                14727,
+                14857,
+                14738,
+                14613,
+                14869,
+                14746,
+                15004,
+                15007,
+                14754,
+                14839,
+                14884,
+                15013,
+                15017,
+                14634,
+                21298,
+                14899,
+                14904,
+                14651,
+                15036,
+                14916,
+                14664,
+                14793,
+                15051,
+                14680,
+                14811,
+                15067,
+                14942,
+                15076,
+                14825,
+                14700,
+                14965,
+                14711,
+                15096,
+                14591
+              ],
+              "attackRating": null,
+              "midfieldRating": null,
+              "defenseRating": null,
+              "overallRating": null,
+              "url": "/clubs/112606-orlando-city/",
+              "searchAliases": [
+                "Orlando City SC"
+              ],
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/club/112606.ac103ad3766ca661a0141e8b2d347c7ed2dfdc4212165d4ded2de0ada261aabf.png",
+              "lightImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/club-light/112606.cf1b4a2e031dc952ba434bc048c147341bbb987731cb5d4ba98167ca63f1c87c.png"
+            },
+            "uniqueClubEaId": 112606,
+            "uniqueClubSlug": "112606-orlando-city",
+            "club": {
+              "id": 5053,
+              "eaId": 112606,
+              "game": "27",
+              "slug": "112606-orlando-city",
+              "name": "Orlando City",
+              "sisterClubEaId": null,
+              "siblingClubEaId": 116307,
+              "leagueEaId": 39,
+              "isWomen": false,
+              "hasOwnPage": true,
+              "isIconClub": false,
+              "imagePath": "2027/club/112606.ac103ad3766ca661a0141e8b2d347c7ed2dfdc4212165d4ded2de0ada261aabf.png",
+              "lightImagePath": "2027/club-light/112606.cf1b4a2e031dc952ba434bc048c147341bbb987731cb5d4ba98167ca63f1c87c.png",
+              "primaryColor": null,
+              "pastAndPresentHighlightedPlayerItemEaIds": null,
+              "competitionIds": [
+                48
+              ],
+              "fixtureIds": [
+                14978,
+                14727,
+                14857,
+                14738,
+                14613,
+                14869,
+                14746,
+                15004,
+                15007,
+                14754,
+                14839,
+                14884,
+                15013,
+                15017,
+                14634,
+                21298,
+                14899,
+                14904,
+                14651,
+                15036,
+                14916,
+                14664,
+                14793,
+                15051,
+                14680,
+                14811,
+                15067,
+                14942,
+                15076,
+                14825,
+                14700,
+                14965,
+                14711,
+                15096,
+                14591
+              ],
+              "attackRating": null,
+              "midfieldRating": null,
+              "defenseRating": null,
+              "overallRating": null,
+              "url": "/clubs/112606-orlando-city/",
+              "searchAliases": [
+                "Orlando City SC"
+              ],
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/club/112606.ac103ad3766ca661a0141e8b2d347c7ed2dfdc4212165d4ded2de0ada261aabf.png",
+              "lightImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/club-light/112606.cf1b4a2e031dc952ba434bc048c147341bbb987731cb5d4ba98167ca63f1c87c.png"
+            },
+            "nation": {
+              "id": 1140,
+              "eaId": 18,
+              "slug": "france",
+              "name": "France",
+              "imagePath": "2027/nation/18.1913b72e6c1685cc8b67c4126ed88119ac29293b1fc11688ebfb464631a7a654.png",
+              "url": "/nations/france/",
+              "countryCode": "",
+              "searchAliases": [],
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/nation/18.1913b72e6c1685cc8b67c4126ed88119ac29293b1fc11688ebfb464631a7a654.png"
+            },
+            "league": {
+              "id": 366,
+              "eaId": 39,
+              "slug": "major-league-soccer",
+              "name": "Major League Soccer",
+              "imagePath": "2027/league/39.ea32ac1d4c5aeb379cec48a5132b135cd9c8767b603cd69fe3083092b4ef9eb3.png",
+              "imageLightPath": "2027/league-light/39.ea32ac1d4c5aeb379cec48a5132b135cd9c8767b603cd69fe3083092b4ef9eb3.png",
+              "nationEaId": 95,
+              "url": "/leagues/major-league-soccer/",
+              "searchAliases": [
+                "MLS"
+              ],
+              "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/league/39.ea32ac1d4c5aeb379cec48a5132b135cd9c8767b603cd69fe3083092b4ef9eb3.png",
+              "imageLightUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/league-light/39.ea32ac1d4c5aeb379cec48a5132b135cd9c8767b603cd69fe3083092b4ef9eb3.png"
+            },
+            "imagePath": "2027/player-item/27-117635277.7f1a1da966475d314a5618febd2e314bb3ea6095a459ffc53c1de8f49023376a.webp",
+            "cardImagePath": "2027/futgg-player-item-card/27-117635277.de3ef563978adc6002f916034d17066347a37c566df982089b01b8d4b3bbfcf7.webp",
+            "simpleCardImagePath": "2027/player-item-simple-card/27-117635277.05c96ec60e4e5f67464c8b56ab1aa16eddd1efca69911fc8660b845b1f3bf355.webp",
+            "clubImagePath": "2027/club/112606.ac103ad3766ca661a0141e8b2d347c7ed2dfdc4212165d4ded2de0ada261aabf.png",
+            "clubLightImagePath": "2027/club-light/112606.cf1b4a2e031dc952ba434bc048c147341bbb987731cb5d4ba98167ca63f1c87c.png",
+            "playerScore": 0,
+            "leagueLightImagePath": "2027/league-light/39.ea32ac1d4c5aeb379cec48a5132b135cd9c8767b603cd69fe3083092b4ef9eb3.png",
+            "nationImagePath": "2027/nation/18.1913b72e6c1685cc8b67c4126ed88119ac29293b1fc11688ebfb464631a7a654.png",
+            "leagueImagePath": "2027/league/39.ea32ac1d4c5aeb379cec48a5132b135cd9c8767b603cd69fe3083092b4ef9eb3.png",
+            "socialImagePath": "2027/player-item-social-small/27-117635277.89b66eadb52deac556bfb02bb2e7262d60ca1cbe941cf7f583bf096bdecfcf1e.webp",
+            "rarityId": 793,
+            "raritySquadId": null,
+            "rarityGroupId": null,
+            "rarityGroupName": null,
+            "secondaryRarityGroupId": null,
+            "secondaryRarityGroupName": null,
+            "rarityImagePath": "2027/rarities-level-0-large/59.27ae49bae65d1f73bec3fd21b2f0153cc2d0605da68442985ec0a94aa0a74b35.png",
+            "animatedRarityImagePath": null,
+            "animatedRarityImagesPath": null,
+            "animatedRarityImagesFrameCount": null,
+            "animatedRarityImagesDelay": null,
+            "animatedRarityImagesFps": null,
+            "compactRarityImagePath": "2027/rarities-level-0-small/59.12b96a1b918481217d6ccf94973ffdda612a7c137615fe6c8e4a54abbd169869.png",
+            "isBrightColorScheme": false,
+            "isIcon": false,
+            "isHero": false,
+            "position": "CAM",
+            "positionId": 18,
+            "alternativePositionIds": [
+              14,
+              25
+            ],
+            "faceStats": [
+              {
+                "identifier": "face_pace",
+                "fullName": "Pace",
+                "defKey": "facePace",
+                "name": "PAC",
+                "rating": 83,
+                "upgrade": 0
+              },
+              {
+                "identifier": "face_shooting",
+                "fullName": "Shooting",
+                "defKey": "faceShooting",
+                "name": "SHO",
+                "rating": 88,
+                "upgrade": 0
+              },
+              {
+                "identifier": "face_passing",
+                "fullName": "Passing",
+                "defKey": "facePassing",
+                "name": "PAS",
+                "rating": 88,
+                "upgrade": 0
+              },
+              {
+                "identifier": "face_dribbling",
+                "fullName": "Dribbling",
+                "defKey": "faceDribbling",
+                "name": "DRI",
+                "rating": 90,
+                "upgrade": 0
+              },
+              {
+                "identifier": "face_defending",
+                "fullName": "Defending",
+                "defKey": "faceDefending",
+                "name": "DEF",
+                "rating": 64,
+                "upgrade": 0
+              },
+              {
+                "identifier": "face_physicality",
+                "fullName": "Physicality",
+                "defKey": "facePhysicality",
+                "name": "PHY",
+                "rating": 78,
+                "upgrade": 0
+              }
+            ],
+            "shadowColor": [],
+            "foot": "Left",
+            "weakFoot": 4,
+            "skillMoves": 4,
+            "defensiveWorkrate": null,
+            "attackingWorkrate": null,
+            "isDynamic": true,
+            "isSpecial": true,
+            "evolutionName": null,
+            "evolutionId": null,
+            "cosmeticEvolution": null,
+            "cosmetics": [],
+            "renderOnlyAsHtml": false,
+            "isSbc": true,
+            "isObjective": false,
+            "price": 40080,
+            "isMyEvolutionsPlayerItem": false,
+            "isGgClubPlayerItem": false,
+            "isFullChemistry": false,
+            "extraLeagueChemistry": 0,
+            "extraNationChemistry": 0,
+            "extraClubChemistry": 0,
+            "extraSquadLeagueChemistry": false,
+            "extraSquadNationChemistry": false,
+            "hasExtraChemistry": false,
+            "hasPrice": false,
+            "playStylePlusEaIds": [
+              16
+            ],
+            "rolesPlus": [],
+            "rolesPlusPlus": [
+              118,
+              119,
+              120,
+              121,
+              122,
+              131,
+              132,
+              133,
+              134,
+              141,
+              142,
+              143,
+              144
+            ],
+            "numberOfEvolutions": 0,
+            "pointCost": 0,
+            "coinCost": 0,
+            "playStyleEaIds": [
+              0,
+              34,
+              37,
+              5,
+              7,
+              38
+            ],
+            "height": 176,
+            "age": 35,
+            "birthDate": 19910321,
+            "attributeStrength": 74,
+            "accelerateType": "EXPLOSIVE",
+            "totalIgs": 2428,
+            "quality": "GOLD",
+            "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item/27-117635277.7f1a1da966475d314a5618febd2e314bb3ea6095a459ffc53c1de8f49023376a.webp",
+            "rarityImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/rarities-level-0-large/59.27ae49bae65d1f73bec3fd21b2f0153cc2d0605da68442985ec0a94aa0a74b35.png",
+            "animatedRarityImageUrl": null,
+            "animatedRarityImagesUrl": null,
+            "compactRarityImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/rarities-level-0-small/59.12b96a1b918481217d6ccf94973ffdda612a7c137615fe6c8e4a54abbd169869.png",
+            "clubImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/club/112606.ac103ad3766ca661a0141e8b2d347c7ed2dfdc4212165d4ded2de0ada261aabf.png",
+            "clubLightImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/club-light/112606.cf1b4a2e031dc952ba434bc048c147341bbb987731cb5d4ba98167ca63f1c87c.png",
+            "nationImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/nation/18.1913b72e6c1685cc8b67c4126ed88119ac29293b1fc11688ebfb464631a7a654.png",
+            "leagueLightImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/league-light/39.ea32ac1d4c5aeb379cec48a5132b135cd9c8767b603cd69fe3083092b4ef9eb3.png",
+            "leagueImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2027/league/39.ea32ac1d4c5aeb379cec48a5132b135cd9c8767b603cd69fe3083092b4ef9eb3.png",
+            "simpleCardImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/player-item-simple-card/27-117635277.05c96ec60e4e5f67464c8b56ab1aa16eddd1efca69911fc8660b845b1f3bf355.webp",
+            "socialImageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=1200/2027/player-item-social-small/27-117635277.89b66eadb52deac556bfb02bb2e7262d60ca1cbe941cf7f583bf096bdecfcf1e.webp",
+            "isCurrentGame": true,
+            "createdAt": "2026-12-23T18:00:29.126736Z",
+            "dominantColor": "961d25",
+            "contentTypeId": 27,
+            "alternativePositions": [
+              "CM",
+              "ST"
+            ],
+            "totalIgsBoost": 0,
+            "evolutionIgsBoost": 0,
+            "metarankScore": null,
+            "loanDuration": null,
+            "ggr": null
+          }
+        }
+      ],
+      "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-117635277.de3ef563978adc6002f916034d17066347a37c566df982089b01b8d4b3bbfcf7.webp",
+      "playerUrl": "/players/194765-antoine-griezmann/27-117635277/",
+      "hasPlayerAward": true,
+      "expiresIn": "6 days",
+      "isExpired": false,
+      "repeatRefreshIntervalText": null
+    },
     {
       "id": 5557,
       "game": "27",
@@ -13,7 +909,7 @@
       "name": "David de Gea",
       "description": "Earn a special Star Performer David de Gea, celebrating his amazing performance and shootout saves against Napoli.",
       "imagePath": "2027/sbcs/339.png",
-      "endTime": "2026-12-29T18:00:01.299013Z",
+      "endTime": "2026-12-29T18:00:12.219129Z",
       "createdAt": "2026-12-22T18:00:33.041377Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -30,11 +926,11 @@
       "poolId": null,
       "metadata": null,
       "relatedArticle": null,
-      "isNew": true,
+      "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 20000,
-      "cost": 16920,
-      "costPc": 17640,
+      "cost": 16200,
+      "costPc": 17990,
       "pool": null,
       "awards": [
         {
@@ -371,7 +1267,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 16920,
+            "price": 16200,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -444,10 +1340,10 @@
           "imagePath": "2027/sbcs/challenges/480.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 16920,
+          "cheapestSolutionPrice": 16200,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 17640,
+          "cheapestSolutionPricePc": 17990,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -814,7 +1710,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 16920,
+            "price": 16200,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -876,7 +1772,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-67301944.00e85ee7c3ba78d19c4dd02bc7f56bf30541c71ee91f1a7debcba9ed895d2d75.webp",
       "playerUrl": "/players/193080-de-gea/27-67301944/",
       "hasPlayerAward": true,
-      "expiresIn": "6 days",
+      "expiresIn": "5 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -889,7 +1785,7 @@
       "name": "Denzel Dumfries",
       "description": "Earn a special Winter Wildcards Denzel Dumfries.",
       "imagePath": "2027/sbcs/324.png",
-      "endTime": "2026-12-29T18:00:01.282474Z",
+      "endTime": "2026-12-29T18:00:01.158690Z",
       "createdAt": "2026-12-22T18:00:24.528716Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -906,11 +1802,11 @@
       "poolId": null,
       "metadata": null,
       "relatedArticle": null,
-      "isNew": true,
+      "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 67500,
-      "cost": 56690,
-      "costPc": 58980,
+      "cost": 53900,
+      "costPc": 60000,
       "pool": null,
       "awards": [
         {
@@ -1270,7 +2166,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 56690,
+            "price": 53900,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -1360,10 +2256,10 @@
           "imagePath": "2027/sbcs/challenges/448.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 56690,
+          "cheapestSolutionPrice": 53900,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 58980,
+          "cheapestSolutionPricePc": 60000,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -1753,7 +2649,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 56690,
+            "price": 53900,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -1832,7 +2728,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50564744.fc17bd77d42b5056fe8e46f05fb95f7696314ed540f1a409cf78cf3aa2922a66.webp",
       "playerUrl": "/players/233096-denzel-dumfries/27-50564744/",
       "hasPlayerAward": true,
-      "expiresIn": "6 days",
+      "expiresIn": "5 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -1845,7 +2741,7 @@
       "name": "3x 84+ Upgrade",
       "description": "Earn a pack containing 3 Gold Player Items, rated 84 or higher.",
       "imagePath": "2027/sbcs/319.png",
-      "endTime": "2026-12-29T18:00:00.678735Z",
+      "endTime": "2026-12-29T18:00:00.913144Z",
       "createdAt": "2026-12-22T18:00:20.581235Z",
       "isRepeatable": true,
       "numberOfRepeats": 2,
@@ -1862,11 +2758,11 @@
       "poolId": null,
       "metadata": null,
       "relatedArticle": null,
-      "isNew": true,
+      "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 6000,
-      "cost": 5280,
-      "costPc": 5490,
+      "cost": 5010,
+      "costPc": 5570,
       "pool": null,
       "awards": [
         {
@@ -1906,10 +2802,10 @@
           "imagePath": "2027/sbcs/challenges/443.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 5280,
+          "cheapestSolutionPrice": 5010,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 5490,
+          "cheapestSolutionPricePc": 5570,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -1968,7 +2864,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/319.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "6 days",
+      "expiresIn": "5 days",
       "isExpired": false,
       "repeatRefreshIntervalText": "1 day"
     },
@@ -1981,7 +2877,7 @@
       "name": "Thunderstruck Upgrade",
       "description": "Earn a pack containing 1 Thunderstruck Player Item (not including Icons).",
       "imagePath": "2027/sbcs/317.png",
-      "endTime": "2027-01-06T18:00:00.562727Z",
+      "endTime": "2027-01-06T18:00:00.903880Z",
       "createdAt": "2026-12-22T18:00:14.628302Z",
       "isRepeatable": true,
       "numberOfRepeats": 2,
@@ -1998,11 +2894,11 @@
       "poolId": 390,
       "metadata": null,
       "relatedArticle": null,
-      "isNew": true,
+      "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 35000,
-      "cost": 29580,
-      "costPc": 30780,
+      "cost": 28140,
+      "costPc": 31300,
       "pool": {
         "id": 390,
         "name": "Thunderstruck Upgrade Pool",
@@ -2051,10 +2947,10 @@
           "imagePath": "2027/sbcs/challenges/440.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 29580,
+          "cheapestSolutionPrice": 28140,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 30780,
+          "cheapestSolutionPricePc": 31300,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -2113,7 +3009,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/317.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "14 days",
+      "expiresIn": "13 days",
       "isExpired": false,
       "repeatRefreshIntervalText": "3 days",
       "pickMeta": {
@@ -2131,7 +3027,7 @@
       "name": "Luka Modrić",
       "description": "Earn a special Winter Wildcards Luka Modrić.",
       "imagePath": "2027/sbcs/318.png",
-      "endTime": "2026-12-28T18:00:01.265298Z",
+      "endTime": "2026-12-28T18:00:01.147942Z",
       "createdAt": "2026-12-21T18:00:31.736875Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -2151,8 +3047,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 75000,
-      "cost": 63020,
-      "costPc": 65550,
+      "cost": 59870,
+      "costPc": 66650,
       "pool": null,
       "awards": [
         {
@@ -2516,7 +3412,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 63020,
+            "price": 59870,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -2616,10 +3512,10 @@
           "imagePath": "2027/sbcs/challenges/441.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 63020,
+          "cheapestSolutionPrice": 59870,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 65550,
+          "cheapestSolutionPricePc": 66650,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -3013,7 +3909,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 63020,
+            "price": 59870,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -3102,7 +3998,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-117617515.dace5f7dd78ad57aacd92a692a376a165195c109dccc9a6831160399444040f8.webp",
       "playerUrl": "/players/177003-luka-modric/27-117617515/",
       "hasPlayerAward": true,
-      "expiresIn": "5 days",
+      "expiresIn": "4 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -3115,7 +4011,7 @@
       "name": "3x 80+ Upgrade",
       "description": "Earn a pack containing 3 Gold Player Items, rated 80 or higher.",
       "imagePath": "2027/sbcs/321.png",
-      "endTime": "2026-12-28T18:00:00.859740Z",
+      "endTime": "2026-12-28T18:00:00.666965Z",
       "createdAt": "2026-12-21T18:00:27.043485Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -3249,7 +4145,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/321.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "5 days",
+      "expiresIn": "4 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -3262,7 +4158,7 @@
       "name": "Winter Wildcards Challenge 2",
       "description": "Complete this challenge to earn a reward.",
       "imagePath": "2027/sbcs/304.png",
-      "endTime": "2026-12-24T18:00:00.220642Z",
+      "endTime": "2026-12-24T18:00:00.749518Z",
       "createdAt": "2026-12-21T18:00:21.765448Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -3283,7 +4179,7 @@
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
       "cost": 2300,
-      "costPc": 2250,
+      "costPc": 2200,
       "pool": null,
       "awards": [
         {
@@ -3322,12 +4218,12 @@
           "description": "Complete this challenge to earn a reward.",
           "imagePath": "2027/sbcs/challenges/424.png",
           "awardsIds": [],
-          "cheapestSolutionId": 7110796,
+          "cheapestSolutionId": 7111116,
           "cheapestSolutionPrice": 2300,
-          "cheapestSolutionUrl": "/27/squad-builder/b6b24303-a7f2-4ddd-8cdc-65e7c4e3b488/",
-          "cheapestSolutionPcId": 7110848,
-          "cheapestSolutionPricePc": 2250,
-          "cheapestSolutionPcUrl": "/27/squad-builder/3d7c6b5c-16ae-40fd-8c42-510462cd5e89/",
+          "cheapestSolutionUrl": "/27/squad-builder/bf7551d1-f940-467c-af24-827a25292075/",
+          "cheapestSolutionPcId": 7111106,
+          "cheapestSolutionPricePc": 2200,
+          "cheapestSolutionPcUrl": "/27/squad-builder/3d2327cc-d767-4b5f-8c25-91c8fba1a341/",
           "requirementsText": [
             "Same league: Max. 3 players",
             "Same nation: Min. 5 players",
@@ -3429,7 +4325,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/304.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "1 day",
+      "expiresIn": "24 hours",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -3442,7 +4338,7 @@
       "name": "Geovany Quenda",
       "description": "Earn a special Winter Wildcards Geovany Quenda.",
       "imagePath": "2027/sbcs/316.png",
-      "endTime": "2026-12-27T18:00:01.250257Z",
+      "endTime": "2026-12-27T18:00:01.130596Z",
       "createdAt": "2026-12-20T18:00:35.334749Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -3462,8 +4358,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 40000,
-      "cost": 33810,
-      "costPc": 35190,
+      "cost": 32190,
+      "costPc": 35800,
       "pool": null,
       "awards": [
         {
@@ -3808,7 +4704,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 33810,
+            "price": 32190,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -3910,10 +4806,10 @@
           "imagePath": "2027/sbcs/challenges/439.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 33810,
+          "cheapestSolutionPrice": 32190,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 35190,
+          "cheapestSolutionPricePc": 35800,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -4288,7 +5184,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 33810,
+            "price": 32190,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -4379,7 +5275,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50610692.c77d7e096ef34fd2ea405c02a5e80481b4acff194dfb6d1bc8a6c22565121c7b.webp",
       "playerUrl": "/players/279044-geovany-tcherno-quenda-geovany-quenda/27-50610692/",
       "hasPlayerAward": true,
-      "expiresIn": "4 days",
+      "expiresIn": "3 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -4392,7 +5288,7 @@
       "name": "Marek Hamšík",
       "description": "Earn a special Winter Wildcards Hero Marek Hamšík.",
       "imagePath": "2027/sbcs/306.png",
-      "endTime": "2027-01-03T18:00:01.210773Z",
+      "endTime": "2027-01-03T18:00:01.070879Z",
       "createdAt": "2026-12-20T18:00:26.191954Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -4413,8 +5309,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 150000,
-      "cost": 126270,
-      "costPc": 131300,
+      "cost": 119990,
+      "costPc": 133430,
       "pool": null,
       "awards": [
         {
@@ -4638,7 +5534,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 126270,
+            "price": 119990,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": true,
@@ -4729,10 +5625,10 @@
             24886
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 84030,
+          "cheapestSolutionPrice": 79910,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 87380,
+          "cheapestSolutionPricePc": 88830,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -4793,10 +5689,10 @@
             24887
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 42240,
+          "cheapestSolutionPrice": 40080,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 43920,
+          "cheapestSolutionPricePc": 44600,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -5073,7 +5969,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 126270,
+            "price": 119990,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": true,
@@ -5195,7 +6091,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-84057957.edc0260489013a9dbe25af80ef8bf8701b5ddb7cbafe1aed6d00f2f72676af44.webp",
       "playerUrl": "/players/171877-marek-hamsik/27-84057957/",
       "hasPlayerAward": true,
-      "expiresIn": "11 days",
+      "expiresIn": "10 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -5208,7 +6104,7 @@
       "name": "1 of 3 Base Icon Player Pick",
       "description": "Earn 1 of 3 Base Icon Player Item.",
       "imagePath": "2027/sbcs/284.png",
-      "endTime": "2027-01-13T18:00:00.349857Z",
+      "endTime": "2027-01-13T18:00:00.806061Z",
       "createdAt": "2026-12-20T18:00:19.660601Z",
       "isRepeatable": true,
       "numberOfRepeats": 2,
@@ -5231,8 +6127,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 480000,
-      "cost": 402760,
-      "costPc": 418920,
+      "cost": 382600,
+      "costPc": 426000,
       "pool": {
         "id": 389,
         "name": "1 of 3 Base Icon Player Pick Pool",
@@ -5283,10 +6179,10 @@
             24881
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 100690,
+          "cheapestSolutionPrice": 95650,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 104730,
+          "cheapestSolutionPricePc": 106500,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -5347,10 +6243,10 @@
             24882
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 100690,
+          "cheapestSolutionPrice": 95650,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 104730,
+          "cheapestSolutionPricePc": 106500,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -5411,10 +6307,10 @@
             24883
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 100690,
+          "cheapestSolutionPrice": 95650,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 104730,
+          "cheapestSolutionPricePc": 106500,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -5475,10 +6371,10 @@
             24884
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 100690,
+          "cheapestSolutionPrice": 95650,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 104730,
+          "cheapestSolutionPricePc": 106500,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -5648,7 +6544,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/284.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "21 days",
+      "expiresIn": "20 days",
       "isExpired": false,
       "repeatRefreshIntervalText": "3 days",
       "choicePlayers": [
@@ -6247,15 +7143,6 @@
           "position": "CAM"
         },
         {
-          "eaId": 275276,
-          "baseEaId": 275276,
-          "overall": 92,
-          "name": "Birgit Prinz",
-          "rarity": "Base Icon",
-          "rarityCls": "icon",
-          "position": "ST"
-        },
-        {
           "eaId": 5479,
           "baseEaId": 5479,
           "overall": 90,
@@ -6263,6 +7150,15 @@
           "rarity": "Base Icon",
           "rarityCls": "icon",
           "position": "GK"
+        },
+        {
+          "eaId": 275276,
+          "baseEaId": 275276,
+          "overall": 92,
+          "name": "Birgit Prinz",
+          "rarity": "Base Icon",
+          "rarityCls": "icon",
+          "position": "ST"
         },
         {
           "eaId": 45674,
@@ -6580,15 +7476,6 @@
           "position": "ST"
         },
         {
-          "eaId": 77676,
-          "baseEaId": 77676,
-          "overall": 89,
-          "name": "Steffi Jones",
-          "rarity": "Base Icon",
-          "rarityCls": "icon",
-          "position": "CB"
-        },
-        {
           "eaId": 227324,
           "baseEaId": 227324,
           "overall": 90,
@@ -6596,6 +7483,15 @@
           "rarity": "Base Icon",
           "rarityCls": "icon",
           "position": "CM"
+        },
+        {
+          "eaId": 77676,
+          "baseEaId": 77676,
+          "overall": 89,
+          "name": "Steffi Jones",
+          "rarity": "Base Icon",
+          "rarityCls": "icon",
+          "position": "CB"
         },
         {
           "eaId": 13743,
@@ -6778,15 +7674,6 @@
           "position": "CM"
         },
         {
-          "eaId": 1620,
-          "baseEaId": 1620,
-          "overall": 88,
-          "name": "Emmanuel Petit",
-          "rarity": "Base Icon",
-          "rarityCls": "icon",
-          "position": "CDM"
-        },
-        {
           "eaId": 242510,
           "baseEaId": 242510,
           "overall": 88,
@@ -6794,6 +7681,15 @@
           "rarity": "Base Icon",
           "rarityCls": "icon",
           "position": "ST"
+        },
+        {
+          "eaId": 1620,
+          "baseEaId": 1620,
+          "overall": 88,
+          "name": "Emmanuel Petit",
+          "rarity": "Base Icon",
+          "rarityCls": "icon",
+          "position": "CDM"
         },
         {
           "eaId": 82094,
@@ -6904,7 +7800,7 @@
       "name": "Bremer",
       "description": "Earn a special Winter Wildcards Bremer.",
       "imagePath": "2027/sbcs/311.png",
-      "endTime": "2027-01-02T18:00:01.241085Z",
+      "endTime": "2027-01-02T18:00:01.112910Z",
       "createdAt": "2026-12-19T18:00:27.690975Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -6925,8 +7821,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 180000,
-      "cost": 151360,
-      "costPc": 157380,
+      "cost": 143620,
+      "costPc": 159900,
       "pool": null,
       "awards": [
         {
@@ -7281,7 +8177,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 151360,
+            "price": 143620,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -7361,10 +8257,10 @@
             24878
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 75680,
+          "cheapestSolutionPrice": 71810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 78690,
+          "cheapestSolutionPricePc": 79950,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -7425,10 +8321,10 @@
             24879
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 75680,
+          "cheapestSolutionPrice": 71810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 78690,
+          "cheapestSolutionPricePc": 79950,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -7836,7 +8732,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 151360,
+            "price": 143620,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -7947,7 +8843,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50571228.321e108fb1c3649c7c80016572854e3fc4e8cecd7a0202c19c61e3243c69662d.webp",
       "playerUrl": "/players/239580-bremer/27-50571228/",
       "hasPlayerAward": true,
-      "expiresIn": "10 days",
+      "expiresIn": "9 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -7960,7 +8856,7 @@
       "name": "Adama Traoré",
       "description": "Earn a special Winter Wildcards Adama Traoré.",
       "imagePath": "2027/sbcs/297.png",
-      "endTime": "2026-12-26T18:00:01.186724Z",
+      "endTime": "2026-12-26T18:00:01.052523Z",
       "createdAt": "2026-12-19T18:00:17.710883Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -7980,8 +8876,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 70000,
-      "cost": 58790,
-      "costPc": 61140,
+      "cost": 55820,
+      "costPc": 62150,
       "pool": null,
       "awards": [
         {
@@ -8319,7 +9215,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 58790,
+            "price": 55820,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -8415,10 +9311,10 @@
           "imagePath": "2027/sbcs/challenges/410.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 58790,
+          "cheapestSolutionPrice": 55820,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 61140,
+          "cheapestSolutionPricePc": 62150,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -8786,7 +9682,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 58790,
+            "price": 55820,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -8871,7 +9767,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50545604.f3c67e57d7ef5ea3a02f0072d8a5662cb4cf1f1ee5e69fd38101610ffd92bb63.webp",
       "playerUrl": "/players/213956-adama-traore/27-50545604/",
       "hasPlayerAward": true,
-      "expiresIn": "3 days",
+      "expiresIn": "2 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -8884,7 +9780,7 @@
       "name": "Base Icon Upgrade",
       "description": "Earn a pack containing 1 Base Icon Player Item.",
       "imagePath": "2027/sbcs/283.png",
-      "endTime": "2027-01-13T18:00:00.341465Z",
+      "endTime": "2027-01-13T18:00:00.773984Z",
       "createdAt": "2026-12-19T18:00:10.366180Z",
       "isRepeatable": true,
       "numberOfRepeats": 1,
@@ -8906,8 +9802,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 270000,
-      "cost": 227040,
-      "costPc": 236070,
+      "cost": 215430,
+      "costPc": 239850,
       "pool": {
         "id": 388,
         "name": "Base Icon Upgrade Pool",
@@ -8958,10 +9854,10 @@
             24873
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 75680,
+          "cheapestSolutionPrice": 71810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 78690,
+          "cheapestSolutionPricePc": 79950,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -9022,10 +9918,10 @@
             24874
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 75680,
+          "cheapestSolutionPrice": 71810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 78690,
+          "cheapestSolutionPricePc": 79950,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -9086,10 +9982,10 @@
             24875
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 75680,
+          "cheapestSolutionPrice": 71810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 78690,
+          "cheapestSolutionPricePc": 79950,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -9237,7 +10133,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/283.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "21 days",
+      "expiresIn": "20 days",
       "isExpired": false,
       "repeatRefreshIntervalText": "3 days",
       "pickMeta": {
@@ -9255,7 +10151,7 @@
       "name": "Nico O'Reilly",
       "description": "Earn a special Winter Wildcards Nico O'Reilly.",
       "imagePath": "2027/sbcs/309.png",
-      "endTime": "2027-01-01T18:00:01.232966Z",
+      "endTime": "2027-01-01T18:00:01.098783Z",
       "createdAt": "2026-12-18T18:00:54.733825Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -9276,8 +10172,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 180000,
-      "cost": 151360,
-      "costPc": 157380,
+      "cost": 143620,
+      "costPc": 159900,
       "pool": null,
       "awards": [
         {
@@ -9643,7 +10539,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 151360,
+            "price": 143620,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -9757,10 +10653,10 @@
             24870
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 75680,
+          "cheapestSolutionPrice": 71810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 78690,
+          "cheapestSolutionPricePc": 79950,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -9821,10 +10717,10 @@
             24871
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 75680,
+          "cheapestSolutionPrice": 71810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 78690,
+          "cheapestSolutionPricePc": 79950,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -10243,7 +11139,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 151360,
+            "price": 143620,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -10388,7 +11284,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50609075.87712b88b11d0a2f4bd203e8f6e708afdecfba8078d0f3e0e9d8269c8cb7bcb1.webp",
       "playerUrl": "/players/277427-nico-oreilly/27-50609075/",
       "hasPlayerAward": true,
-      "expiresIn": "9 days",
+      "expiresIn": "8 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -10401,7 +11297,7 @@
       "name": "Merry Guffmas",
       "description": "Earn a special Winter Wildcards Oli McBurnie.",
       "imagePath": "2027/sbcs/308.png",
-      "endTime": "2026-12-25T18:00:01.221599Z",
+      "endTime": "2026-12-25T18:00:01.085959Z",
       "createdAt": "2026-12-18T18:00:49.959025Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -10421,8 +11317,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 25000,
-      "cost": 21120,
-      "costPc": 21960,
+      "cost": 20040,
+      "costPc": 22300,
       "pool": null,
       "awards": [
         {
@@ -10761,7 +11657,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 21120,
+            "price": 20040,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -10838,10 +11734,10 @@
           "imagePath": "2027/sbcs/challenges/429.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 21120,
+          "cheapestSolutionPrice": 20040,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 21960,
+          "cheapestSolutionPricePc": 22300,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -11210,7 +12106,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 21120,
+            "price": 20040,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -11276,7 +12172,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-117660543.5f4783f03b62714419f2550215dc1c1e2682329e9588a35a4af1624fea4aeee4.webp",
       "playerUrl": "/players/220031-oli-mcburnie/27-117660543/",
       "hasPlayerAward": true,
-      "expiresIn": "2 days",
+      "expiresIn": "1 day",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -11289,7 +12185,7 @@
       "name": "83+ TOTW 1-14 Upgrade",
       "description": "Earn a pack containing 1 TOTW Player Item, rated 83 or higher, from TOTW 1 to 14.",
       "imagePath": "2027/sbcs/322.png",
-      "endTime": "2026-12-25T18:00:00.850097Z",
+      "endTime": "2026-12-25T18:00:00.929796Z",
       "createdAt": "2026-12-18T18:00:46.611611Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -11309,8 +12205,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 15000,
-      "cost": 12690,
-      "costPc": 13230,
+      "cost": 12150,
+      "costPc": 13500,
       "pool": {
         "id": 387,
         "name": "83+ TOTW 1-14 Upgrade Pool",
@@ -11359,10 +12255,10 @@
           "imagePath": "2027/sbcs/challenges/446.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 12690,
+          "cheapestSolutionPrice": 12150,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 13230,
+          "cheapestSolutionPricePc": 13500,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -11421,7 +12317,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/322.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "2 days",
+      "expiresIn": "1 day",
       "isExpired": false,
       "repeatRefreshIntervalText": null,
       "pickMeta": {
@@ -11439,7 +12335,7 @@
       "name": "86+ Campaign Mix Upgrade",
       "description": "Earn a pack containing 1 DFG, FS, US (not including Heroes), UEFA RTTK, HOF Unleashed or TS (not including Icons) Player Item, rated 86 or higher.",
       "imagePath": "2027/sbcs/287.png",
-      "endTime": "2026-12-25T18:00:00.383898Z",
+      "endTime": "2026-12-25T18:00:00.843266Z",
       "createdAt": "2026-12-18T18:00:43.381355Z",
       "isRepeatable": true,
       "numberOfRepeats": 3,
@@ -11459,8 +12355,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 40000,
-      "cost": 33810,
-      "costPc": 35190,
+      "cost": 32190,
+      "costPc": 35800,
       "pool": {
         "id": 386,
         "name": "86+ Campaign Mix Upgrade Pool",
@@ -11509,10 +12405,10 @@
           "imagePath": "2027/sbcs/challenges/397.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 33810,
+          "cheapestSolutionPrice": 32190,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 35190,
+          "cheapestSolutionPricePc": 35800,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -11571,7 +12467,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/287.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "2 days",
+      "expiresIn": "1 day",
       "isExpired": false,
       "repeatRefreshIntervalText": "1 day",
       "pickMeta": {
@@ -11589,7 +12485,7 @@
       "name": "1 of 4 Campaign Mix Player Pick",
       "description": "Earn 1 of 4 DFG, FS, US (not including Heroes), UEFA RTTK, HOF Unleashed or TS (not including Icons) Player Item.",
       "imagePath": "2027/sbcs/285.png",
-      "endTime": "2026-12-25T18:00:00.373290Z",
+      "endTime": "2026-12-25T18:00:00.828344Z",
       "createdAt": "2026-12-18T18:00:39.983054Z",
       "isRepeatable": true,
       "numberOfRepeats": 1,
@@ -11609,8 +12505,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 75000,
-      "cost": 63020,
-      "costPc": 65550,
+      "cost": 59870,
+      "costPc": 66650,
       "pool": {
         "id": 385,
         "name": "1 of 4 Campaign Mix Player Pick Pool",
@@ -11659,10 +12555,10 @@
           "imagePath": "2027/sbcs/challenges/395.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 63020,
+          "cheapestSolutionPrice": 59870,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 65550,
+          "cheapestSolutionPricePc": 66650,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -11721,10 +12617,19 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/285.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "2 days",
+      "expiresIn": "1 day",
       "isExpired": false,
       "repeatRefreshIntervalText": "1 day",
       "choicePlayers": [
+        {
+          "eaId": 50563395,
+          "baseEaId": 231747,
+          "overall": 92,
+          "name": "Kylian Mbappé",
+          "rarity": "Destined for Glory",
+          "rarityCls": "gold",
+          "position": "ST"
+        },
         {
           "eaId": 84154969,
           "baseEaId": 268889,
@@ -11751,15 +12656,6 @@
           "rarity": "Ultimate Scream",
           "rarityCls": "gold",
           "position": "CAM"
-        },
-        {
-          "eaId": 50563395,
-          "baseEaId": 231747,
-          "overall": 91,
-          "name": "Kylian Mbappé",
-          "rarity": "Destined for Glory",
-          "rarityCls": "gold",
-          "position": "ST"
         },
         {
           "eaId": 50586901,
@@ -11794,6 +12690,15 @@
           "overall": 91,
           "name": "Pedri",
           "rarity": "UEFA Champions League RTTK",
+          "rarityCls": "gold",
+          "position": "CM"
+        },
+        {
+          "eaId": 67355954,
+          "baseEaId": 247090,
+          "overall": 90,
+          "name": "Enzo Fernández",
+          "rarity": "Thunderstruck",
           "rarityCls": "gold",
           "position": "CM"
         },
@@ -11852,13 +12757,22 @@
           "position": "RM"
         },
         {
-          "eaId": 67355954,
-          "baseEaId": 247090,
-          "overall": 89,
-          "name": "Enzo Fernández",
+          "eaId": 50570733,
+          "baseEaId": 239085,
+          "overall": 92,
+          "name": "Erling Haaland",
+          "rarity": "Destined for Glory",
+          "rarityCls": "gold",
+          "position": "ST"
+        },
+        {
+          "eaId": 50608679,
+          "baseEaId": 277031,
+          "overall": 90,
+          "name": "Abdukodir Khusanov",
           "rarity": "Thunderstruck",
           "rarityCls": "gold",
-          "position": "CM"
+          "position": "CB"
         },
         {
           "eaId": 50609867,
@@ -11897,15 +12811,6 @@
           "position": "CDM"
         },
         {
-          "eaId": 50570733,
-          "baseEaId": 239085,
-          "overall": 91,
-          "name": "Erling Haaland",
-          "rarity": "Destined for Glory",
-          "rarityCls": "gold",
-          "position": "ST"
-        },
-        {
           "eaId": 50579283,
           "baseEaId": 247635,
           "overall": 89,
@@ -11933,15 +12838,6 @@
           "position": "RW"
         },
         {
-          "eaId": 50608679,
-          "baseEaId": 277031,
-          "overall": 89,
-          "name": "Abdukodir Khusanov",
-          "rarity": "Thunderstruck",
-          "rarityCls": "gold",
-          "position": "CB"
-        },
-        {
           "eaId": 50600784,
           "baseEaId": 269136,
           "overall": 89,
@@ -11949,6 +12845,15 @@
           "rarity": "Future Stars",
           "rarityCls": "gold",
           "position": "CDM"
+        },
+        {
+          "eaId": 50568936,
+          "baseEaId": 237288,
+          "overall": 90,
+          "name": "Mariona",
+          "rarity": "Thunderstruck",
+          "rarityCls": "gold",
+          "position": "CM"
         },
         {
           "eaId": 50500699,
@@ -11978,6 +12883,24 @@
           "position": "CM"
         },
         {
+          "eaId": 117673092,
+          "baseEaId": 232580,
+          "overall": 92,
+          "name": "Gabriel",
+          "rarity": "Thunderstruck",
+          "rarityCls": "gold",
+          "position": "CB"
+        },
+        {
+          "eaId": 50597322,
+          "baseEaId": 265674,
+          "overall": 90,
+          "name": "Selma Bacha",
+          "rarity": "Thunderstruck",
+          "rarityCls": "gold",
+          "position": "LB"
+        },
+        {
           "eaId": 50489671,
           "baseEaId": 158023,
           "overall": 90,
@@ -11996,6 +12919,24 @@
           "position": "GK"
         },
         {
+          "eaId": 50568125,
+          "baseEaId": 236477,
+          "overall": 88,
+          "name": "Alexis Claude-Maurice",
+          "rarity": "Thunderstruck",
+          "rarityCls": "gold",
+          "position": "CAM"
+        },
+        {
+          "eaId": 50578905,
+          "baseEaId": 247257,
+          "overall": 89,
+          "name": "Ibañez",
+          "rarity": "Thunderstruck",
+          "rarityCls": "gold",
+          "position": "CB"
+        },
+        {
           "eaId": 50559444,
           "baseEaId": 227796,
           "overall": 87,
@@ -12003,6 +12944,15 @@
           "rarity": "Thunderstruck",
           "rarityCls": "gold",
           "position": "ST"
+        },
+        {
+          "eaId": 50588501,
+          "baseEaId": 256853,
+          "overall": 89,
+          "name": "Malik Tillman",
+          "rarity": "Thunderstruck",
+          "rarityCls": "gold",
+          "position": "CAM"
         },
         {
           "eaId": 50557809,
@@ -12041,15 +12991,6 @@
           "position": "CDM"
         },
         {
-          "eaId": 50597322,
-          "baseEaId": 265674,
-          "overall": 89,
-          "name": "Selma Bacha",
-          "rarity": "Thunderstruck",
-          "rarityCls": "gold",
-          "position": "LB"
-        },
-        {
           "eaId": 50596512,
           "baseEaId": 264864,
           "overall": 88,
@@ -12059,15 +13000,6 @@
           "position": "LW"
         },
         {
-          "eaId": 117673092,
-          "baseEaId": 232580,
-          "overall": 91,
-          "name": "Gabriel",
-          "rarity": "Thunderstruck",
-          "rarityCls": "gold",
-          "position": "CB"
-        },
-        {
           "eaId": 50577752,
           "baseEaId": 246104,
           "overall": 88,
@@ -12075,6 +13007,15 @@
           "rarity": "UEFA Champions League RTTK",
           "rarityCls": "gold",
           "position": "CDM"
+        },
+        {
+          "eaId": 50590888,
+          "baseEaId": 259240,
+          "overall": 88,
+          "name": "Adam Wharton",
+          "rarity": "Thunderstruck",
+          "rarityCls": "gold",
+          "position": "CM"
         },
         {
           "eaId": 50535024,
@@ -12104,15 +13045,6 @@
           "position": "CAM"
         },
         {
-          "eaId": 50588501,
-          "baseEaId": 256853,
-          "overall": 88,
-          "name": "Malik Tillman",
-          "rarity": "Thunderstruck",
-          "rarityCls": "gold",
-          "position": "CAM"
-        },
-        {
           "eaId": 50580365,
           "baseEaId": 248717,
           "overall": 88,
@@ -12131,20 +13063,20 @@
           "position": "CB"
         },
         {
-          "eaId": 50578905,
-          "baseEaId": 247257,
-          "overall": 88,
-          "name": "Ibañez",
-          "rarity": "Thunderstruck",
-          "rarityCls": "gold",
-          "position": "CB"
-        },
-        {
           "eaId": 50502017,
           "baseEaId": 170369,
           "overall": 87,
           "name": "Giovani dos Santos",
           "rarity": "Hall of FUT: Unleashed",
+          "rarityCls": "gold",
+          "position": "ST"
+        },
+        {
+          "eaId": 50577345,
+          "baseEaId": 245697,
+          "overall": 89,
+          "name": "Clara Mateo",
+          "rarity": "Thunderstruck",
           "rarityCls": "gold",
           "position": "ST"
         },
@@ -12189,15 +13121,6 @@
           "baseEaId": 242434,
           "overall": 87,
           "name": "Curtis Jones",
-          "rarity": "Thunderstruck",
-          "rarityCls": "gold",
-          "position": "CM"
-        },
-        {
-          "eaId": 50568936,
-          "baseEaId": 237288,
-          "overall": 90,
-          "name": "Mariona",
           "rarity": "Thunderstruck",
           "rarityCls": "gold",
           "position": "CM"
@@ -12275,15 +13198,6 @@
           "position": "CDM"
         },
         {
-          "eaId": 50577345,
-          "baseEaId": 245697,
-          "overall": 88,
-          "name": "Clara Mateo",
-          "rarity": "Thunderstruck",
-          "rarityCls": "gold",
-          "position": "ST"
-        },
-        {
           "eaId": 50596101,
           "baseEaId": 264453,
           "overall": 87,
@@ -12300,15 +13214,6 @@
           "rarity": "Hall of FUT: Unleashed",
           "rarityCls": "gold",
           "position": "ST"
-        },
-        {
-          "eaId": 50590888,
-          "baseEaId": 259240,
-          "overall": 87,
-          "name": "Adam Wharton",
-          "rarity": "Thunderstruck",
-          "rarityCls": "gold",
-          "position": "CM"
         },
         {
           "eaId": 50565310,
@@ -12437,15 +13342,6 @@
           "position": "RM"
         },
         {
-          "eaId": 50568125,
-          "baseEaId": 236477,
-          "overall": 87,
-          "name": "Alexis Claude-Maurice",
-          "rarity": "Thunderstruck",
-          "rarityCls": "gold",
-          "position": "CAM"
-        },
-        {
           "eaId": 50603742,
           "baseEaId": 272094,
           "overall": 87,
@@ -12543,6 +13439,15 @@
           "rarity": "UEFA Women's Champions League RTTK",
           "rarityCls": "gold",
           "position": "CM"
+        },
+        {
+          "eaId": 50566227,
+          "baseEaId": 234579,
+          "overall": 89,
+          "name": "Julián Quiñones",
+          "rarity": "Thunderstruck",
+          "rarityCls": "gold",
+          "position": "ST"
         },
         {
           "eaId": 50576859,
@@ -12761,15 +13666,6 @@
           "position": "RM"
         },
         {
-          "eaId": 50603094,
-          "baseEaId": 271446,
-          "overall": 90,
-          "name": "Vicky López",
-          "rarity": "Future Stars",
-          "rarityCls": "gold",
-          "position": "RW"
-        },
-        {
           "eaId": 50590026,
           "baseEaId": 258378,
           "overall": 88,
@@ -12777,6 +13673,15 @@
           "rarity": "Future Stars",
           "rarityCls": "gold",
           "position": "LW"
+        },
+        {
+          "eaId": 50603094,
+          "baseEaId": 271446,
+          "overall": 90,
+          "name": "Vicky López",
+          "rarity": "Future Stars",
+          "rarityCls": "gold",
+          "position": "RW"
         },
         {
           "eaId": 50590377,
@@ -12795,15 +13700,6 @@
           "rarity": "UEFA Champions League RTTK",
           "rarityCls": "gold",
           "position": "CB"
-        },
-        {
-          "eaId": 50566227,
-          "baseEaId": 234579,
-          "overall": 88,
-          "name": "Julián Quiñones",
-          "rarity": "Thunderstruck",
-          "rarityCls": "gold",
-          "position": "ST"
         },
         {
           "eaId": 50511175,
@@ -13022,6 +13918,15 @@
           "position": "LW"
         },
         {
+          "eaId": 50606677,
+          "baseEaId": 275029,
+          "overall": 85,
+          "name": "Ibrahim Maza",
+          "rarity": "Destined for Glory",
+          "rarityCls": "gold",
+          "position": "CAM"
+        },
+        {
           "eaId": 50570879,
           "baseEaId": 239231,
           "overall": 88,
@@ -13191,15 +14096,6 @@
           "rarity": "Future Stars",
           "rarityCls": "gold",
           "position": "CB"
-        },
-        {
-          "eaId": 50606677,
-          "baseEaId": 275029,
-          "overall": 85,
-          "name": "Ibrahim Maza",
-          "rarity": "Destined for Glory",
-          "rarityCls": "gold",
-          "position": "CAM"
         },
         {
           "eaId": 50610428,
@@ -13376,7 +14272,7 @@
       "name": "Winter Wildcards Crafting Upgrade",
       "description": "Complete this challenge to progress towards earning the Winter Wildcards Crafting Objective group reward.",
       "imagePath": "2027/sbcs/274.png",
-      "endTime": "2027-01-29T18:00:00.588380Z",
+      "endTime": "2027-01-29T18:00:00.674370Z",
       "createdAt": "2026-12-18T18:00:35.977651Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -13396,7 +14292,7 @@
       "isNew": false,
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
-      "cost": 4600,
+      "cost": 4550,
       "costPc": 4550,
       "pool": null,
       "awards": [
@@ -13436,9 +14332,9 @@
           "description": "Complete this challenge to progress towards earning the Winter Wildcards Crafting Objective group reward.",
           "imagePath": "2027/sbcs/challenges/374.png",
           "awardsIds": [],
-          "cheapestSolutionId": 7110597,
-          "cheapestSolutionPrice": 4600,
-          "cheapestSolutionUrl": "/27/squad-builder/a17be930-fbbe-43ef-8f8c-d15d6a58215f/",
+          "cheapestSolutionId": 7110971,
+          "cheapestSolutionPrice": 4550,
+          "cheapestSolutionUrl": "/27/squad-builder/40f51076-2b70-4fa4-bbf4-935304917535/",
           "cheapestSolutionPcId": 7102041,
           "cheapestSolutionPricePc": 4550,
           "cheapestSolutionPcUrl": "/27/squad-builder/190407d3-1617-4f8f-9a3f-41b75b9723a6/",
@@ -13510,7 +14406,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/274.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "37 days",
+      "expiresIn": "36 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -13523,7 +14419,7 @@
       "name": "Jairzinho",
       "description": "Earn a special Winter Wildcards Icon Jairzinho, including a 5-Match Loan!",
       "imagePath": "2027/sbcs/298.png",
-      "endTime": "2027-01-08T18:00:00.182051Z",
+      "endTime": "2027-01-08T18:00:00.599917Z",
       "createdAt": "2026-12-18T18:00:21.971483Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -13546,8 +14442,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 315000,
-      "cost": 264780,
-      "costPc": 275370,
+      "cost": 257580,
+      "costPc": 276630,
       "pool": null,
       "awards": [
         {
@@ -13773,7 +14669,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 264780,
+            "price": 257580,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": true,
@@ -13872,10 +14768,10 @@
             24859
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 84030,
+          "cheapestSolutionPrice": 81810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 87380,
+          "cheapestSolutionPricePc": 87710,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -13936,10 +14832,10 @@
             24860
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 84030,
+          "cheapestSolutionPrice": 81810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 87380,
+          "cheapestSolutionPricePc": 87710,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -14000,10 +14896,10 @@
             24861
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 84030,
+          "cheapestSolutionPrice": 81810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 87380,
+          "cheapestSolutionPricePc": 87710,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -14064,10 +14960,10 @@
             24862
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 12690,
+          "cheapestSolutionPrice": 12150,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 13230,
+          "cheapestSolutionPricePc": 13500,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -14309,7 +15205,7 @@
                 "renderOnlyAsHtml": false,
                 "isSbc": true,
                 "isObjective": false,
-                "price": 264780,
+                "price": 257580,
                 "isMyEvolutionsPlayerItem": false,
                 "isGgClubPlayerItem": false,
                 "isFullChemistry": true,
@@ -14629,7 +15525,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 264780,
+            "price": 257580,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": true,
@@ -15000,7 +15896,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 264780,
+            "price": 257580,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": true,
@@ -15086,7 +15982,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-84154593.8ee9d342bc2170cf0b0aa98a545af416ac3e48a52fa58a07689506b15a6f7022.webp",
       "playerUrl": "/players/268513-jairzinho/27-84154593/",
       "hasPlayerAward": true,
-      "expiresIn": "16 days",
+      "expiresIn": "15 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -15099,7 +15995,7 @@
       "name": "Ligue 1 POTM November",
       "description": "Earn the Ligue 1 Player of the Month for November.",
       "imagePath": "2027/sbcs/301.png",
-      "endTime": "2027-01-14T18:00:01.195895Z",
+      "endTime": "2027-01-14T18:00:01.062819Z",
       "createdAt": "2026-12-17T18:00:43.908042Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -15119,8 +16015,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 15000,
-      "cost": 12690,
-      "costPc": 13230,
+      "cost": 12420,
+      "costPc": 13415,
       "pool": null,
       "awards": [
         {
@@ -15473,7 +16369,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 12690,
+            "price": 12420,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -15555,10 +16451,10 @@
           "imagePath": "2027/sbcs/challenges/421.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 12690,
+          "cheapestSolutionPrice": 12420,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 13230,
+          "cheapestSolutionPricePc": 13415,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -15941,7 +16837,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 12690,
+            "price": 12420,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -16012,7 +16908,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50572401.c3e09d025fff11feafa7f9b026bf96338d1844b04d927cde71122dd2c55c278f.webp",
       "playerUrl": "/players/240753-amine-gouiri/27-50572401/",
       "hasPlayerAward": true,
-      "expiresIn": "22 days",
+      "expiresIn": "21 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -16025,7 +16921,7 @@
       "name": "10x 82+ Upgrade",
       "description": "Earn a pack containing 10 Gold Player Items, rated 82 or higher.",
       "imagePath": "2027/sbcs/310.png",
-      "endTime": "2027-01-12T18:00:00.522862Z",
+      "endTime": "2027-01-12T18:00:01.121063Z",
       "createdAt": "2026-12-17T18:00:32.859800Z",
       "isRepeatable": true,
       "numberOfRepeats": 3,
@@ -16045,8 +16941,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
-      "cost": 20000,
-      "costPc": 21000,
+      "cost": 19900,
+      "costPc": 21300,
       "pool": null,
       "awards": [
         {
@@ -16085,12 +16981,12 @@
           "description": "Earn a pack containing 10 Gold Player Items, rated 82 or higher.",
           "imagePath": "2027/sbcs/challenges/432.png",
           "awardsIds": [],
-          "cheapestSolutionId": 7110781,
-          "cheapestSolutionPrice": 20000,
-          "cheapestSolutionUrl": "/27/squad-builder/1c96e4c4-a407-4aae-9354-ed6903d69e2f/",
-          "cheapestSolutionPcId": 7110359,
-          "cheapestSolutionPricePc": 21000,
-          "cheapestSolutionPcUrl": "/27/squad-builder/3b13ce93-ad58-4000-b3ec-901008f69a8a/",
+          "cheapestSolutionId": 7111161,
+          "cheapestSolutionPrice": 19900,
+          "cheapestSolutionUrl": "/27/squad-builder/0842625a-e15f-4ca4-8510-ffa11ec236cb/",
+          "cheapestSolutionPcId": 7111119,
+          "cheapestSolutionPricePc": 21300,
+          "cheapestSolutionPcUrl": "/27/squad-builder/84e86320-72fc-41af-8e9f-c7ea8a76e7bc/",
           "requirementsText": [
             "Rarity: Min. 1 Team of the week player",
             "Team rating: Min. 81"
@@ -16165,7 +17061,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/310.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "20 days",
+      "expiresIn": "19 days",
       "isExpired": false,
       "repeatRefreshIntervalText": "1 day"
     },
@@ -16178,7 +17074,7 @@
       "name": "Daily Bronze Upgrade",
       "description": "Earn a pack containing 12 Bronze Player Items.",
       "imagePath": "2027/sbcs/295.png",
-      "endTime": "2027-01-14T18:00:01.117006Z",
+      "endTime": "2027-01-14T18:00:01.007427Z",
       "createdAt": "2026-12-17T18:00:29.243531Z",
       "isRepeatable": true,
       "numberOfRepeats": 3,
@@ -16312,7 +17208,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/295.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "22 days",
+      "expiresIn": "21 days",
       "isExpired": false,
       "repeatRefreshIntervalText": "1 day"
     },
@@ -16325,7 +17221,7 @@
       "name": "Daily Gold Upgrade",
       "description": "Earn a pack containing 10 Gold Player Items, rated between 75 and 82. Does not include TOTW or campaign items.",
       "imagePath": "2027/sbcs/294.png",
-      "endTime": "2027-01-14T18:00:00.661391Z",
+      "endTime": "2027-01-14T18:00:00.996796Z",
       "createdAt": "2026-12-17T18:00:25.217571Z",
       "isRepeatable": true,
       "numberOfRepeats": 3,
@@ -16345,8 +17241,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
-      "cost": 2200,
-      "costPc": 2800,
+      "cost": 2250,
+      "costPc": 2750,
       "pool": null,
       "awards": [
         {
@@ -16385,12 +17281,12 @@
           "description": "Earn a pack containing 10 Gold Player Items, rated between 75 and 82. Does not include TOTW or campaign items.",
           "imagePath": "2027/sbcs/challenges/407.png",
           "awardsIds": [],
-          "cheapestSolutionId": 7110878,
-          "cheapestSolutionPrice": 2200,
-          "cheapestSolutionUrl": "/27/squad-builder/867bc127-2fa6-465d-8e1f-83e6d7cb6145/",
-          "cheapestSolutionPcId": 7110697,
-          "cheapestSolutionPricePc": 2800,
-          "cheapestSolutionPcUrl": "/27/squad-builder/b1fe8da1-2c3e-4f46-8d80-d79e3f0f7a49/",
+          "cheapestSolutionId": 7111079,
+          "cheapestSolutionPrice": 2250,
+          "cheapestSolutionUrl": "/27/squad-builder/e61c71bb-d200-44a3-b7d5-864e16a6e98f/",
+          "cheapestSolutionPcId": 7111096,
+          "cheapestSolutionPricePc": 2750,
+          "cheapestSolutionPcUrl": "/27/squad-builder/a4854cf6-4b94-42ad-8fd3-5aa238172aaa/",
           "requirementsText": [
             "Quality: Min. 5 Silver players",
             "Quality: Min. 5 Bronze players",
@@ -16470,7 +17366,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/294.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "22 days",
+      "expiresIn": "21 days",
       "isExpired": false,
       "repeatRefreshIntervalText": "1 day"
     },
@@ -16483,7 +17379,7 @@
       "name": "Daily Silver Upgrade",
       "description": "Earn a pack containing 12 Silver Player Items.",
       "imagePath": "2027/sbcs/293.png",
-      "endTime": "2027-01-14T18:00:00.641209Z",
+      "endTime": "2027-01-14T18:00:01.309627Z",
       "createdAt": "2026-12-17T18:00:20.946846Z",
       "isRepeatable": true,
       "numberOfRepeats": 3,
@@ -16617,7 +17513,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/293.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "22 days",
+      "expiresIn": "21 days",
       "isExpired": false,
       "repeatRefreshIntervalText": "1 day"
     },
@@ -16630,7 +17526,7 @@
       "name": "Marquee Matchups",
       "description": "Complete challenges themed around this week's key matchups.",
       "imagePath": "2027/sbcs/254.png",
-      "endTime": "2026-12-24T18:00:00.211885Z",
+      "endTime": "2026-12-24T18:00:00.712135Z",
       "createdAt": "2026-12-17T18:00:12.691500Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -16653,8 +17549,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
-      "cost": 15200,
-      "costPc": 18650,
+      "cost": 14450,
+      "costPc": 17350,
       "pool": null,
       "awards": [
         {
@@ -16695,12 +17591,12 @@
           "awardsIds": [
             24847
           ],
-          "cheapestSolutionId": 7110817,
-          "cheapestSolutionPrice": 3400,
-          "cheapestSolutionUrl": "/27/squad-builder/d4a1b372-1060-48ba-adf5-10170d855761/",
-          "cheapestSolutionPcId": 7110766,
-          "cheapestSolutionPricePc": 4100,
-          "cheapestSolutionPcUrl": "/27/squad-builder/6e2b06b6-9670-4175-8efc-6db07b3bae58/",
+          "cheapestSolutionId": 7111194,
+          "cheapestSolutionPrice": 3100,
+          "cheapestSolutionUrl": "/27/squad-builder/f298d472-9af3-4967-9722-049ab1d9ce38/",
+          "cheapestSolutionPcId": 7111160,
+          "cheapestSolutionPricePc": 3750,
+          "cheapestSolutionPcUrl": "/27/squad-builder/19d6e8c0-ecb2-4a22-84f1-a4052722dd1a/",
           "requirementsText": [
             "Club: Min. 1 player from RB Leipzig or Borussia Dortmund",
             "Nations: Max. 6",
@@ -16815,12 +17711,12 @@
           "awardsIds": [
             24848
           ],
-          "cheapestSolutionId": 7110819,
-          "cheapestSolutionPrice": 3400,
-          "cheapestSolutionUrl": "/27/squad-builder/ab814a56-e4f6-4fe4-9792-6c5dca51442c/",
-          "cheapestSolutionPcId": 7110770,
-          "cheapestSolutionPricePc": 4350,
-          "cheapestSolutionPcUrl": "/27/squad-builder/19f78ada-9131-4f65-8b53-0c8dd3b95163/",
+          "cheapestSolutionId": 7111197,
+          "cheapestSolutionPrice": 3150,
+          "cheapestSolutionUrl": "/27/squad-builder/28e7c385-258d-4f0d-802f-2deace759dbb/",
+          "cheapestSolutionPcId": 7111162,
+          "cheapestSolutionPricePc": 3700,
+          "cheapestSolutionPcUrl": "/27/squad-builder/9d97180a-ab1e-4a4c-81ec-9d304b543d8b/",
           "requirementsText": [
             "Club: Min. 1 player from FC Barcelona or Real Sociedad",
             "Same club: Max. 3 players",
@@ -16946,12 +17842,12 @@
           "awardsIds": [
             24849
           ],
-          "cheapestSolutionId": 7110820,
-          "cheapestSolutionPrice": 4550,
-          "cheapestSolutionUrl": "/27/squad-builder/78b793c5-bb0c-4b30-8caf-a7a04f8395a9/",
-          "cheapestSolutionPcId": 7110771,
-          "cheapestSolutionPricePc": 5600,
-          "cheapestSolutionPcUrl": "/27/squad-builder/85f44a11-2a41-491c-a3e6-8b5a7c920089/",
+          "cheapestSolutionId": 7111200,
+          "cheapestSolutionPrice": 4300,
+          "cheapestSolutionUrl": "/27/squad-builder/a78a9dd0-9192-409e-8e95-6f82c1cd73d8/",
+          "cheapestSolutionPcId": 7111166,
+          "cheapestSolutionPricePc": 5650,
+          "cheapestSolutionPcUrl": "/27/squad-builder/c648e73e-12b4-4a23-a4a7-1fb040ae1aac/",
           "requirementsText": [
             "Club: Min. 2 players from Milano FC or Como 1907",
             "Same club: Min. 2 players",
@@ -17077,12 +17973,12 @@
           "awardsIds": [
             24850
           ],
-          "cheapestSolutionId": 7110822,
-          "cheapestSolutionPrice": 3850,
-          "cheapestSolutionUrl": "/27/squad-builder/0208ad0e-9b22-4a25-8b1e-c5fdf29b5369/",
-          "cheapestSolutionPcId": 7110774,
-          "cheapestSolutionPricePc": 4600,
-          "cheapestSolutionPcUrl": "/27/squad-builder/b49d07a5-9909-4110-8096-b547eab36aab/",
+          "cheapestSolutionId": 7111205,
+          "cheapestSolutionPrice": 3900,
+          "cheapestSolutionUrl": "/27/squad-builder/d1bf2a76-4be1-4373-8487-a5a75503be29/",
+          "cheapestSolutionPcId": 7111130,
+          "cheapestSolutionPricePc": 4250,
+          "cheapestSolutionPcUrl": "/27/squad-builder/b2876d9c-a21b-404c-8f79-4896ab1c3e34/",
           "requirementsText": [
             "Club: Min. 2 players from Arsenal or Man Utd",
             "Nation: Min. 3 players from England",
@@ -17324,7 +18220,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/254.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "1 day",
+      "expiresIn": "24 hours",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -17337,7 +18233,7 @@
       "name": "1 of 4 Year in Review Player Pick",
       "description": "Earn 1 of 4 Player Items released via select SBCs between November 6th and December 3rd (not including Base Icon, Base Hero or Squad Foundations SBCs).",
       "imagePath": "2027/sbcs/276.png",
-      "endTime": "2027-01-13T18:00:00.330800Z",
+      "endTime": "2027-01-13T18:00:00.713835Z",
       "createdAt": "2026-12-16T18:00:31.714698Z",
       "isRepeatable": true,
       "numberOfRepeats": 1,
@@ -17357,8 +18253,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 60000,
-      "cost": 50360,
-      "costPc": 52410,
+      "cost": 49050,
+      "costPc": 52880,
       "pool": {
         "id": 384,
         "name": "1 of 4 Year in Review Player Pick Pool",
@@ -17407,10 +18303,10 @@
           "imagePath": "2027/sbcs/challenges/376.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 50360,
+          "cheapestSolutionPrice": 49050,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 52410,
+          "cheapestSolutionPricePc": 52880,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -17469,7 +18365,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/276.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "21 days",
+      "expiresIn": "20 days",
       "isExpired": false,
       "repeatRefreshIntervalText": "1 day",
       "choicePlayers": [
@@ -17479,6 +18375,24 @@
           "overall": 92,
           "name": "Kylian Mbappé",
           "rarity": "POTM LaLiga EA Sports",
+          "rarityCls": "gold",
+          "position": "ST"
+        },
+        {
+          "eaId": 67343260,
+          "baseEaId": 234396,
+          "overall": 87,
+          "name": "Alphonso Davies",
+          "rarity": "Thunderstruck",
+          "rarityCls": "gold",
+          "position": "LB"
+        },
+        {
+          "eaId": 50577839,
+          "baseEaId": 246191,
+          "overall": 89,
+          "name": "Julián Alvarez",
+          "rarity": "Thunderstruck",
           "rarityCls": "gold",
           "position": "ST"
         },
@@ -17499,24 +18413,6 @@
           "rarity": "Hall of FUT: Unleashed",
           "rarityCls": "gold",
           "position": "RB"
-        },
-        {
-          "eaId": 50577839,
-          "baseEaId": 246191,
-          "overall": 89,
-          "name": "Julián Alvarez",
-          "rarity": "Thunderstruck",
-          "rarityCls": "gold",
-          "position": "ST"
-        },
-        {
-          "eaId": 67343260,
-          "baseEaId": 234396,
-          "overall": 87,
-          "name": "Alphonso Davies",
-          "rarity": "Thunderstruck",
-          "rarityCls": "gold",
-          "position": "LB"
         },
         {
           "eaId": 84078270,
@@ -17600,6 +18496,15 @@
           "position": "RB"
         },
         {
+          "eaId": 50583218,
+          "baseEaId": 251570,
+          "overall": 89,
+          "name": "Rayan Cherki",
+          "rarity": "Thunderstruck",
+          "rarityCls": "gold",
+          "position": "CAM"
+        },
+        {
           "eaId": 50567924,
           "baseEaId": 236276,
           "overall": 85,
@@ -17616,15 +18521,6 @@
           "rarity": "Thunderstruck",
           "rarityCls": "gold",
           "position": "CM"
-        },
-        {
-          "eaId": 50583218,
-          "baseEaId": 251570,
-          "overall": 88,
-          "name": "Rayan Cherki",
-          "rarity": "Thunderstruck",
-          "rarityCls": "gold",
-          "position": "CAM"
         },
         {
           "eaId": 67306309,
@@ -17670,6 +18566,15 @@
           "rarity": "Thunderstruck",
           "rarityCls": "gold",
           "position": "ST"
+        },
+        {
+          "eaId": 50584811,
+          "baseEaId": 253163,
+          "overall": 86,
+          "name": "Ronald Araujo",
+          "rarity": "Thunderstruck",
+          "rarityCls": "gold",
+          "position": "CB"
         },
         {
           "eaId": 117704821,
@@ -17724,15 +18629,6 @@
           "rarity": "FC Heritage",
           "rarityCls": "gold",
           "position": "RM"
-        },
-        {
-          "eaId": 50584811,
-          "baseEaId": 253163,
-          "overall": 86,
-          "name": "Ronald Araujo",
-          "rarity": "Thunderstruck",
-          "rarityCls": "gold",
-          "position": "CB"
         },
         {
           "eaId": 50588649,
@@ -17928,7 +18824,7 @@
       "name": "Base Icon Matchday Player Pick",
       "description": "Earn 1 of 3 Base Icon Player Item, between Karl-Heinz Rummenigge, Francesco Totti and Cafu. (see Reward Details)",
       "imagePath": "2027/sbcs/270.png",
-      "endTime": "2027-01-06T18:00:00.172720Z",
+      "endTime": "2027-01-06T18:00:00.590767Z",
       "createdAt": "2026-12-16T18:00:22.411363Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -17951,8 +18847,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 400000,
-      "cost": 336120,
-      "costPc": 349520,
+      "cost": 327240,
+      "costPc": 350840,
       "pool": {
         "id": 383,
         "name": "Base Icon Matchday Player Pick Pool",
@@ -18003,10 +18899,10 @@
             24840
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 84030,
+          "cheapestSolutionPrice": 81810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 87380,
+          "cheapestSolutionPricePc": 87710,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -18067,10 +18963,10 @@
             24841
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 84030,
+          "cheapestSolutionPrice": 81810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 87380,
+          "cheapestSolutionPricePc": 87710,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -18131,10 +19027,10 @@
             24842
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 84030,
+          "cheapestSolutionPrice": 81810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 87380,
+          "cheapestSolutionPricePc": 87710,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -18195,10 +19091,10 @@
             24843
           ],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 84030,
+          "cheapestSolutionPrice": 81810,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 87380,
+          "cheapestSolutionPricePc": 87710,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -18368,7 +19264,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/270.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "14 days",
+      "expiresIn": "13 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null,
       "choicePlayers": [
@@ -18420,7 +19316,7 @@
       "name": "Premier League POTM November",
       "description": "Earn the Premier League Player of the Month for November.",
       "imagePath": "2027/sbcs/278.png",
-      "endTime": "2027-01-08T11:00:01.175683Z",
+      "endTime": "2027-01-08T11:00:01.028567Z",
       "createdAt": "2026-12-11T11:25:09.464621Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -18440,8 +19336,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 70000,
-      "cost": 58790,
-      "costPc": 61140,
+      "cost": 57150,
+      "costPc": 61480,
       "pool": null,
       "awards": [
         {
@@ -18806,7 +19702,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 58790,
+            "price": 57150,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -18899,10 +19795,10 @@
           "imagePath": "2027/sbcs/challenges/379.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 58790,
+          "cheapestSolutionPrice": 57150,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 61140,
+          "cheapestSolutionPricePc": 61480,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -19297,7 +20193,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 58790,
+            "price": 57150,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -19392,7 +20288,7 @@
       "name": "Bundesliga POTM November",
       "description": "Earn the Bundesliga Player of the Month for November.",
       "imagePath": "2027/sbcs/263.png",
-      "endTime": "2027-01-07T15:00:01.073893Z",
+      "endTime": "2027-01-07T15:00:00.989018Z",
       "createdAt": "2026-12-10T15:00:18.239394Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -19412,8 +20308,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 15000,
-      "cost": 12690,
-      "costPc": 13230,
+      "cost": 12420,
+      "costPc": 13415,
       "pool": null,
       "awards": [
         {
@@ -19734,7 +20630,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 12690,
+            "price": 12420,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -19810,10 +20706,10 @@
           "imagePath": "2027/sbcs/challenges/358.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 12690,
+          "cheapestSolutionPrice": 12420,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 13230,
+          "cheapestSolutionPricePc": 13415,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -20164,7 +21060,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 12690,
+            "price": 12420,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -20242,7 +21138,7 @@
       "name": "Serie A POTM November",
       "description": "Earn the Serie A Player of the Month for November.",
       "imagePath": "2027/sbcs/264.png",
-      "endTime": "2027-01-07T13:00:01.135541Z",
+      "endTime": "2027-01-07T13:00:01.000297Z",
       "createdAt": "2026-12-10T13:00:22.359155Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -20262,8 +21158,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 47000,
-      "cost": 39430,
-      "costPc": 41010,
+      "cost": 38340,
+      "costPc": 41360,
       "pool": null,
       "awards": [
         {
@@ -20620,7 +21516,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 39430,
+            "price": 38340,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -20696,10 +21592,10 @@
           "imagePath": "2027/sbcs/challenges/359.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 39430,
+          "cheapestSolutionPrice": 38340,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 41010,
+          "cheapestSolutionPricePc": 41360,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -21086,7 +21982,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 39430,
+            "price": 38340,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -21164,7 +22060,7 @@
       "name": "Liga F POTM November",
       "description": "Earn the Liga F Player of the Month for November.",
       "imagePath": "2027/sbcs/252.png",
-      "endTime": "2027-01-05T18:00:01.013492Z",
+      "endTime": "2027-01-05T18:00:00.973471Z",
       "createdAt": "2026-12-08T18:00:30.828511Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -21184,8 +22080,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 18000,
-      "cost": 15160,
-      "costPc": 15810,
+      "cost": 14850,
+      "costPc": 15910,
       "pool": null,
       "awards": [
         {
@@ -21527,7 +22423,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 15160,
+            "price": 14850,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -21617,10 +22513,10 @@
           "imagePath": "2027/sbcs/challenges/341.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 15160,
+          "cheapestSolutionPrice": 14850,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 15810,
+          "cheapestSolutionPricePc": 15910,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -21992,7 +22888,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 15160,
+            "price": 14850,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -22071,7 +22967,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50559017.a433592ac2a7d5d89728dd173c8376863a2069bbfc2973096da2c0078773b093.webp",
       "playerUrl": "/players/227369-synne-jensen/27-50559017/",
       "hasPlayerAward": true,
-      "expiresIn": "13 days",
+      "expiresIn": "12 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -22084,7 +22980,7 @@
       "name": "LALIGA POTM November",
       "description": "Earn the LALIGA Player of the Month for November.",
       "imagePath": "2027/sbcs/247.png",
-      "endTime": "2027-01-01T17:00:00.959268Z",
+      "endTime": "2027-01-01T17:00:00.964255Z",
       "createdAt": "2026-12-04T17:00:24.438753Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -22104,8 +23000,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 24000,
-      "cost": 20440,
-      "costPc": 21300,
+      "cost": 19980,
+      "costPc": 21350,
       "pool": null,
       "awards": [
         {
@@ -22438,7 +23334,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 20440,
+            "price": 19980,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -22513,10 +23409,10 @@
           "imagePath": "2027/sbcs/challenges/334.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 20440,
+          "cheapestSolutionPrice": 19980,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 21300,
+          "cheapestSolutionPricePc": 21350,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -22879,7 +23775,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 20440,
+            "price": 19980,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -22943,7 +23839,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-117515210.781ded901d58e90b3022c4fd8239b96a107f3f0387518cd1ecad9cf3894e23e6.webp",
       "playerUrl": "/players/74698-yassir-zabiri/27-117515210/",
       "hasPlayerAward": true,
-      "expiresIn": "9 days",
+      "expiresIn": "8 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -22956,7 +23852,7 @@
       "name": "Gallery Milestone SBC",
       "description": "Complete challenges to earn Squad Foundations Player Items, and a Squad Foundations Paula León as a group reward.",
       "imagePath": "2027/sbcs/153.png",
-      "endTime": "2035-08-31T18:00:00.416504Z",
+      "endTime": "2035-08-31T18:00:00.653650Z",
       "createdAt": "2026-11-16T18:00:08.578183Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -22983,7 +23879,7 @@
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
       "cost": 50050,
-      "costPc": 50050,
+      "costPc": 53200,
       "pool": null,
       "awards": [
         {
@@ -23375,7 +24271,7 @@
           "cheapestSolutionPrice": 7150,
           "cheapestSolutionUrl": "/27/squad-builder/a9537f21-96af-4be8-ada9-08e855285c05/",
           "cheapestSolutionPcId": 7109275,
-          "cheapestSolutionPricePc": 7150,
+          "cheapestSolutionPricePc": 7600,
           "cheapestSolutionPcUrl": "/27/squad-builder/59198326-ba28-4386-9e97-fb6b4c9ace50/",
           "requirementsText": [
             "Quality: Min. Gold"
@@ -23769,7 +24665,7 @@
           "cheapestSolutionPrice": 7150,
           "cheapestSolutionUrl": "/27/squad-builder/8afae6c2-996f-4788-be7e-2c5c5af2a622/",
           "cheapestSolutionPcId": 7109283,
-          "cheapestSolutionPricePc": 7150,
+          "cheapestSolutionPricePc": 7600,
           "cheapestSolutionPcUrl": "/27/squad-builder/b61f9240-9f8c-4700-a5b0-11fc271752de/",
           "requirementsText": [
             "Quality: Min. Gold"
@@ -24162,7 +25058,7 @@
           "cheapestSolutionPrice": 7150,
           "cheapestSolutionUrl": "/27/squad-builder/9b9878f1-b3a3-4ef9-a579-f9ca0b40db54/",
           "cheapestSolutionPcId": 7109284,
-          "cheapestSolutionPricePc": 7150,
+          "cheapestSolutionPricePc": 7600,
           "cheapestSolutionPcUrl": "/27/squad-builder/e571e6e5-ee56-47e8-bdc3-65246f683aed/",
           "requirementsText": [
             "Quality: Min. Gold"
@@ -24540,7 +25436,7 @@
           "cheapestSolutionPrice": 7150,
           "cheapestSolutionUrl": "/27/squad-builder/502321ae-7c8b-43b9-a75e-3c33c118af9e/",
           "cheapestSolutionPcId": 7109285,
-          "cheapestSolutionPricePc": 7150,
+          "cheapestSolutionPricePc": 7600,
           "cheapestSolutionPcUrl": "/27/squad-builder/3dabbb25-2bb1-446a-ab2d-fd677c54e1eb/",
           "requirementsText": [
             "Quality: Min. Gold"
@@ -24949,7 +25845,7 @@
           "cheapestSolutionPrice": 7150,
           "cheapestSolutionUrl": "/27/squad-builder/2d4dec92-afee-4b45-aa45-eb6bc3c01f63/",
           "cheapestSolutionPcId": 7109286,
-          "cheapestSolutionPricePc": 7150,
+          "cheapestSolutionPricePc": 7600,
           "cheapestSolutionPcUrl": "/27/squad-builder/6ec9f3a4-fdb6-4acf-85b9-a385e2dbb594/",
           "requirementsText": [
             "Quality: Min. Gold"
@@ -25376,7 +26272,7 @@
           "cheapestSolutionPrice": 7150,
           "cheapestSolutionUrl": "/27/squad-builder/c28df3fb-f776-4461-8324-1c38a3b755e5/",
           "cheapestSolutionPcId": 7109287,
-          "cheapestSolutionPricePc": 7150,
+          "cheapestSolutionPricePc": 7600,
           "cheapestSolutionPcUrl": "/27/squad-builder/f23e6f7e-0bdc-476b-bd08-f0752b8fd08c/",
           "requirementsText": [
             "Quality: Min. Gold"
@@ -25801,7 +26697,7 @@
           "cheapestSolutionPrice": 7150,
           "cheapestSolutionUrl": "/27/squad-builder/44de0380-a541-4703-896c-9fd2fe1845df/",
           "cheapestSolutionPcId": 7109288,
-          "cheapestSolutionPricePc": 7150,
+          "cheapestSolutionPricePc": 7600,
           "cheapestSolutionPcUrl": "/27/squad-builder/e89e7619-7e63-4e05-bf05-67c59accaa35/",
           "requirementsText": [
             "Quality: Min. Gold"
@@ -29100,7 +29996,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50610301.31aa65da73e3a656bb2c7fa958efed7a0f7be39dcfb1454c2320e5c157f87fac.webp",
       "playerUrl": "/players/278653-paula-leon-brena-paula-leon/27-50610301/",
       "hasPlayerAward": true,
-      "expiresIn": "3173 days",
+      "expiresIn": "3172 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -29113,7 +30009,7 @@
       "name": "Liga F POTM October",
       "description": "Earn the Liga F Player of the Month for October.",
       "imagePath": "2027/sbcs/121.png",
-      "endTime": "2026-12-28T17:00:00.908274Z",
+      "endTime": "2026-12-28T17:00:00.951799Z",
       "createdAt": "2026-11-10T17:00:15.583676Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -29133,8 +30029,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 14000,
-      "cost": 11980,
-      "costPc": 12480,
+      "cost": 11700,
+      "costPc": 12470,
       "pool": null,
       "awards": [
         {
@@ -29473,7 +30369,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 11980,
+            "price": 11700,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -29559,10 +30455,10 @@
           "imagePath": "2027/sbcs/challenges/182.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 11980,
+          "cheapestSolutionPrice": 11700,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 12480,
+          "cheapestSolutionPricePc": 12470,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -29931,7 +30827,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 11980,
+            "price": 11700,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -30006,7 +30902,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50403797.e7f7d8a6ca2636d832c9dd515397b59d74814ae9e7acfd72c7dc45d8cd7dc83e.webp",
       "playerUrl": "/players/72149-ainhoa-marin-martin-ainhoa-marin/27-50403797/",
       "hasPlayerAward": true,
-      "expiresIn": "5 days",
+      "expiresIn": "4 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -30019,7 +30915,7 @@
       "name": "Intro to Player SBCs",
       "description": "Complete the Intro to Player SBCs to earn Squad Foundations Cristian Espinoza.",
       "imagePath": "2027/sbcs/20.png",
-      "endTime": "2035-08-31T17:00:00.144917Z",
+      "endTime": "2035-08-31T17:00:00.548497Z",
       "createdAt": "2026-09-24T17:00:19.217328Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -30039,8 +30935,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 4000,
-      "cost": 3520,
-      "costPc": 3660,
+      "cost": 3420,
+      "costPc": 3590,
       "pool": null,
       "awards": [
         {
@@ -30369,7 +31265,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 3520,
+            "price": 3420,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -30458,10 +31354,10 @@
           "imagePath": "2027/sbcs/challenges/47.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 3520,
+          "cheapestSolutionPrice": 3420,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 3660,
+          "cheapestSolutionPricePc": 3590,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: Min. 45"
@@ -30820,7 +31716,7 @@
             "renderOnlyAsHtml": false,
             "isSbc": true,
             "isObjective": false,
-            "price": 3520,
+            "price": 3420,
             "isMyEvolutionsPlayerItem": false,
             "isGgClubPlayerItem": false,
             "isFullChemistry": false,
@@ -30898,7 +31794,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50558033.6f5ecad666e298fecbfc0113a4c6ed0493bd1c7a7a13829c9c34af9abb375582.webp",
       "playerUrl": "/players/226385-cristian-espinoza/27-50558033/",
       "hasPlayerAward": true,
-      "expiresIn": "3173 days",
+      "expiresIn": "3172 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -30911,7 +31807,7 @@
       "name": "Gold Upgrade",
       "description": "Exchange Gold items for rewards.",
       "imagePath": "2027/sbcs/6.png",
-      "endTime": "2035-08-20T17:00:00.513161Z",
+      "endTime": "2035-08-20T17:00:00.959041Z",
       "createdAt": "2026-09-15T20:13:32.506330Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -30932,7 +31828,7 @@
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
       "cost": 7150,
-      "costPc": 7150,
+      "costPc": 7600,
       "pool": null,
       "awards": [
         {
@@ -30975,7 +31871,7 @@
           "cheapestSolutionPrice": 7150,
           "cheapestSolutionUrl": "/27/squad-builder/ec1c0cd4-efd1-4005-ae70-ac24e6bad4c2/",
           "cheapestSolutionPcId": 7109276,
-          "cheapestSolutionPricePc": 7150,
+          "cheapestSolutionPricePc": 7600,
           "cheapestSolutionPcUrl": "/27/squad-builder/69bbc761-573c-4768-88c5-d75c539d9d0f/",
           "requirementsText": [
             "Quality: Min. Gold"
@@ -31034,7 +31930,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/6.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "3162 days",
+      "expiresIn": "3161 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -31047,7 +31943,7 @@
       "name": "Silver Upgrade",
       "description": "Exchange Silver items for rewards.",
       "imagePath": "2027/sbcs/5.png",
-      "endTime": "2035-08-20T11:00:00.399762Z",
+      "endTime": "2035-08-20T11:00:00.349098Z",
       "createdAt": "2026-09-15T20:13:29.185429Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -31183,7 +32079,7 @@
       "name": "Bronze Upgrade",
       "description": "Exchange Bronze items for rewards.",
       "imagePath": "2027/sbcs/4.png",
-      "endTime": "2035-08-20T17:00:00.392825Z",
+      "endTime": "2035-08-20T17:00:00.834138Z",
       "createdAt": "2026-09-15T20:13:25.982246Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -31204,7 +32100,7 @@
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
       "cost": 2200,
-      "costPc": 2200,
+      "costPc": 2350,
       "pool": null,
       "awards": [
         {
@@ -31247,7 +32143,7 @@
           "cheapestSolutionPrice": 2200,
           "cheapestSolutionUrl": "/27/squad-builder/287eeab1-17c8-4306-b604-da7253932809/",
           "cheapestSolutionPcId": 7110320,
-          "cheapestSolutionPricePc": 2200,
+          "cheapestSolutionPricePc": 2350,
           "cheapestSolutionPcUrl": "/27/squad-builder/31d9da90-6bde-49bb-8a10-e465fbfabbef/",
           "requirementsText": [
             "Quality: Bronze only"
@@ -31306,7 +32202,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/4.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "3162 days",
+      "expiresIn": "3161 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -31319,7 +32215,7 @@
       "name": "League & Nation Advanced",
       "description": "Complete these Puzzle-based challenges to earn rewards.",
       "imagePath": "2027/sbcs/10.png",
-      "endTime": "2035-08-31T17:00:00.199244Z",
+      "endTime": "2035-08-31T17:00:00.702382Z",
       "createdAt": "2026-09-15T20:13:22.599384Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -31342,8 +32238,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
-      "cost": 17850,
-      "costPc": 18950,
+      "cost": 17250,
+      "costPc": 18100,
       "pool": null,
       "awards": [
         {
@@ -31406,12 +32302,12 @@
           "awardsIds": [
             24472
           ],
-          "cheapestSolutionId": 7110709,
-          "cheapestSolutionPrice": 7350,
-          "cheapestSolutionUrl": "/27/squad-builder/efbb12d2-f93d-4f54-a068-1c8abb8387d1/",
-          "cheapestSolutionPcId": 7110797,
-          "cheapestSolutionPricePc": 7650,
-          "cheapestSolutionPcUrl": "/27/squad-builder/0f3f9126-4c8b-432f-8c25-e15c79104747/",
+          "cheapestSolutionId": 7111156,
+          "cheapestSolutionPrice": 7500,
+          "cheapestSolutionUrl": "/27/squad-builder/40861755-e798-48be-b21c-5cfd4d0e8703/",
+          "cheapestSolutionPcId": 7111185,
+          "cheapestSolutionPricePc": 7250,
+          "cheapestSolutionPcUrl": "/27/squad-builder/d2cce974-fcbc-4947-941a-c409f72923ec/",
           "requirementsText": [
             "Leagues: Exactly 3",
             "Nations: Exactly 2",
@@ -31525,12 +32421,12 @@
           "awardsIds": [
             24473
           ],
-          "cheapestSolutionId": 7110711,
-          "cheapestSolutionPrice": 4300,
-          "cheapestSolutionUrl": "/27/squad-builder/90e3d0fb-78b3-471a-abc0-84c46b072c34/",
-          "cheapestSolutionPcId": 7110798,
-          "cheapestSolutionPricePc": 5100,
-          "cheapestSolutionPcUrl": "/27/squad-builder/7bde8cda-0d07-451a-8c76-05168d417e65/",
+          "cheapestSolutionId": 7111158,
+          "cheapestSolutionPrice": 4100,
+          "cheapestSolutionUrl": "/27/squad-builder/cdb587f6-3a7b-452c-833c-4d2748639122/",
+          "cheapestSolutionPcId": 7111188,
+          "cheapestSolutionPricePc": 4950,
+          "cheapestSolutionPcUrl": "/27/squad-builder/300080d1-7051-4b71-a946-b7345c06f6e6/",
           "requirementsText": [
             "Leagues: Exactly 4",
             "Nations: Exactly 5",
@@ -31644,12 +32540,12 @@
           "awardsIds": [
             24474
           ],
-          "cheapestSolutionId": 7110713,
-          "cheapestSolutionPrice": 6200,
-          "cheapestSolutionUrl": "/27/squad-builder/da85c19e-822a-4147-a0b6-9426192c3201/",
-          "cheapestSolutionPcId": 7110801,
-          "cheapestSolutionPricePc": 6200,
-          "cheapestSolutionPcUrl": "/27/squad-builder/9d7bc71c-8097-4c8c-8afb-294ed96001dc/",
+          "cheapestSolutionId": 7111159,
+          "cheapestSolutionPrice": 5650,
+          "cheapestSolutionUrl": "/27/squad-builder/db6859b6-13c7-4bfc-853e-ee70c7b256d9/",
+          "cheapestSolutionPcId": 7111192,
+          "cheapestSolutionPricePc": 5900,
+          "cheapestSolutionPcUrl": "/27/squad-builder/8f3889f6-f50f-4191-b81e-6f1ed28a54b0/",
           "requirementsText": [
             "Leagues: Exactly 5",
             "Nations: Exactly 6",
@@ -31862,7 +32758,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/10.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "3173 days",
+      "expiresIn": "3172 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -31875,7 +32771,7 @@
       "name": "Gold Re-Roll",
       "description": "Submit 1,250 Score to earn Rewards.",
       "imagePath": "2027/sbcs/9.png",
-      "endTime": "2035-08-20T17:00:00.137956Z",
+      "endTime": "2035-08-20T17:00:00.532871Z",
       "createdAt": "2026-09-15T20:13:19.292638Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -31998,7 +32894,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/9.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "3162 days",
+      "expiresIn": "3161 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -32011,7 +32907,7 @@
       "name": "Bronze and Silver Re-roll",
       "description": "Submit 500 Score to earn Rewards.",
       "imagePath": "2027/sbcs/8.png",
-      "endTime": "2035-08-20T17:00:00.130602Z",
+      "endTime": "2035-08-20T17:00:00.487976Z",
       "createdAt": "2026-09-15T20:13:16.191134Z",
       "isRepeatable": true,
       "numberOfRepeats": 0,
@@ -32031,7 +32927,7 @@
       "isNew": false,
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 500,
-      "cost": 2150,
+      "cost": 2300,
       "costPc": 2150,
       "pool": null,
       "awards": [
@@ -32072,7 +32968,7 @@
           "imagePath": "2027/sbcs/challenges/23.png",
           "awardsIds": [],
           "cheapestSolutionId": null,
-          "cheapestSolutionPrice": 2150,
+          "cheapestSolutionPrice": 2300,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
           "cheapestSolutionPricePc": 2150,
@@ -32134,7 +33030,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/8.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "3162 days",
+      "expiresIn": "3161 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -32147,7 +33043,7 @@
       "name": "Intro to Streamlined SBCs",
       "description": "Submit any players from your collection to earn rewards",
       "imagePath": "2027/sbcs/7.png",
-      "endTime": "2035-08-20T17:00:00.123046Z",
+      "endTime": "2035-08-20T17:00:00.463449Z",
       "createdAt": "2026-09-15T20:13:11.895287Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -32172,7 +33068,7 @@
       "hasStreamlinedChallenges": true,
       "scoreRequirement": 1000,
       "cost": 7985,
-      "costPc": 8105,
+      "costPc": 8070,
       "pool": null,
       "awards": [
         {
@@ -32303,7 +33199,7 @@
           "cheapestSolutionPrice": 735,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 855,
+          "cheapestSolutionPricePc": 810,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "Rating: 45 to 74"
@@ -32367,7 +33263,7 @@
           "cheapestSolutionPrice": 650,
           "cheapestSolutionUrl": null,
           "cheapestSolutionPcId": null,
-          "cheapestSolutionPricePc": 650,
+          "cheapestSolutionPricePc": 660,
           "cheapestSolutionPcUrl": null,
           "requirementsText": [
             "League: Premier League"
@@ -32629,7 +33525,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/7.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "3162 days",
+      "expiresIn": "3161 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -32642,7 +33538,7 @@
       "name": "Intro to Upgrade SBCs",
       "description": "Complete these Upgrade-based challenges to earn rewards. ",
       "imagePath": "2027/sbcs/3.png",
-      "endTime": "2035-08-20T17:00:00.114580Z",
+      "endTime": "2035-08-20T17:00:00.606720Z",
       "createdAt": "2026-09-15T20:13:07.545947Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -32664,8 +33560,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
-      "cost": 12750,
-      "costPc": 12800,
+      "cost": 12600,
+      "costPc": 13350,
       "pool": null,
       "awards": [
         {
@@ -32781,12 +33677,12 @@
           "awardsIds": [
             24460
           ],
-          "cheapestSolutionId": 7110778,
-          "cheapestSolutionPrice": 2850,
-          "cheapestSolutionUrl": "/27/squad-builder/907650a0-341b-4e0e-a4fe-3acf236e26d8/",
-          "cheapestSolutionPcId": 7110813,
-          "cheapestSolutionPricePc": 3400,
-          "cheapestSolutionPcUrl": "/27/squad-builder/cf262e76-4bc9-4d9e-9d64-46c12a98c1a0/",
+          "cheapestSolutionId": 7111090,
+          "cheapestSolutionPrice": 2800,
+          "cheapestSolutionUrl": "/27/squad-builder/becbe69c-7b36-446f-9ef9-843b54a13ea6/",
+          "cheapestSolutionPcId": 7111132,
+          "cheapestSolutionPricePc": 3350,
+          "cheapestSolutionPcUrl": "/27/squad-builder/46afa54f-2ce1-4fc5-bd29-1dc81eb253fd/",
           "requirementsText": [
             "Quality: Min. 11 Silver players"
           ],
@@ -32845,12 +33741,12 @@
           "awardsIds": [
             24461
           ],
-          "cheapestSolutionId": 7110779,
-          "cheapestSolutionPrice": 7700,
-          "cheapestSolutionUrl": "/27/squad-builder/a7500e88-92f0-4b2c-9fd5-890fb76a261d/",
-          "cheapestSolutionPcId": 7110814,
-          "cheapestSolutionPricePc": 7200,
-          "cheapestSolutionPcUrl": "/27/squad-builder/dbad4781-6926-4027-92b0-3e837f2559e7/",
+          "cheapestSolutionId": 7111091,
+          "cheapestSolutionPrice": 7600,
+          "cheapestSolutionUrl": "/27/squad-builder/0707bb04-6c71-4ab4-9628-2a0d9eba2eb5/",
+          "cheapestSolutionPcId": 7111133,
+          "cheapestSolutionPricePc": 7800,
+          "cheapestSolutionPcUrl": "/27/squad-builder/d33a01c0-3928-4469-a990-18ef2a442205/",
           "requirementsText": [
             "Quality: Min. 11 Gold players",
             "Team rating: Max. 85",
@@ -33019,7 +33915,7 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/3.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "3162 days",
+      "expiresIn": "3161 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     },
@@ -33032,7 +33928,7 @@
       "name": "Intro to SBCs",
       "description": "Complete these OVR-based challenges to earn rewards. ",
       "imagePath": "2027/sbcs/1.png",
-      "endTime": "2035-08-20T17:00:00.247010Z",
+      "endTime": "2035-08-20T17:00:00.595706Z",
       "createdAt": "2026-09-15T20:13:01.726932Z",
       "isRepeatable": false,
       "numberOfRepeats": 0,
@@ -33055,8 +33951,8 @@
       "isNew": false,
       "hasStreamlinedChallenges": false,
       "scoreRequirement": null,
-      "cost": 4050,
-      "costPc": 4600,
+      "cost": 4150,
+      "costPc": 4450,
       "pool": null,
       "awards": [
         {
@@ -33173,7 +34069,7 @@
             24455
           ],
           "cheapestSolutionId": 7083641,
-          "cheapestSolutionPrice": 500,
+          "cheapestSolutionPrice": 550,
           "cheapestSolutionUrl": "/27/squad-builder/ec2514b1-0459-4cca-8709-9b955f85c8d6/",
           "cheapestSolutionPcId": 7066014,
           "cheapestSolutionPricePc": 750,
@@ -33259,10 +34155,10 @@
             24456
           ],
           "cheapestSolutionId": 7037659,
-          "cheapestSolutionPrice": 750,
+          "cheapestSolutionPrice": 800,
           "cheapestSolutionUrl": "/27/squad-builder/6282c225-880f-4c71-a37c-8ae31a0b4ec0/",
           "cheapestSolutionPcId": 7092780,
-          "cheapestSolutionPricePc": 1050,
+          "cheapestSolutionPricePc": 900,
           "cheapestSolutionPcUrl": "/27/squad-builder/ef83fecf-191a-41c0-a85e-b944119edf84/",
           "requirementsText": [
             "Rating: Min. 3 players rated 65+",
@@ -33540,10 +34436,10 @@
       "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2027/sbcs/1.png",
       "playerUrl": null,
       "hasPlayerAward": false,
-      "expiresIn": "3162 days",
+      "expiresIn": "3161 days",
       "isExpired": false,
       "repeatRefreshIntervalText": null
     }
   ],
-  "fetchedAt": "2026-12-23T16:08:18.234Z"
+  "fetchedAt": "2026-12-23T18:05:53.489Z"
 }
