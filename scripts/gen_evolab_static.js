@@ -1,27 +1,27 @@
-// gen_evolab_static.js — Evo Lab（进化模拟）静态数据发布（2026-12-22，P0）
+// gen_evolab_static.js — Evo Lab（进化模拟）静态数据发布（2026-12-22 P0 / 2026-12-23 全量分层）
 //
-// 目的：把「进化定义 + 可模拟球员」打成一个静态 JSON 对象传云存储，端上
-//   utils/cloudJson#fetchObject('evolab') 按日缓存直读 —— 零云函数调用（对齐 coach_mbti / community_score 范式）。
+// 目的：把「进化定义 + 可模拟球员」打成静态 JSON 传云存储，端上
+//   utils/cloudJson#fetchObject('evolab') 按日缓存直读 —— 零云函数调用。
 //
 // 数据源（真源＝云库，规则 142）：
 //   · evolutions_fc{ver}  全量 → 过滤过期/无候选/装饰（只留 Excellence）+ 裁剪 requirements
-//   · players_fc{ver}     overall >= MIN_OVR 全量重算（**不是增量**：新卡达标当天自动进名单）
+//   · players_fc{ver}     **全量**（不限 OVR），一次快照切 hi / lo 两档，共享同一 stamp
 //   · details_fc{ver}     34 个 attribute* 子属性 + face 六维（无属性的球员无法模拟，剔除）
 //
 // 输出（publishObject）：
-//   fc{ver}/data/evolab/evolab.<hash8>.json + meta_fc{ver}/evolab 元文档
-//   载荷：{ v, generatedAt, minOvr, playerCount, attrKeys, posNames, evos[], players[] }
-//   —— **minOvr / playerCount 是端上界面规则说明文案的唯一来源**（端上不硬编码阈值）。
-//   —— 进化中文名不在此产出：端上走 utils/evolutions.js#evolutionNameZh（Gitee 词典，热更新）。
-//   —— 比赛风格 / 角色字典不在此产出：端上已有 data/playstyles.js / roles.js / roleNames.js。
+//   fc{ver}/data/evolab/evolab.<hash8>.json + meta_fc{ver}/evolab 元文档（根）
+//   · hi 档（OVR >= MIN_OVR）：evolab_p0..p3（固定 4 片，保留 stamp，旧版小程序兼容）
+//   · lo 档（OVR < MIN_OVR）：evolab_l0..lN（按 ≤0.9MB 动态切，不带 stamp，按内容 hash 增量跳过）
+//   · 根增加 tiers / loShards / loBounds / shardHashes / hiCount / loCount / totalPlayerCount；
+//     保留 minOvr / playerCount(=hi 人数) / stamp / shards(=hi 4 片) 旧口径。
+//   增量：shouldPublish 读 meta_fc{ver}/<name>.hash 与本次 md5 前 8 位比对，相同则整片跳过。
 //
-// 增长守卫：人数/体积超阈值时打 ⚠️ 告警（不阻断发布），提示该上调 MIN_OVR 了（见 docs/43 §3.1）。
-//
-// 用法：node scripts/gen_evolab_static.js [ver] [--no-upload]
+// 用法：node scripts/gen_evolab_static.js [ver] [--no-upload] [--force]
 'use strict';
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { resolve } = require('./tcb_env');
 const cloudbase = require('@cloudbase/node-sdk');
 const { publishObject } = require('./gen_static_lists.js');
@@ -31,9 +31,11 @@ const ROOT = path.resolve(__dirname, '..');
 const VER = Number((process.argv[2] && /^\d+$/.test(process.argv[2])) ? process.argv[2] : (process.env.FC_VER || 27));
 const NO_UPLOAD = process.argv.indexOf('--no-upload') >= 0;
 
-// 🔴 阈值单常量：改这里即可（端上从静态 JSON 的 minOvr 字段读，不硬编码）
+// 🔴 阈值单常量：hi 档下限；lo 档 = 全部低于此值的球员（端上从静态 JSON 的 minOvr 读）
 const MIN_OVR = 75;
-// 增长守卫（规则：体积逼近「上传 ≤2M」红线前先告警）
+// 27 列行序（与端上 pkg-evolab/utils/engine.js 一致）
+const P_EA = 0, P_OVR = 3;
+// 增长守卫（单片逼近 wx.storage 单 key 1MB / 云存储 2M 上传红线前告警）
 const SIZE_WARN_BYTES = 1.8 * 1024 * 1024;
 const COUNT_WARN = 6500;
 // 独立 workflow 守卫（2026-12-22）：workflow_run 在主线 success 后触发，但主线 images-only /
@@ -42,11 +44,12 @@ const FRESHNESS_HOURS = 6;
 const FORCE = process.argv.indexOf('--force') >= 0;
 // 看门狗：单次 publishObject 卡死时快速失败（2026-12-22 曾卡 62min），不拖垮整条流水线。
 const PUBLISH_TIMEOUT_MS = 120000;
-// 🔴 载荷分片（2026-12-22 P1）：wx.storage 单 key 上限 1MB —— 根对象 evos 约 57KB，
-//    players 固定切 4 片（evolab_p0..p3，每片约 270KB，各片独立走 meta_fc27/<name> + 端上日缓存）。
-//    names 固定不变（片数固定，避免孤儿对象）；每片自带 stamp 供端上校验与根一致。
+// 🔴 载荷分片（2026-12-22 P1 / 2026-12-23 分层）：
+//   hi 固定 4 片（evolab_p0..p3，保留 stamp，兼容旧版小程序，落端上日缓存）
+//   lo 按 ≤0.9MB 动态切（evolab_l0..lN，不带 stamp，端上仅内存、不写 storage）
 const SHARD_COUNT = 4;
 const SHARD_WARN_BYTES = 0.9 * 1024 * 1024;
+const LO_SHARD_BYTES = 0.9 * 1024 * 1024;
 
 // 需要下发的 requirements 键（matcher 真正消费的）；其余展示型键丢弃
 const KEEP_REQ = new Set([
@@ -132,9 +135,8 @@ async function fetchEvolutions(db) {
 
 async function fetchPlayers(db) {
   const out = [];
-  for (let skip = 0; skip < 12000; skip += 500) {
+  for (let skip = 0; skip < 25000; skip += 500) {
     const r = await db.collection('players_fc' + VER)
-      .where({ overall: db.command.gte(MIN_OVR) })
       .field({
         eaId: true, commonName: true, overall: true, position: true, alternativePositionIds: true,
         rarity: true, playstyles: true, playstylesPlus: true, rolesPlus: true, rolesPlusPlus: true,
@@ -259,6 +261,86 @@ function buildPlayers(players, detMap, nameZh) {
   return { ATTR_KEYS, POS_NAMES, rows };
 }
 
+// 与 publishObject 内部 hash8 同口径（md5 前 8 位）
+function hash8Of(obj) {
+  return crypto.createHash('md5').update(Buffer.from(JSON.stringify(obj))).digest('hex').slice(0, 8);
+}
+
+// 按 OVR 分 hi / lo；lo 按 eaId 升序，供端上二分 loBounds 定位唯一片
+function splitTiers(rows, minOvr) {
+  const hiRows = [], loRows = [];
+  rows.forEach(r => { (Number(r[P_OVR]) >= minOvr ? hiRows : loRows).push(r); });
+  loRows.sort((a, b) => Number(a[P_EA]) - Number(b[P_EA]));
+  return { hiRows, loRows };
+}
+
+// lo 按字节上限顺序切；返回每片首行 eaId 作为边界数组
+// 预留对象包装字节（{v,li,count,rows}），确保最终 JSON.stringify(obj) ≤ maxBytes
+function sliceLoShards(loRows, maxBytes) {
+  const WRAP = Buffer.byteLength(JSON.stringify({ v: 1, li: 999, count: 99999, rows: [] }));
+  const limit = maxBytes - WRAP;
+  const shards = [], bounds = [];
+  let cur = [], bytes = 0;
+  function flush() {
+    if (!cur.length) return;
+    shards.push({ rows: cur, bytes: bytes });
+    bounds.push(cur[0][P_EA]);
+    cur = []; bytes = 0;
+  }
+  loRows.forEach(r => {
+    const b = Buffer.byteLength(JSON.stringify(r));
+    // 数组内每行还有 1B 逗号分隔符
+    if (cur.length && bytes + b + cur.length + 1 > limit) flush();
+    cur.push(r); bytes += b;
+  });
+  flush();
+  return { shards, bounds };
+}
+
+// 组装根 + 全部分片（纯函数，供单测）
+function assemble(rows, EVOS, ATTR_KEYS, POS_NAMES, stamp) {
+  const { hiRows, loRows } = splitTiers(rows, MIN_OVR);
+  const hiNames = [], hiObjs = [];
+  const per = Math.ceil(hiRows.length / SHARD_COUNT);
+  for (let i = 0; i < SHARD_COUNT; i++) {
+    const slice = hiRows.slice(i * per, (i + 1) * per);
+    const name = 'evolab_p' + i;
+    hiNames.push(name);
+    hiObjs.push({ name: name, obj: { v: 1, generatedAt: stamp, stamp: stamp, si: i, count: slice.length, rows: slice } });
+  }
+  const lo = sliceLoShards(loRows, LO_SHARD_BYTES);
+  const loNames = lo.shards.map((_, i) => 'evolab_l' + i);
+  const loObjs = lo.shards.map((s, i) => ({
+    name: loNames[i], obj: { v: 1, li: i, count: s.rows.length, rows: s.rows }
+  }));
+  const allShards = hiObjs.concat(loObjs);
+  const shardHashes = {};
+  allShards.forEach(x => { shardHashes[x.name] = hash8Of(x.obj); });
+  const root = {
+    v: 1,
+    generatedAt: stamp,
+    stamp: stamp,
+    minOvr: MIN_OVR,
+    playerCount: hiRows.length,
+    attrKeys: ATTR_KEYS,
+    posNames: POS_NAMES,
+    shards: hiNames,
+    shardCount: SHARD_COUNT,
+    tiers: {
+      hi: { minOvr: MIN_OVR, count: hiRows.length, shards: hiNames },
+      lo: { maxOvr: MIN_OVR - 1, count: loRows.length, shards: loNames }
+    },
+    loShards: loNames,
+    loBounds: lo.bounds,
+    shardHashes: shardHashes,
+    hiCount: hiRows.length,
+    loCount: loRows.length,
+    totalPlayerCount: rows.length,
+    evos: EVOS
+  };
+  return { root: root, shardObjs: allShards, hiRows: hiRows, loRows: loRows };
+}
+
 // 新鲜度守卫：本轮主线真落库（get_evolutions.fetchedAt ≤6h）才发；空跑/手补旧数据需 --force。
 // 注意：--no-upload 本地干跑不查（只校验数据），workflow_dispatch 正常跑也走守卫。
 async function guardFreshness(db) {
@@ -292,6 +374,22 @@ function withTimeout(p, ms, label) {
   ]).then(function (v) { clearTimeout(timer); return v; }, function (e) { clearTimeout(timer); throw e; });
 }
 
+// 增量发布：meta_fc{ver}/<name>.hash 与本次内容 hash 相同则整片跳过
+async function shouldPublish(app, name, obj) {
+  const h = hash8Of(obj);
+  try {
+    const r = await app.database().collection('meta_fc' + VER).doc(name).get();
+    const raw = (r && r.data) || null;
+    const m = Array.isArray(raw) ? (raw[0] || null) : raw;
+    if (m && m.hash === h) {
+      console.log('[' + name + '] ⏭️ 内容未变（hash=' + h + '），跳过上传');
+      return false;
+    }
+  } catch (e) { /* 首轮无元文档 */ }
+  await withTimeout(publishObject(app, name, obj), PUBLISH_TIMEOUT_MS, '发布 ' + name);
+  return true;
+}
+
 async function main() {
   const cfg = resolve();
   if (cfg.missing.length) { console.error(cfg.hint); process.exit(1); }
@@ -309,7 +407,7 @@ async function main() {
   const detMap = await fetchDetails(db, players.map(p => p.eaId));
   const nameZh = loadZhNames();
   const { ATTR_KEYS, POS_NAMES, rows } = buildPlayers(players, detMap, nameZh);
-  console.log('[evolab] 球员源 ' + players.length + ' 人 → 可模拟 ' + rows.length + ' 人（OVR >= ' + MIN_OVR + '，属性 ' + ATTR_KEYS.length + ' 项）');
+  console.log('[evolab] 球员源 ' + players.length + ' 人 → 可模拟 ' + rows.length + ' 人（全量，属性 ' + ATTR_KEYS.length + ' 项）');
 
   const unknownKeys = Object.keys(UNKNOWN_REQ);
   if (unknownKeys.length) {
@@ -318,69 +416,51 @@ async function main() {
   }
 
   const stamp = new Date().toISOString();
-  const shardNames = [];
-  for (let i = 0; i < SHARD_COUNT; i++) shardNames.push('evolab_p' + i);
-  const root = {
-    v: 1,
-    generatedAt: stamp,
-    stamp: stamp,
-    minOvr: MIN_OVR,
-    playerCount: rows.length,
-    attrKeys: ATTR_KEYS,
-    posNames: POS_NAMES,
-    shards: shardNames,
-    shardCount: SHARD_COUNT,
-    evos: EVOS
-  };
-  // 固定 4 片、按顺序均分（端上按 shards 顺序 concat 即还原原 players 顺序）
-  const shardObjs = [];
-  const per = Math.ceil(rows.length / SHARD_COUNT);
-  for (let i = 0; i < SHARD_COUNT; i++) {
-    const slice = rows.slice(i * per, (i + 1) * per);
-    shardObjs.push({ v: 1, generatedAt: stamp, stamp: stamp, si: i, count: slice.length, rows: slice });
-  }
-
+  const { root, shardObjs, hiRows, loRows } = assemble(rows, EVOS, ATTR_KEYS, POS_NAMES, stamp);
   const rootBytes = Buffer.byteLength(JSON.stringify(root));
-  const shardBytes = shardObjs.map(o => Buffer.byteLength(JSON.stringify(o)));
+  const shardBytes = shardObjs.map(x => Buffer.byteLength(JSON.stringify(x.obj)));
   const totalBytes = rootBytes + shardBytes.reduce((a, b) => a + b, 0);
-  console.log('[evolab] 根对象 ' + (rootBytes / 1024).toFixed(0) + ' KB（evos ' + EVOS.length + '） + 分片 ' +
-    shardBytes.map((b, i) => 'evolab_p' + i + '=' + (b / 1024).toFixed(0) + 'KB/' + shardObjs[i].count + '人').join(', ') +
-    ' → 合计 ' + (totalBytes / 1024).toFixed(0) + ' KB（players ' + rows.length + ' 人）');
-  if (totalBytes > SIZE_WARN_BYTES) {
-    console.log('⚠️ 体积告警：合计 ' + (totalBytes / 1024 / 1024).toFixed(2) + 'MB 已超 ' + (SIZE_WARN_BYTES / 1024 / 1024).toFixed(1) + 'MB —— 接近云存储 2M 上传红线，请上调 MIN_OVR（当前 ' + MIN_OVR + '）或增加分片');
+  console.log('[evolab] 根对象 ' + (rootBytes / 1024).toFixed(0) + ' KB（evos ' + EVOS.length + '），hi ' + hiRows.length +
+    ' 人 / lo ' + loRows.length + ' 人，分片 ' + shardObjs.map((x, i) => x.name + '=' + (shardBytes[i] / 1024).toFixed(0) + 'KB/' + x.obj.count + '人').join(', ') +
+    ' → 合计 ' + (totalBytes / 1024 / 1024).toFixed(2) + ' MB（players ' + rows.length + ' 人）');
+  if (rootBytes > SHARD_WARN_BYTES) {
+    console.log('⚠️ 根对象体积告警：' + (rootBytes / 1024).toFixed(0) + 'KB 已超 ' + (SHARD_WARN_BYTES / 1024).toFixed(0) + 'KB（wx.storage 单 key 1MB 上限）');
   }
   shardBytes.forEach((b, i) => {
     if (b > SHARD_WARN_BYTES) {
-      console.log('⚠️ 分片体积告警：evolab_p' + i + ' = ' + (b / 1024).toFixed(0) + 'KB 已超 ' + (SHARD_WARN_BYTES / 1024).toFixed(0) + 'KB（接近 wx.storage 单 key 1MB 上限，请调大 SHARD_COUNT）');
+      console.log('⚠️ 分片体积告警：' + shardObjs[i].name + ' = ' + (b / 1024).toFixed(0) + 'KB 已超 ' + (SHARD_WARN_BYTES / 1024).toFixed(0) + 'KB（接近 wx.storage 单 key 1MB 上限）');
+    }
+    if (b > SIZE_WARN_BYTES) {
+      console.log('⚠️ 上传红线告警：' + shardObjs[i].name + ' 已超 ' + (SIZE_WARN_BYTES / 1024 / 1024).toFixed(1) + 'MB');
     }
   });
-  if (rows.length > COUNT_WARN) {
-    console.log('⚠️ 人数告警：' + rows.length + ' 人已超 ' + COUNT_WARN + ' —— 端上列表/解析会变慢，请评估上调 MIN_OVR（当前 ' + MIN_OVR + '）');
+  if (hiRows.length > COUNT_WARN) {
+    console.log('⚠️ hi 人数告警：' + hiRows.length + ' 人已超 ' + COUNT_WARN + ' —— 端上首屏分片数需重新评估');
   }
 
   if (NO_UPLOAD) {
-    // 本地干跑同时落一份「单对象」快照供端上离线单测（evolab_engine_test.js）使用，避免依赖云上旧快照
+    // 本地干跑同时落一份「单对象」快照供端上离线单测（evolab_*_test.js）使用，避免依赖云上旧快照
     try {
       const outFile = path.join(ROOT, 'cloud-data', 'evolab.local.json');
       fs.mkdirSync(path.dirname(outFile), { recursive: true });
-      fs.writeFileSync(outFile, JSON.stringify(Object.assign({}, root, { players: rows })));
+      // 只写 hi 档：端上离线单测/离线比对基线均按 OVR>=MIN_OVR 口径，lo 档仅上云端
+      fs.writeFileSync(outFile, JSON.stringify(Object.assign({}, root, { players: hiRows })));
       console.log('[evolab] 本地快照 → ' + outFile);
     } catch (e) { console.log('⚠️ 本地快照写入失败（不影响校验）: ' + e.message); }
     console.log('[evolab] --no-upload：跳过上传（上面即校验结果）');
     return;
   }
-  // 先发分片、最后发根对象：客户端拿到的根 stamp 与分片 stamp 一致才算完整快照；
+  // 先发所有分片（lo 走内容 hash 增量跳过，hi 每日 stamp 变照旧重传），最后发根对象完成原子切换；
   // publishObject 各自复用上传重试 + 回读校验 + 元文档 + 清理旧文件。
-  // 每次包 120s 看门狗：任一对象卡住就快速失败（不静默挂死），由 workflow 告警步通知。
-  for (let i = 0; i < SHARD_COUNT; i++) {
-    await withTimeout(publishObject(app, shardNames[i], shardObjs[i]), PUBLISH_TIMEOUT_MS, '发布 ' + shardNames[i]);
+  for (let i = 0; i < shardObjs.length; i++) {
+    await shouldPublish(app, shardObjs[i].name, shardObjs[i].obj);
   }
-  await withTimeout(publishObject(app, 'evolab', root), PUBLISH_TIMEOUT_MS, '发布 evolab 根对象');
-  console.log('✅ gen_evolab_static 完成（根 1 + 分片 ' + SHARD_COUNT + '）');
+  await shouldPublish(app, 'evolab', root);
+  console.log('✅ gen_evolab_static 完成（根 1 + 分片 ' + shardObjs.length + '：hi ' + SHARD_COUNT + ' + lo ' + root.loShards.length + '）');
 }
 
 if (require.main === module) {
   main().then(() => process.exit(0)).catch(e => { console.error('ERR', e && (e.stack || e.message)); process.exit(1); });
 }
 
-module.exports = { buildEvos, buildPlayers, trimReq, catOf, MIN_OVR, KEEP_REQ };
+module.exports = { buildEvos, buildPlayers, trimReq, catOf, MIN_OVR, KEEP_REQ, P_EA, P_OVR, SHARD_COUNT, LO_SHARD_BYTES, hash8Of, splitTiers, sliceLoShards, assemble };
