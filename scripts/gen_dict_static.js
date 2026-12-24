@@ -15,8 +15,9 @@
 //   · names（联赛/俱乐部/国家）＝ sync_i18n.js 的 buildMaps（包内快照 BUNDLE ＋ 增长层 SUPP ＋ Gitee basic gap-fill），
 //     与线上 dicts/names 同源同口径（不再依赖云函数覆盖写）；再叠加 built-in-dictionaries.json#names 段做二次 gap-fill
 //   · evolutions（进化名中文）＝ evolutions1.json（数组）
-//   · tac（阵型战术推荐文章链接）/ player_review（球员公众号评测）/ tlib（战术库开关）
-//     ＝ miniapp-dictionaries.json#{TAC,PLAYER_REVIEW,TLIB}，沿用云函数里的白名单/开关解析
+//   · tac（阵型战术推荐文章链接）/ player_review（球员公众号评测）/ evo_review（进化公众号评测）
+//     / tlib（战术库开关）＝ miniapp-dictionaries.json#{TAC,PLAYER_REVIEW,EVO_REVIEW,TLIB}，
+//     沿用云函数里的白名单/开关解析
 //   · tags（代币/活动角标等标签文案，值即最终完整文案）＝ miniapp-dictionaries.json#TAG
 //     （2026-11-27：端上三处文案函数 TAG 优先、硬编码兜底，改 Gitee 即热刷不用发版）
 //   · fut.gg 官方简体中文（2026-12-03）＝ futgg_zh_labels.js 抓全局 labels + objectives/SBC 接口中文头；
@@ -474,6 +475,21 @@ async function buildDict() {
   }
   const player_review = { enabled: true, map: prMap, count: Object.keys(prMap).length };
 
+  // ⑤b evo_review（进化公众号评测文章链接，白名单校验；键＝进化详情页 id）
+  // 值兼容两种格式：纯 URL 字符串 / 对象 {webpagedata, shorten, timestamp}（与 PLAYER_REVIEW 同口径）
+  const erSec = (miniappJson && miniappJson.EVO_REVIEW) || null;
+  const erMap = {};
+  if (erSec && typeof erSec === 'object') {
+    Object.keys(erSec).forEach(function (k) {
+      const v = erSec[k];
+      let url = '';
+      if (typeof v === 'string') url = isMpWeixinUrl(v);
+      else if (v && typeof v === 'object') url = isMpWeixinUrl(v.webpagedata);
+      if (url) erMap[String(k)] = url;
+    });
+  }
+  const evo_review = { enabled: true, map: erMap, count: Object.keys(erMap).length };
+
   // ⑥ fcut（FCUT常识文章列表：运营在 Gitee 词典以对象 map 录入，"标题": {"webpagedata":"url","shorten":"n"}；
   //   白名单校验；shorten 越小越靠前；全版本通用，不按版本过滤）
   const fcutRaw = (miniappJson && miniappJson.FCUT) || {};
@@ -528,6 +544,7 @@ async function buildDict() {
     evolutions: evolutions,
     tac: tac,
     player_review: player_review,
+    evo_review: evo_review,
     fcut: fcut,
     tags: tags,
     awards: awards,
@@ -540,7 +557,7 @@ async function buildDict() {
 function contentSig(dict) {
   const pick = {
     basic: dict.basic, names: dict.names, evolutions: dict.evolutions,
-    tac: dict.tac, player_review: dict.player_review, fcut: dict.fcut,
+    tac: dict.tac, player_review: dict.player_review, evo_review: dict.evo_review, fcut: dict.fcut,
     tags: dict.tags, awards: dict.awards, tlib: dict.tlib
   };
   return crypto.createHash('md5').update(JSON.stringify(pick)).digest('hex');
@@ -596,7 +613,8 @@ async function publishDict(app, dict) {
     console.log('  basic=' + Object.keys(dict.basic.map).length +
       ' names(league/club/nation)=' + dict.names.counts.league + '/' + dict.names.counts.club + '/' + dict.names.counts.nation +
       ' evo=' + dict.evolutions.count + ' awards=' + (dict.awards && dict.awards.count || 0) +
-      ' tac.enabled=' + dict.tac.enabled + ' player_review=' + dict.player_review.count + ' fcut=' + dict.fcut.count +
+      ' tac.enabled=' + dict.tac.enabled + ' player_review=' + dict.player_review.count +
+      ' evo_review=' + dict.evo_review.count + ' fcut=' + dict.fcut.count +
       ' tags=' + Object.keys(dict.tags || {}).length + ' tlib.on=' + dict.tlib.on);
     return { skipped: true, sig: sig };
   }
