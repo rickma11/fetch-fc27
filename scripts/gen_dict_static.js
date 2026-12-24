@@ -17,7 +17,8 @@
 //   · evolutions（进化名中文）＝ evolutions1.json（数组）
 //   · tac（阵型战术推荐文章链接）/ player_review（球员公众号评测）/ evo_review（进化公众号评测）
 //     / tlib（战术库开关）＝ miniapp-dictionaries.json#{TAC,PLAYER_REVIEW,EVO_REVIEW,TLIB}，
-//     沿用云函数里的白名单/开关解析
+//     沿用云函数里的白名单/开关解析；EVO_REVIEW 键支持数字 id 或进化英文名（从云库 evolutions_fc{ver}
+//     拉 id↔name 归一化，重名不猜、跳过告警）
 //   · tags（代币/活动角标等标签文案，值即最终完整文案）＝ miniapp-dictionaries.json#TAG
 //     （2026-11-27：端上三处文案函数 TAG 优先、硬编码兜底，改 Gitee 即热刷不用发版）
 //   · fut.gg 官方简体中文（2026-12-03）＝ futgg_zh_labels.js 抓全局 labels + objectives/SBC 接口中文头；
@@ -281,6 +282,48 @@ function initCloud() {
 function shortFid(fid) { return fid ? String(fid).slice(0, 64) + (fid.length > 64 ? '…' : '') : ''; }
 function hash8(buf) { return crypto.createHash('md5').update(buf).digest('hex').slice(0, 8); }
 
+// 拉进化 id↔英文名映射（云库 evolutions_fc{ver}，只取 _id/id/name），供 EVO_REVIEW 用英文名做键时归一化成 id。
+// 离线（--from-local）模式不连云：读 LOCAL_DIR/evolutions_map.json（可选，格式 [{_id,name}]）便于本地校验。
+// 重名英文名不入表（不猜）；失败不阻断词典发布：返回空映射（此时 EVO_REVIEW 只认数字 id）。
+async function fetchEvoNameMap(app) {
+  const map = {};
+  const dup = {};
+  function add(p) {
+    const id = p && (p._id || p.id);
+    const name = String((p && p.name) || '').trim().toLowerCase();
+    if (!id || !name) return;
+    if (map[name] && map[name] !== String(id)) { dup[name] = true; return; }
+    map[name] = String(id);
+  }
+  if (app) {
+    try {
+      const col = app.database().collection('evolutions_fc' + VER);
+      for (let skip = 0; skip < 5000; skip += 100) {
+        const r = await col.field({ _id: true, id: true, name: true }).skip(skip).limit(100).get();
+        const rows = (r && r.data) || [];
+        rows.forEach(add);
+        if (rows.length < 100) break;
+      }
+    } catch (e) {
+      console.warn('[gen_dict_static] ⚠️ 拉取进化英文名映射失败（EVO_REVIEW 仅认数字 id）: ' + e.message);
+      return {};
+    }
+  } else if (LOCAL_DIR) {
+    try {
+      const p = path.join(LOCAL_DIR, 'evolutions_map.json');
+      if (fs.existsSync(p)) JSON.parse(fs.readFileSync(p, 'utf8')).forEach(add);
+    } catch (e) {
+      console.warn('[gen_dict_static] ⚠️ 读取本地 evolutions_map.json 失败: ' + e.message);
+    }
+  }
+  Object.keys(dup).forEach(function (k) { delete map[k]; });
+  if (Object.keys(dup).length) {
+    console.warn('[gen_dict_static] ⚠️ 进化英文名重名 ' + Object.keys(dup).length + ' 个（EVO_REVIEW 用英文名键时请改用数字 id）: ' + Object.keys(dup).slice(0, 8).join(' | '));
+  }
+  console.log('[gen_dict_static] 进化英文名映射 ' + Object.keys(map).length + ' 条（evolutions_fc' + VER + '）');
+  return map;
+}
+
 // rule 116：downloadFile 回读偶发 ECONNRESET/卡死，须 3 次重试 + race=200s（>SDK timeout 180s，让 SDK 先自我中止）。
 async function downloadFileSafe(app, fileID) {
   const RACE_MS = 200000;
@@ -384,7 +427,7 @@ async function mergeFutggZh(basic, evoMap, awardsMap) {
 }
 
 // ---------- 组装词典（返回合并对象，含六段）----------
-async function buildDict() {
+async function buildDict(app) {
   let srcText, miniappText, evoText;
   if (LOCAL_DIR) {
     srcText = fs.readFileSync(path.join(LOCAL_DIR, 'built-in-dictionaries.json'), 'utf8');
@@ -475,19 +518,31 @@ async function buildDict() {
   }
   const player_review = { enabled: true, map: prMap, count: Object.keys(prMap).length };
 
-  // ⑤b evo_review（进化公众号评测文章链接，白名单校验；键＝进化详情页 id）
+  // ⑤b evo_review（进化公众号评测文章链接，白名单校验）
+  // 键支持：进化数字 id（如 "2772"）/ 进化英文名（如 "Avalanche"，大小写不敏感、唯一匹配）
+  // → 统一归一化成进化 id 写入 evo_review.map（端上按详情页 id 查）。
+  // 英文名重名（30 个）不猜：跳过并告警，需改用数字 id。
   // 值兼容两种格式：纯 URL 字符串 / 对象 {webpagedata, shorten, timestamp}（与 PLAYER_REVIEW 同口径）
+  const evoNameMap = await fetchEvoNameMap(app);
   const erSec = (miniappJson && miniappJson.EVO_REVIEW) || null;
   const erMap = {};
+  const erBad = [];
   if (erSec && typeof erSec === 'object') {
     Object.keys(erSec).forEach(function (k) {
       const v = erSec[k];
       let url = '';
       if (typeof v === 'string') url = isMpWeixinUrl(v);
       else if (v && typeof v === 'object') url = isMpWeixinUrl(v.webpagedata);
-      if (url) erMap[String(k)] = url;
+      if (!url) { erBad.push(String(k) + '（非公众号链接）'); return; }
+      const key = String(k || '').trim();
+      let id = '';
+      if (/^\d+$/.test(key)) id = key;
+      else if (evoNameMap[key.toLowerCase()]) id = evoNameMap[key.toLowerCase()];
+      if (!id) { erBad.push(key + '（未匹配到唯一进化）'); return; }
+      erMap[id] = url;
     });
   }
+  if (erBad.length) console.warn('[gen_dict_static] EVO_REVIEW 跳过 ' + erBad.length + ' 条: ' + erBad.slice(0, 8).join(' | '));
   const evo_review = { enabled: true, map: erMap, count: Object.keys(erMap).length };
 
   // ⑥ fcut（FCUT常识文章列表：运营在 Gitee 词典以对象 map 录入，"标题": {"webpagedata":"url","shorten":"n"}；
@@ -650,9 +705,9 @@ async function publishDict(app, dict) {
 }
 
 async function run() {
-  const dict = await buildDict();
+  const app = NO_UPLOAD ? null : initCloud();
+  const dict = await buildDict(app);
   if (NO_UPLOAD) { await publishDict(null, dict); return; }
-  const app = initCloud();
   const r = await publishDict(app, dict);
   console.log('\n=== gen_dict_static 完成（ver=' + VER + '）===' + (r.skipped ? ' [内容未变，跳过]' : ''));
 }
