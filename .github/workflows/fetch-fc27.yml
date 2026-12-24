@@ -245,7 +245,9 @@ jobs:
       # sbc_<id>.webp 直拼 cloud fileID，本步骤把当日新增 set 封面下载（真实浏览器过 CF）
       # 并上传到 fc27/images/ —— 没有这步，当天新 SBC 的封面在真机上全部缺图（CDN 真机取不到）。
       - name: Sync SBC Covers to Cloud Storage
-        timeout-minutes: 15
+        # 46 张封面每次都要从 fut.gg CDN 重新下载（runner 无缓存）：正常 52s；2026-12-24 实测 CDN 慢时 46×~22s=1021s 仍成功
+        # ⇒ 上限放 30 分钟只为防挂死（此前无超时），不误杀慢下载导致当天新封面漏传（上传步骤在下载之后）
+        timeout-minutes: 30
         if: ${{ steps.mode.outputs.skip_db != 'true' }}
         continue-on-error: true
         env:
