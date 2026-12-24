@@ -109,11 +109,13 @@ jobs:
           fi
 
       - name: Install dependencies
+        timeout-minutes: 10
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'   # 浏览器内核交给下一步单独装，避免此处重复下载
         run: npm install
 
       - name: Unit tests (签名与差异归类)
+        timeout-minutes: 10
         id: unit-tests
         # R113（2026-10-13）：测试降级为"可失败旁路"——不再当发布门禁。
         # 即便单测失败也放行后续 scrape/上云/落库，避免一次测试 bug 饿死全量更新（#112–#114 事故）。
@@ -126,6 +128,7 @@ jobs:
       # ② 若仓库配置了 WECOM_WEBHOOK（企业微信群机器人 Webhook URL）则额外推手机消息；
       #    未配置则仅日志告警，不报错、不阻断。
       - name: Alert on unit-test failure
+        timeout-minutes: 5
         # 注意：unit-tests 步设了 continue-on-error: true，失败时其 conclusion 仍为 success，
         # 必须用 outcome（步骤真实结果，不受 continue-on-error 影响）才能检测到失败。
         if: always() && steps['unit-tests'].outcome == 'failure'
@@ -157,6 +160,7 @@ jobs:
       # 前置检查：先确认这套凭证能不能看到目标环境、有没有数据库操作权限。
       # 放在抓取之前 —— 凭证有问题时几秒就失败，不用白等 6 分钟抓取再报错。
       - name: Preflight (云开发凭证体检)
+        timeout-minutes: 5
         id: preflight
         env:
           TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
@@ -173,6 +177,7 @@ jobs:
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
       - name: Install Playwright Chromium
+        timeout-minutes: 15
         run: npx playwright install --with-deps chromium
 
       # ===== R29k-A（2026-09-27 顺序重排）：SBC / Evolutions 整条链提到球员主链之前 =====
@@ -186,6 +191,7 @@ jobs:
       # SBC / Evolutions 抓取（与球员管线同一套真实浏览器过 CF 机制，独立步骤、独立浏览器）
       # 输出 cloud-data/fc27/sbcs.json + evolutions.json + sbc_evo_summary.json
       - name: Scrape SBC & Evolutions (real browser bypass Cloudflare)
+        timeout-minutes: 10
         if: ${{ steps.mode.outputs.skip_db != 'true' }}
         continue-on-error: true
         run: node scripts/scrape_sbc_evolutions.js --ver 27
@@ -195,6 +201,7 @@ jobs:
       # 回填 choicePlayers 进 sbcs.json。失败不致命（continue-on-error），不影响 SBC 列表上云。
       # 独立步骤：与 scrape 解耦，可单独重跑，不碰已稳定的生产管线。
       - name: Enrich SBC Player Pick choices (real browser bypass Cloudflare)
+        timeout-minutes: 10
         if: ${{ steps.mode.outputs.skip_db != 'true' }}
         continue-on-error: true
         env:
@@ -238,6 +245,7 @@ jobs:
       # sbc_<id>.webp 直拼 cloud fileID，本步骤把当日新增 set 封面下载（真实浏览器过 CF）
       # 并上传到 fc27/images/ —— 没有这步，当天新 SBC 的封面在真机上全部缺图（CDN 真机取不到）。
       - name: Sync SBC Covers to Cloud Storage
+        timeout-minutes: 15
         if: ${{ steps.mode.outputs.skip_db != 'true' }}
         continue-on-error: true
         env:
@@ -256,6 +264,7 @@ jobs:
       # 发布的新数据覆盖回去（端上 Daily/Weekly 任务因此消失）。故发布前先重抓一轮；
       # continue-on-error：抓取失败回落仓库文件，不阻断主链（与发布步同条件、同容忍度）。
       - name: Refresh objectives from fut.gg (best-effort)
+        timeout-minutes: 10
         if: ${{ steps.mode.outputs.skip_db != 'true' }}
         continue-on-error: true
         env:
@@ -264,6 +273,7 @@ jobs:
         run: node scripts/gen_objectives.js 27
 
       - name: Publish SBC/Evolutions static JSON (Phase 1, after scrape)
+        timeout-minutes: 15
         if: ${{ steps.mode.outputs.skip_db != 'true' }}
         continue-on-error: true
         env:
@@ -279,6 +289,7 @@ jobs:
       # 解决「详情接口临时异常→列表签名不变→脏值永久滞留」的 ABA 问题（不依赖具体数值99）。
       # continue-on-error：对账失败不阻断主抓取（fetch_ci.js 侧名单缺失也会 fail-open 跳过）。
       - name: Reconcile detail faces (force re-scrape suspicious)
+        timeout-minutes: 15
         if: ${{ steps.mode.outputs.skip_fetch != 'true' && steps.mode.outputs.skip_db != 'true' }}
         continue-on-error: true
         env:
@@ -316,6 +327,7 @@ jobs:
           exit $ec
 
       - name: Shape data (offline)
+        timeout-minutes: 5
         id: shape
         if: ${{ steps.mode.outputs.skip_db != 'true' }}
         run: node scripts/fetch_futgg.js --from-dump fc27_dump.json --ver 27 --no-local
@@ -384,6 +396,7 @@ jobs:
       # 允许失败（continue-on-error）——脚本会把「已成功」的部分写进 images.json，
       # 下次运行按清单续传，不会重复也不会漏。
       - name: Upload player images to Cloud Storage
+        timeout-minutes: 25
         if: ${{ steps.mode.outputs.skip_images != 'true' }}
         continue-on-error: true
         env:
@@ -395,6 +408,7 @@ jobs:
       # 稀有度小卡面（筛选弹层用）：fetch_ci 阶段 4b 已按清单增量下载到 images_out/rarity_{id}.webp，
       # 这里原样上传云存储 fc{ver}/images/。数量只有几~几十张、秒级完成；任何一张失败下次自动补。
       - name: Upload rarity card faces to Cloud Storage
+        timeout-minutes: 10
         continue-on-error: true
         env:
           TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
@@ -411,6 +425,7 @@ jobs:
       #    只在 full 模式才更新的 players.json（历史上是 10000 条截断快照）—— 否则新出现的
       #    无像球员不在那份文件里，永远拿不到 _np.webp，端上会显示空白。
       - name: Build no-portrait cards to Cloud Storage
+        timeout-minutes: 15
         if: ${{ steps.mode.outputs.run_np == 'true' }}
         continue-on-error: true
         env:
@@ -422,6 +437,7 @@ jobs:
       # 结果写云库 dicts/names，端上启动拉取后立即生效 —— **新联赛/新国家不用重新发版**。
       # 必须放在落库之后（要扫当天最新数据）。
       - name: Sync i18n names to cloud (auto-translate new leagues/clubs/nations)
+        timeout-minutes: 15
         if: ${{ steps.mode.outputs.skip_db != 'true' }}
         # R104 修复（2026-10-08）：sync_i18n 拉 Gitee 现已加 30s 超时，即便失败也应放行后续
         # （roster 预热 / 图片上传 / 无像卡 / commit 不该被译名补齐拖死）。降级由脚本内部 catch 完成。
@@ -445,6 +461,7 @@ jobs:
       # （上传云存储 + 写 meta 文档，投影与 get_players schema 9 一致），ts = 当日数据时间。
       # 必须放在 upload_db 之后（要用当天最新数据构建）。
       - name: Warm up roster payload (rebuild after daily upload)
+        timeout-minutes: 10
         if: ${{ steps.mode.outputs.skip_db != 'true' }}
         continue-on-error: true
         env:
@@ -457,6 +474,7 @@ jobs:
       # 球星卡册卡池（2026-11-30）：从当天云库重建 card_pool.json 上云（动态卡池总量 + 分层）。
       # 端上 cloudJson 直读 + 云函数 card_gift 发卡共用这份，必须放在 upload_db 之后（同一份最新快照）。
       - name: Generate card_pool.json for cardbook
+        timeout-minutes: 10
         id: gen-card-pool
         if: ${{ steps.mode.outputs.skip_db != 'true' }}
         continue-on-error: true
@@ -468,6 +486,7 @@ jobs:
 
       # 规则125A：continue-on-error 必须配 outcome 显式告警，否则静默失败
       - name: Alert if card_pool generation failed
+        timeout-minutes: 5
         if: always() && steps['gen-card-pool'].outcome == 'failure'
         run: |
           echo "::error::球星卡册卡池生成失败（已被 continue-on-error 放行）。端上卡池总量/发卡可能停留在旧数据，需人工排查云上传。失败 run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
@@ -479,6 +498,7 @@ jobs:
       # 顺序约束：必须在 Warm up roster **之后** —— 两份文件取自同一份 DB 快照，永不错位。
       # 只读云库，不与 upload_db 抢。⚠️ 端上要能取到还需部署 cloudfunctions/squad_meta（整目录上传）。
       - name: Gen squad chem (eaIds for squad/tactics module)
+        timeout-minutes: 25
         if: ${{ steps.mode.outputs.skip_db != 'true' }}
         continue-on-error: true
         env:
@@ -491,6 +511,7 @@ jobs:
       # 注意：必须放在落库成功之后。快照只有在数据确实写进数据库后才能推进，
       # 否则一旦落库失败，下次增量会误判「无变化」而永久漏数据。
       - name: Commit version history
+        timeout-minutes: 10
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -561,6 +582,7 @@ jobs:
       # 仅当配置了 HC_PING_URL 才 ping；未配则空跑跳过，不破坏既有流程。
       # continue-on-error：ping 失败绝不影响本次已完成的同步。
       - name: Ping healthchecks (Daily succeeded)
+        timeout-minutes: 5
         if: success()
         continue-on-error: true
         env:
@@ -577,6 +599,7 @@ jobs:
       # 昨日 23:05 的旧值，会致 03:05 探针把 job1 已处理的数据误判为"变化"→ 冗余重跑 fetch-fc27
       # （白扫一次全表 19,860 次 DB 读）。reseed 由 job1 事件驱动，不新增定时任务，不违反探针 cron 只跑 3-24 的约定。
       - name: Anchor probe baseline (reseed after daily sync)
+        timeout-minutes: 5
         if: success()
         continue-on-error: true
         env:
@@ -599,6 +622,7 @@ jobs:
       #   · continue-on-error：gen-payload 作业失败（如 dicts 暂缺）绝不影响本次每日同步的结果。
       #   · refresh-hotboard 自身有 concurrency 组（cancel-in-progress:false），若恰与 30 分钟定时器撞车会排队，不会互相覆盖。
       - name: Refresh home_new/home_hot (trigger Refresh Hotboard once)
+        timeout-minutes: 5
         if: ${{ steps.mode.outputs.skip_db != 'true' }}
         continue-on-error: true
         env:
@@ -619,6 +643,7 @@ jobs:
       #   · continue-on-error：不影响本次每日同步结果。
       #   · skip_db=true 时本步跳过（不改球员数据，无需重建弹窗）。
       - name: Generate daily content payload
+        timeout-minutes: 10
         id: gen-daily
         if: ${{ steps.mode.outputs.skip_db != 'true' }}
         continue-on-error: true
@@ -636,6 +661,7 @@ jobs:
       # 用 outcome（不受 continue-on-error 影响）检测真实失败，经 GitHub ::error:: 注解 + 企业微信 + Server酱
       # 三通道推送，避免再静默。
       - name: Alert on daily-content failure
+        timeout-minutes: 5
         if: always() && steps['gen-daily'].outcome == 'failure'
         env:
           WECOM_WEBHOOK: ${{ secrets.WECOM_WEBHOOK }}
@@ -674,6 +700,7 @@ jobs:
       #   重试一次：Fetch exit 10（429/CF/网络重试耗尽）或无 exit_code（步骤超时被杀）、后续步骤（Upload DB/提交等）失败
       #   防循环：重试轮带 inputs.retry=1，若重试轮仍失败则本步跳过（不再派发）
       - name: Retry once if transient failure
+        timeout-minutes: 5
         id: retry
         if: failure() && github.event.inputs.retry != '1'
         env:
@@ -718,6 +745,7 @@ jobs:
           fi
 
       - name: Show run summary
+        timeout-minutes: 5
         if: always()
         run: |
           cat cloud-data/fc27/changes.json || true
@@ -733,6 +761,7 @@ jobs:
       # 仅当仓库配置了 SCT_SENDKEY（Server酱 SendKey，存为 Secret）才实际推送；
       # 未配置则空跑跳过、不报错、不影响既有流程。
       - name: Notify on job failure (Server酱)
+        timeout-minutes: 5
         if: failure()
         env:
           SCT_SENDKEY: ${{ secrets.SCT_SENDKEY }}

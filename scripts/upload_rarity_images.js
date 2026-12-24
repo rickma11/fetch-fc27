@@ -24,11 +24,10 @@ const cloudbase = require('@cloudbase/node-sdk');
 const { resolve } = require('./tcb_env');
 const imgLib = require('./images');
 
-const cred = resolve();
-if (cred.missing.length) {
-  console.error(cred.hint);
-  process.exit(1);
-}
+// ⚠️ 凭证解析与 cloudbase.init 必须留在主流程内（见下方 (async () => { ... })），不要在模块顶层调用：
+//    test/rarity_upload.test.js 会 require 本模块导出纯函数，而 CI 的 Unit tests 步骤没有 TCB 凭证；
+//    顶层 resolve() + process.exit(1) 会让 npm test 在 CI 恒失败（每日误报 Server酱 告警）。
+//    此处只保留纯函数与常量，require 本模块不再需要任何云开发凭证。
 
 function argVer() {
   const a = process.argv.find(x => x.startsWith('--ver='));
@@ -45,15 +44,18 @@ const CONC = Math.max(1, Number(process.env.FC_IMG_UP_CONC || 10));
 // 云存储桶前缀：与 audit_images.js / gen_card_pool.js 同口径构造。
 // ⚠️ fileID 形如 cloud://<env>.<bucket>/<cloudPath>，bucket 后缀没法凭空拼（见 delete_simple_images.js
 //    头注：曾尝试硬编码失败），故沿用仓库既有约定 '636c-' + envId + '-1475854307'。
-const BUCKET = '636c-' + cred.ENV_ID + '-1475854307';
-const CLOUD_PREFIX = 'cloud://' + cred.ENV_ID + '.' + BUCKET + '/fc' + VER + '/images/';
-
-const app = cloudbase.init({
-  env: cred.ENV_ID,
-  secretId: cred.SECRET_ID,
-  secretKey: cred.SECRET_KEY,
-  timeout: 120000
-});
+// 按需初始化（只在真正上传的主流程里调用，require 模块时不触碰凭证/SDK）。
+function initCloud(cred, ver) {
+  const app = cloudbase.init({
+    env: cred.ENV_ID,
+    secretId: cred.SECRET_ID,
+    secretKey: cred.SECRET_KEY,
+    timeout: 120000
+  });
+  const bucket = '636c-' + cred.ENV_ID + '-1475854307';
+  const prefix = 'cloud://' + cred.ENV_ID + '.' + bucket + '/fc' + ver + '/images/';
+  return { app, prefix };
+}
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -98,12 +100,12 @@ module.exports = { pickExisting, planUploads };
  * ⚠️ 查询失败**不**当作「不存在」的静默跳过源：查不到就返回空集 ⇒ 全部照常上传（安全方向退化，
  *    宁可多传一次也不漏传）。这与 sync_sbc_covers.js 的跳过口径一致。
  */
-async function existingOnCloud(names) {
+async function existingOnCloud(ctx, names) {
   const hit = new Set();
   if (!names.length) return hit;
   try {
-    const fileList = names.map(n => CLOUD_PREFIX + n);
-    const r = await app.getTempFileURL({ fileList });
+    const fileList = names.map(n => ctx.prefix + n);
+    const r = await ctx.app.getTempFileURL({ fileList });
     const got = pickExisting(r, names);
     hit.clear();
     got.forEach(n => hit.add(n));
@@ -115,8 +117,16 @@ async function existingOnCloud(names) {
 }
 
 (async () => {
-  // 被 require 时（单测）只导出纯函数，不跑上传主流程。
+  // 被 require 时（单测）只导出纯函数，不跑上传主流程，也不解析凭证。
   if (require.main !== module) return;
+
+  // 凭证解析放在主流程内：缺凭证仍立即失败，但不影响单测 require 纯函数。
+  const cred = resolve();
+  if (cred.missing.length) {
+    console.error(cred.hint);
+    process.exit(1);
+  }
+  const ctx = initCloud(cred, VER);
 
   // 只挑 rarity_<内容hash>.webp（球员图片是纯数字/带后缀命名，不会误伤）
   const files = (fs.existsSync(IMG_DIR) ? fs.readdirSync(IMG_DIR) : [])
@@ -127,7 +137,7 @@ async function existingOnCloud(names) {
   }
 
   // ① 云端已存在 ⇒ 跳过（同名即同内容，跳过安全）
-  const existed = await existingOnCloud(files);
+  const existed = await existingOnCloud(ctx, files);
   const todo = files.filter(n => !existed.has(n));
   const skipped = files.length - todo.length;
   console.log(`待上传稀有度卡面 ${todo.length} 张（跳过已存在 ${skipped}）→ fc${VER}/images/`);
@@ -149,7 +159,7 @@ async function existingOnCloud(names) {
       let ok = false, lastErr = null;
       for (let t = 1; t <= MAX_TRY && !ok; t++) {
         try {
-          await app.uploadFile({ cloudPath, fileContent: fs.readFileSync(local) });
+          await ctx.app.uploadFile({ cloudPath, fileContent: fs.readFileSync(local) });
           ok = true;
         } catch (e) {
           lastErr = e;
