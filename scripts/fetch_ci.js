@@ -660,6 +660,7 @@ function readResolved() {
     } catch (e) { /* 清单缺失不致命，仅失去置顶能力 */ }
     const tasks = [];
     const taskMeta = {};
+    const listItemByEa = {};   // eaId → 列表条目（下载不齐时用于撤销 it.cardSig，防 DB 先有签名却无图）
     const typeOrder = {};
     types.forEach((t, i) => { typeOrder[t.key] = i; });
     for (const it of listRes.items) {
@@ -672,6 +673,7 @@ function readResolved() {
       if (holoMap[eaId]) it.holoCardImagePath = String(holoMap[eaId]);
       const sig = imgLib.imgSigOf(it);
       if (!sig) continue;                                   // 该球员没有图片字段
+      listItemByEa[eaId] = it;
       // 会升级的卡：强制重传（不被签名跳过）。原因：此前的签名曾记入「含 OVR」值但云端 _card.webp
       // 未真正覆盖，导致「签名匹配→跳过」死锁；且升级卡 OVR 会变，强制可确保云端始终是最新脸。
       // 升级卡数量极少，开销可忽略。
@@ -767,10 +769,20 @@ function readResolved() {
       fs.mkdirSync(IMG_DIR, { recursive: true });
       const probeFile = path.join(IMG_DIR, '_probe.bin');
       let channel = await dl.probe(ctx, page, sink, tasks[0].url, probeFile, UA);
+      if (!channel) {
+        // 2026-12-25 加固：CF/429 限流是瞬态的，退避 3s 再重探一次
+        console.error('[img] 三通道首次探测均不可用，退避 3s 后重探…');
+        await sleep(3000);
+        channel = await dl.probe(ctx, page, sink, tasks[0].url, probeFile, UA);
+      }
       try { fs.unlinkSync(probeFile); } catch (e) { }
       if (channel === 'C') await dl.disableCache(ctx, page);
       if (!channel) {
-        console.error('三种图片下载通道全部不可用，跳过图片下载（数据同步不受影响）');
+        // 通道全挂 ⇒ 新卡会无图入库且按 images.json 跳过，归为瞬态 exit 10
+        // ⇒ workflow 的 Retry once if transient failure 自动重试一次（retry=1 防死循环）
+        console.error('::error::[TRANSIENT] 三种图片下载通道全部不可用（含重探），退出码 10（交由 workflow 自动重试一次）');
+        await browser.close();
+        process.exit(10);
       } else {
         imgStats.channel = channel;
         const order = channel === 'A' ? ['A', 'B', 'C'] : channel === 'B' ? ['B', 'C', 'A'] : ['C', 'B', 'A'];
@@ -802,6 +814,7 @@ function readResolved() {
               try { fs.copyFileSync(t.file, t.aliasFile); }
               catch (e) { console.warn('[img] 签名图复制失败', t.eaId, String(e && e.message || e)); }
             }
+            t.ok = ok;
             if (ok) imgStats.done++;
             else {
               imgStats.failed++;
@@ -816,9 +829,23 @@ function readResolved() {
         await Promise.all(Array.from({ length: Math.min(IMG_CONC, tasks.length) }, worker));
         console.log('图片下载完成: 成功', imgStats.done, '| 失败', imgStats.failed,
           '| 共', Math.round(imgStats.bytes / 1048576), 'MB | 通道', channel);
+        // 探测可用但整批全败（如 CDN 后续全部 403/超时）⇒ 同样阻断本轮落库，避免无图数据污染
+        if (imgStats.done === 0 && imgStats.failed > 0) {
+          console.error('::error::[TRANSIENT] 图片任务全数失败（' + imgStats.failed + ' 张），退出码 10（交由 workflow 自动重试一次）');
+          await browser.close();
+          process.exit(10);
+        }
       }
 
-      // 交给 upload_images.js：只记录「真的下载成功」的文件
+      // 交给 upload_images.js：只记录「该球员全部任务都下载成功」的文件。
+      // 2026-12-24 修复（50609940 卡面 403 事故）：此前按单张文件存在记账、却写入整人完整签名，
+      // 头像成功 + 卡面 403 时仍被记成已完成 ⇒ 后续每日按签名跳过，云端永久缺 _card.webp。
+      const expected = {};
+      for (const t of tasks) {
+        const e = expected[t.eaId] || (expected[t.eaId] = { total: 0, ok: 0 });
+        e.total++;
+        if (t.ok && fs.existsSync(t.file) && (!t.aliasFile || fs.existsSync(t.aliasFile))) e.ok++;
+      }
       const index = {};
       for (const t of tasks) {
         if (!fs.existsSync(t.file)) continue;
@@ -828,8 +855,22 @@ function readResolved() {
         //   并据此判断「该球员的签名图确实在云端了」→ 才把签名并入 card_sigs.json 真源。
         if (t.aliasFile && fs.existsSync(t.aliasFile)) m.files.cardSig = path.basename(t.aliasFile);
       }
+      const incomplete = [];
+      for (const eaId of Object.keys(expected)) {
+        const e = expected[eaId];
+        if (e.ok === e.total) continue;
+        incomplete.push(eaId);
+        delete index[eaId];
+        delete cardSigsPending[String(eaId)];
+        const it = listItemByEa[eaId];
+        if (it) delete it.cardSig;   // 图不齐 ⇒ 不能让 DB 先带签名，否则端上请求不存在的签名图
+      }
+      if (incomplete.length) {
+        console.log('[img] 图片不完整，已排除（下轮自动重试）:', incomplete.length, '人',
+          incomplete.slice(0, 10).join(','));
+      }
       fs.writeFileSync(path.join(IMG_DIR, '_tasks.json'), JSON.stringify(index));
-      // 本次检出换脸的签名写 pending（待上传确认后并入 card_sigs.json 真源）
+      // 本次检出换脸且下载完整的签名写 pending（待上传确认后并入 card_sigs.json 真源）
       if (Object.keys(cardSigsPending).length) {
         imgLib.writeCardSigsPending(VER, cardSigsPending);
         console.log('[img] 本次换脸签名(pending):', Object.keys(cardSigsPending).length, '人');
