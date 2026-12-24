@@ -33,7 +33,7 @@ t('不完整球员排除出 _tasks.json 与 pending，并撤销 it.cardSig', () 
 });
 t('三通道探测失败会退避重探，仍全挂则 exit 10', () => {
   const probeSeg = ciSrc.slice(ciSrc.indexOf('let channel = await dl.probe'), ciSrc.indexOf('const expected = {};'));
-  assert.ok(/await sleep\(3000\);/.test(probeSeg), '缺退避重探');
+  assert.ok(/await new Promise\(r => setTimeout\(r, 3000\)\);/.test(probeSeg), '缺退避重探（须用内联 Promise，runImageStage 无局部 sleep）');
   assert.ok(/两次|含重探/.test(probeSeg) && /process\.exit\(10\)/.test(probeSeg), '全挂未 exit 10');
 });
 t('探测可用但整批全败也 exit 10', () => {

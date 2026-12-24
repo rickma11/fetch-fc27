@@ -772,7 +772,7 @@ function readResolved() {
       if (!channel) {
         // 2026-12-25 加固：CF/429 限流是瞬态的，退避 3s 再重探一次
         console.error('[img] 三通道首次探测均不可用，退避 3s 后重探…');
-        await sleep(3000);
+        await new Promise(r => setTimeout(r, 3000));   // runImageStage 作用域内无局部 sleep，勿用 sleep()
         channel = await dl.probe(ctx, page, sink, tasks[0].url, probeFile, UA);
       }
       try { fs.unlinkSync(probeFile); } catch (e) { }
