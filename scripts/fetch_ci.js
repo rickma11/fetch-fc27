@@ -126,7 +126,8 @@ function readResolved() {
   if (!passed) {
     await browser.close();
     console.error('未能通过 Cloudflare（可能弹了交互式验证），退出');
-    process.exit(1);
+    console.log('::error::[TRANSIENT] Cloudflare 30 次探测未通过，退出码 10（瞬态，可由重试步骤自动重试）');
+    process.exit(10);
   }
 
   // ---------- 阶段 1：抓全量列表（按 overall 分桶翻页，绕过 max_result_window=10000）----------
@@ -151,7 +152,7 @@ function readResolved() {
     // 每个 OVR 桶命中数远小于 10000，桶内翻页不会越窗；全部桶并集即完整名单（含低 OVR 的 81426 等）。
     const OVR_MAX = 99;
 
-    const items = [], seen = new Set(), failedOvr = [];
+    const items = [], seen = new Set(), incompleteOvr = new Map();  // ovr -> 中断页码
     // push 返回「本次新增（去重后）条数」——用于识别 fut.gg 的越界页行为（见 fetchBucket 注释）。
     const push = arr => { let added = 0; for (const it of arr) if (it && !seen.has(it.eaId)) { seen.add(it.eaId); items.push(it); added++; } return added; };
     push(first);  // 第 1 页（无过滤）的卡也并入，下方分桶会去重
@@ -163,11 +164,11 @@ function readResolved() {
     //    高 OVR 桶（91~99 合计才 ~45 人）白跑上万个请求、进度日志永远停在「累计 45」，
     //    还大幅抬高被限流概率（中段桶正是被这些空转拖慢/触发 429）。
     //    改法：**连续 2 页都没有新增（整页全为已见球员）** 即判定到桶末 → 空转从 2000 页降到 2~3 页。
-    // 韧性：某页连续失败时指数退避重试；若该桶首页（pg=1）三次都失败，记进 failedOvr，
-    // 稍后由下方兜底循环用更长退避整体重试一次，避免中段 OVR（请求量最大、最易被限流）整桶丢失。
-    async function fetchBucket(ovr) {
+    // 韧性：某页连续失败时指数退避重试；任一分页（首页或中段）3 次仍失败都记入 incompleteOvr，
+    // 稍后由下方兜底循环用更长退避从断点页续翻一次；仍不全则整轮中止（绝不带残缺名单落库）。
+    async function fetchBucket(ovr, startPg) {
       let dup = 0, got = 0;                     // dup=连续零新增页数；got=本桶累计新增
-      for (let pg = 1; pg <= 2000; pg++) {
+      for (let pg = (startPg || 1); pg <= 2000; pg++) {
         let added = -1;                         // -1 = 本页请求未成功
         for (let attempt = 0; attempt < 3 && added < 0; attempt++) {
           try {
@@ -175,20 +176,21 @@ function readResolved() {
             if (r.ok) {
               const j = await r.json();
               if (Array.isArray(j.data) && j.data.length) { added = push(j.data); }
-              else return;                       // 真空页 = 桶末页
-            } else if (r.status === 404) { return; }
+              else { incompleteOvr.delete(ovr); return; }   // 真空页 = 桶末页
+            } else if (r.status === 404) { incompleteOvr.delete(ovr); return; }
             else { await sleep(400 * Math.pow(2, attempt)); }   // 指数退避：400/800/1600ms
           } catch (e) { await sleep(400 * Math.pow(2, attempt)); }
         }
         if (added < 0) {
-          // 仅首页失败记为需重试（中段桶限流多发于此）
-          if (pg === 1) failedOvr.push(ovr);
+          // 任一分页失败都算中断桶（不只首页）：中段页断掉会让该桶后半段球员整段缺失
+          incompleteOvr.set(ovr, pg);
           console.log(`  OVR ${ovr} 中断：本桶 ${got} 人（第 ${pg} 页请求失败，累计 ${seen.size}）`);
           return;
         }
         got += added;
         if (added === 0) {
           if (++dup >= 2) {                      // 连续 2 页全为已见 → 桶末（fut.gg 越界页会重复末页内容）
+            incompleteOvr.delete(ovr);
             console.log(`  OVR ${ovr} 完成：本桶 ${got} 人（翻至第 ${pg} 页判定结束，累计 ${seen.size}）`);
             return;
           }
@@ -209,15 +211,17 @@ function readResolved() {
     }
     const bucketCount = OVR_MAX - OVR_MIN + 1;
     await Promise.all(Array.from({ length: Math.min(LIST_CONC, bucketCount) }, w));
-    // 限流兜底：首页失败的桶（多为中段 OVR）集中用更长退避整体重试一次，尽量不丢球员
-    if (failedOvr.length) {
-      console.log('⚠️ 首页失败桶 ' + failedOvr.length + ' 个（OVR: ' + failedOvr.join(',') + '），退避 3s 后重试…');
-      for (const ovr of failedOvr) {
+    // 限流兜底：中断桶（首页或中段页失败，多为 429/CF）集中退避后从断点页续翻一次，尽量不丢球员
+    if (incompleteOvr.size) {
+      const retryList = [...incompleteOvr.entries()];
+      console.log('⚠️ 中断桶 ' + retryList.length + ' 个（OVR: ' + retryList.map(x => x[0]).join(',') + '），退避 3s 后从断点页续翻…');
+      for (const [ovr, pg] of retryList) {
         await sleep(3000);
-        await fetchBucket(ovr);
+        await fetchBucket(ovr, pg);
       }
     }
-    console.log('分桶翻页完成: OVR ' + OVR_MAX + '→' + OVR_MIN + ' 共 ' + bucketCount + ' 桶' + (failedOvr.length ? '（已重试 ' + failedOvr.length + ' 个失败桶）' : ''));
+    const stillIncomplete = [...incompleteOvr.entries()];   // [ovr, pg]
+    console.log('分桶翻页完成: OVR ' + OVR_MAX + '→' + OVR_MIN + ' 共 ' + bucketCount + ' 桶' + (stillIncomplete.length ? '，⚠️ 仍不完整 ' + stillIncomplete.length + ' 桶（OVR: ' + stillIncomplete.map(x => x[0]).join(',') + '）' : ''));
     console.log('列表抓取完成，去重后', items.length, '人');
 
     // 「卡片来源」字段自检：确认列表接口真的回传了 isSbc / isObjective / isSeasonPass。
@@ -235,8 +239,18 @@ function readResolved() {
       console.log('⚠️ 列表接口未回传来源标记（isSbc/isObjective 全缺失）→ 卡片来源筛选将全部落「卡池」');
     }
 
-    return { items, meta, pageSize, totalPages: null, count: items.length };
+    return { items, meta, pageSize, totalPages: null, count: items.length, incomplete: stillIncomplete };
   }, { BASE, LIST_CONC, OVR_MIN });
+
+  // ---------- 列表完整度守卫（2026-12-24）：任一分页/整桶重试后续翻仍失败 → 本轮名单不完整，直接中止 ----------
+  // 残缺名单交给 fetch_futgg 会把「没抓到的卡」判成下架（removedIds）→ upload_db 误删云库球员（不可逆）。
+  // 归为瞬态失败：exit 10（workflow 重试步骤据此自动重试一次）。
+  if (Array.isArray(listRes.incomplete) && listRes.incomplete.length) {
+    console.log('::error::[TRANSIENT] 分桶翻页仍有 ' + listRes.incomplete.length + ' 个中断桶（OVR: ' + listRes.incomplete.map(x => x[0]).join(',') + '），名单不完整，已阻断写入');
+    console.error('⚠️ 中断桶名单：' + listRes.incomplete.map(x => 'OVR ' + x[0] + '@p' + x[1]).join(', '));
+    await browser.close();
+    process.exit(10);
+  }
 
   // ---------- 安全闸：列表抓取异常偏少，一律阻断，避免把云库写成残缺数据 ----------
   // 正常全量名单约 21000 人；若中段 OVR 桶被限流/遗漏，listRes.items 会远小于此。
@@ -249,8 +263,10 @@ function readResolved() {
   if (listRes.items.length < 19000) {
     console.error('⚠️ 列表抓取异常偏少（' + listRes.items.length + ' 人，预期 ~21000）——疑似中段 OVR 桶被限流/遗漏。');
     console.error('⚠️ 已阻断全量落库，防止云库被清空成残缺数据。请检查网络/限流后重跑（韧性重试已记录失败桶）。');
+    // 数据异常（非网络重试耗尽）：exit 20 → workflow 不自动重试，交人工/次日排查
+    console.log('::error::[DATA] 列表条数 < 19000，退出码 20（数据守卫，确定性错误，不自动重试）');
     await browser.close();
-    process.exit(1);
+    process.exit(20);
   }
 
   // ---------- 全息卡采集结果的跨阶段传递（阶段 3.5 产出 → 图片阶段 / dump 消费）----------

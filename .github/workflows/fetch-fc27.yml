@@ -14,6 +14,10 @@ on:
         description: '本次最多下载多少张图片，0=不限（默认不限，日常增量全量背图）'
         type: string
         default: '0'
+      retry:
+        description: '内部用：自动重试标记（1=本轮为失败后的重试，若再失败不再派发，防循环）'
+        type: string
+        default: ''
 permissions:
   contents: write
   actions: write
@@ -153,11 +157,20 @@ jobs:
       # 前置检查：先确认这套凭证能不能看到目标环境、有没有数据库操作权限。
       # 放在抓取之前 —— 凭证有问题时几秒就失败，不用白等 6 分钟抓取再报错。
       - name: Preflight (云开发凭证体检)
+        id: preflight
         env:
           TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
           TCB_SECRET_ID: ${{ secrets.TCB_SECRET_ID }}
           TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
         run: node scripts/tcb_whoami.js
+
+      # Chromium 缓存（2026-12-24 提速）：每次都是全新 runner，不缓存就得现下现装（实测好日 14s、坏日 3.1 分钟）。
+      # key 跟随 Playwright 版本（package-lock hash）；未命中自动回退重新安装，不影响正确性。
+      - name: Cache Playwright Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
@@ -275,8 +288,11 @@ jobs:
         run: node scripts/detail_reconcile.js --ver 27
 
       - name: Fetch FC27 via real browser (bypass Cloudflare)
+        id: fetch
         # no-portrait-only 跳过整个抓取（直接基于云存储已有卡面建无像卡）
         if: ${{ steps.mode.outputs.skip_fetch != 'true' }}
+        # 超时兜底（2026-12-24）：正常 3~7 分钟，30 分钟留 4 倍余量；超时被杀后由重试步骤判为「超时型瞬态」自动重试一次
+        timeout-minutes: 30
         env:
           FC_MODE: ${{ steps.mode.outputs.db_mode }}
           # data-only 时 FC_IMG=0：fetch_ci.js 跳过阶段 4 图片下载（数据 dump 不受影响）
@@ -288,9 +304,19 @@ jobs:
           FC_IMG_TYPES: 'portrait,card'
           FC_IMG_CONC: '10'
           FC_IMG_MAX: ${{ steps.mode.outputs.img_max }}
-        run: node scripts/fetch_ci.js
+          # 抓取并发（2026-12-24 提速）：默认 5 → 8；若 429 增多改回 '5' 即可（无需改代码）
+          FC_LIST_CONC: '8'
+          FC_DET_CONC: '8'
+        run: |
+          set +e
+          node scripts/fetch_ci.js
+          ec=$?
+          set -e
+          echo "exit_code=$ec" >> "$GITHUB_OUTPUT"
+          exit $ec
 
       - name: Shape data (offline)
+        id: shape
         if: ${{ steps.mode.outputs.skip_db != 'true' }}
         run: node scripts/fetch_futgg.js --from-dump fc27_dump.json --ver 27 --no-local
 
@@ -643,6 +669,54 @@ jobs:
             echo "[告警降级] 未配置 DINGTALK_WEBHOOK，不推送钉钉。如需钉钉群通知请加仓库 Secret DINGTALK_WEBHOOK。"
           fi
 
+      # 失败分类 + 自动重试一次（2026-12-24）：只对「瞬态/超时」重派一次；确定性错误不重试
+      #   不重试：Preflight 凭证失败、Shape 脚本异常、Fetch exit 20（数据守卫）/exit 1（脚本异常）
+      #   重试一次：Fetch exit 10（429/CF/网络重试耗尽）或无 exit_code（步骤超时被杀）、后续步骤（Upload DB/提交等）失败
+      #   防循环：重试轮带 inputs.retry=1，若重试轮仍失败则本步跳过（不再派发）
+      - name: Retry once if transient failure
+        id: retry
+        if: failure() && github.event.inputs.retry != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE_INPUT: ${{ github.event.inputs.mode }}
+          FETCH_EC: ${{ steps.fetch.outputs.exit_code }}
+          PREFLIGHT_OUTCOME: ${{ steps.preflight.outcome }}
+          FETCH_OUTCOME: ${{ steps.fetch.outcome }}
+          SHAPE_OUTCOME: ${{ steps.shape.outcome }}
+        run: |
+          echo "retried=false" >> "$GITHUB_OUTPUT"
+          if [ "$PREFLIGHT_OUTCOME" = "failure" ]; then
+            echo "::warning::Preflight 失败（凭证/环境确定性错误），不自动重试"
+            exit 0
+          fi
+          if [ "$SHAPE_OUTCOME" = "failure" ]; then
+            echo "::warning::Shape 失败（代码/数据异常，确定性错误），不自动重试"
+            exit 0
+          fi
+          if [ "$FETCH_OUTCOME" = "failure" ]; then
+            if [ "$FETCH_EC" = "10" ] || [ -z "$FETCH_EC" ]; then
+              echo "Fetch 失败 exit_code=${FETCH_EC:-无（步骤超时被杀）} → 判为瞬态/超时，自动重试一次"
+            else
+              echo "::warning::Fetch 失败 exit_code=$FETCH_EC（20=数据守卫 / 1=脚本异常，确定性错误）→ 不自动重试"
+              exit 0
+            fi
+          else
+            echo "Fetch 未失败，失败发生在后续步骤（Upload DB / 提交等）→ 判为可重试，自动重试一次"
+          fi
+          PAYLOAD=$(printf '{"ref":"main","inputs":{"mode":"%s","retry":"1"}}' "${MODE_INPUT}")
+          HTTP=$(curl -sS -o /tmp/dispatch.out -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/fetch-fc27.yml/dispatches" \
+            -d "$PAYLOAD")
+          echo "自动重试 dispatch http=$HTTP"
+          if [ "$HTTP" = "204" ] || [ "$HTTP" = "200" ]; then
+            echo "retried=true" >> "$GITHUB_OUTPUT"
+          else
+            cat /tmp/dispatch.out || true
+            echo "::warning::自动重试 dispatch 失败 http=$HTTP"
+          fi
+
       - name: Show run summary
         if: always()
         run: |
@@ -662,7 +736,11 @@ jobs:
         if: failure()
         env:
           SCT_SENDKEY: ${{ secrets.SCT_SENDKEY }}
+          RETRIED: ${{ steps.retry.outputs.retried }}
+          RETRY_FLAG: ${{ github.event.inputs.retry }}
         run: |
+          RETRY_NOTE="自动重试: ${RETRIED:-未触发/确定性错误不重试}"
+          if [ "$RETRY_FLAG" = "1" ] && [ "${{ steps.retry.outcome }}" = "skipped" ]; then RETRY_NOTE="本轮为重试轮（retry=1），不再重试，请人工排查"; fi
           if [ -z "$SCT_SENDKEY" ]; then
             echo "[跳过] 未配置 SCT_SENDKEY，不推送 Server酱。请在仓库 Settings → Secrets and variables → Actions 添加仓库 Secret：名称 SCT_SENDKEY，值 = 你的 Server酱 SendKey（形如 SCTxxxx...）。"
             exit 0
@@ -671,5 +749,5 @@ jobs:
           #    实测 GET 正常返回 {"code":0}，故用 -G 把 --data-urlencode 当作查询参数。
           curl -s -G -o /dev/null -w "SCT(http): %{http_code}\n" \
             --data-urlencode "title=【OAO fetch-fc27】每日同步失败" \
-            --data-urlencode "desp=Daily 任务异常退出，需尽快排查。run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --data-urlencode "desp=Daily 任务异常退出，需尽快排查。${RETRY_NOTE}。run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
             "https://sctapi.ftqq.com/$SCT_SENDKEY.send"

@@ -101,32 +101,47 @@ const docs = sets.map(s => Object.assign({}, s, { _id: String(s.id), _fetchedAt:
   //   ⚠️ 局部 update 不抹其他字段；与 sbcCost 同在 upload_db 之后执行，天然自愈。
   // 注意：cardSource/isSbc 也进了 roster 投影（schema 17，cardSource:true / isSbc 无），
   //   改完须重跑 warm_roster 让首屏静态 roster 同步（否则新用户首屏仍读旧 POOL）。
-  for (const ea of sbcEaIds) {
-    for (const c of ['players_fc' + VER, 'details_fc' + VER]) {
-      let done = false, lastErr = null;
-      for (let k = 1; k <= 3 && !done; k++) {
-        try {
-          await db.collection(c).where({ eaId: ea }).update({ cardSource: 'SBC', isSbc: true });
-          done = true;
-        } catch (e) { lastErr = e; await new Promise(r => setTimeout(r, 800 * k)); }
-      }
-      if (done) console.log('  UP', c, 'eaId=' + ea, 'cardSource=SBC isSbc=true');
-      else console.error('  FAIL', c, 'eaId=' + ea, (lastErr && lastErr.message) || lastErr);
-    }
+  // 并发回写（2026-12-24 提速）：原实现逐条 await（~425 人 × 2 集合 ≈ 850 次串行 update = 4.6~5.5 分钟）；
+  // 改为 8 并发 worker（可用 FC_SBC_COST_CONC 覆盖）。各条 update 互相独立，逐条 3 次重试语义不变。
+  const COST_CONC = Math.max(1, Number(process.env.FC_SBC_COST_CONC || 8));
+  async function runPool(tasks, fn) {
+    let i = 0;
+    await Promise.all(Array.from({ length: Math.min(COST_CONC, tasks.length) }, async () => {
+      while (i < tasks.length) { const t = tasks[i++]; await fn(t); }
+    }));
   }
+
+  const markTasks = [];
+  for (const ea of sbcEaIds) {
+    for (const c of ['players_fc' + VER, 'details_fc' + VER]) markTasks.push({ ea: ea, c: c });
+  }
+  await runPool(markTasks, async ({ ea, c }) => {
+    let done = false, lastErr = null;
+    for (let k = 1; k <= 3 && !done; k++) {
+      try {
+        await db.collection(c).where({ eaId: ea }).update({ cardSource: 'SBC', isSbc: true });
+        done = true;
+      } catch (e) { lastErr = e; await new Promise(r => setTimeout(r, 800 * k)); }
+    }
+    if (done) console.log('  UP', c, 'eaId=' + ea, 'cardSource=SBC isSbc=true');
+    else console.error('  FAIL', c, 'eaId=' + ea, (lastErr && lastErr.message) || lastErr);
+  });
+
   if (eaIds.length) {
+    const costTasks = [];
     for (const ea of eaIds) {
       const val = costMap[ea];
-      for (const c of ['players_fc' + VER, 'details_fc' + VER]) {
-        let done = false, lastErr = null;
-        for (let k = 1; k <= 3 && !done; k++) {
-          try { await db.collection(c).where({ eaId: ea }).update({ sbcCost: val }); done = true; }
-          catch (e) { lastErr = e; await new Promise(r => setTimeout(r, 800 * k)); }
-        }
-        if (done) console.log('  UP', c, 'eaId=' + ea, 'sbcCost=' + val);
-        else console.error('  FAIL', c, 'eaId=' + ea, (lastErr && lastErr.message) || lastErr);
-      }
+      for (const c of ['players_fc' + VER, 'details_fc' + VER]) costTasks.push({ ea: ea, c: c, val: val });
     }
+    await runPool(costTasks, async ({ ea, c, val }) => {
+      let done = false, lastErr = null;
+      for (let k = 1; k <= 3 && !done; k++) {
+        try { await db.collection(c).where({ eaId: ea }).update({ sbcCost: val }); done = true; }
+        catch (e) { lastErr = e; await new Promise(r => setTimeout(r, 800 * k)); }
+      }
+      if (done) console.log('  UP', c, 'eaId=' + ea, 'sbcCost=' + val);
+      else console.error('  FAIL', c, 'eaId=' + ea, (lastErr && lastErr.message) || lastErr);
+    });
     // 清理失效：曾有过 sbcCost 但当前映射已不含该球员（SBC 过期/改名）→ 置空，避免残留旧价。
     for (const c of ['players_fc' + VER, 'details_fc' + VER]) {
       try {
