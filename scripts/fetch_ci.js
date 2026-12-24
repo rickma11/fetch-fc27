@@ -868,6 +868,10 @@ function readResolved() {
       if (incomplete.length) {
         console.log('[img] 图片不完整，已排除（下轮自动重试）:', incomplete.length, '人',
           incomplete.slice(0, 10).join(','));
+        // 供 workflow 的「Alert on image missing」告警读取（部分失败但整轮仍 success 时不会静默）
+        fs.writeFileSync(path.join(IMG_DIR, '_img_incomplete.json'), JSON.stringify({
+          generatedAt: new Date().toISOString(), count: incomplete.length, ids: incomplete
+        }));
       }
       fs.writeFileSync(path.join(IMG_DIR, '_tasks.json'), JSON.stringify(index));
       // 本次检出换脸且下载完整的签名写 pending（待上传确认后并入 card_sigs.json 真源）

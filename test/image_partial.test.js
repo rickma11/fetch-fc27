@@ -30,6 +30,7 @@ t('不完整球员排除出 _tasks.json 与 pending，并撤销 it.cardSig', () 
   assert.ok(/delete index\[eaId\];/.test(seg), '不完整球员未从上传清单排除');
   assert.ok(/delete cardSigsPending\[String\(eaId\)\];/.test(seg), '不完整球员未从签名 pending 排除');
   assert.ok(/delete it\.cardSig;/.test(seg), '不完整球员未撤销 it.cardSig');
+  assert.ok(/_img_incomplete\.json/.test(seg), '不完整名单未落盘供告警读取');
 });
 t('三通道探测失败会退避重探，仍全挂则 exit 10', () => {
   const probeSeg = ciSrc.slice(ciSrc.indexOf('let channel = await dl.probe'), ciSrc.indexOf('const expected = {};'));

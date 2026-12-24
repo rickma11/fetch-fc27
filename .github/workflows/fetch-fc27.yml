@@ -579,6 +579,40 @@ jobs:
           echo "::error::push 重试 3 次后仍失败"
           exit 1
 
+      # B（2026-12-25）：日级图片对账自愈 —— 核对云库带 cardSig 球员的云端图片是否齐全，
+      # 有缺口则自动 dispatch 一次现成的 mode=images-only 补图（只抓列表+下图片，不抓详情/不落库，
+      # 不新增 CI 链路）。通道全挂时 fetch_ci 已 exit 10 阻断无图入库，由每小时探针自动重跑兜底。
+      - name: Reconcile player images
+        timeout-minutes: 15
+        id: img_reconcile
+        if: success()
+        continue-on-error: true
+        env:
+          TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
+          TCB_SECRET_ID: ${{ secrets.TCB_SECRET_ID }}
+          TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
+        run: |
+          node scripts/reconcile_images.js --ver 27 | tee /tmp/img_reconcile.log
+          MISSING=$(grep -o 'missing_count=[0-9]*' /tmp/img_reconcile.log | tail -1 | cut -d= -f2)
+          if [ "${MISSING:-0}" = "0" ] && [ -f images_out/_img_incomplete.json ]; then
+            MISSING=$(node -e "try{console.log(require('./images_out/_img_incomplete.json').count)}catch(e){console.log(0)}")
+          fi
+          echo "missing_count=${MISSING:-0}" >> "$GITHUB_OUTPUT"
+
+      - name: Self-heal missing images (images-only)
+        timeout-minutes: 5
+        if: success() && steps.img_reconcile.outputs.missing_count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "::warning::[IMG_SELF_HEAL] 发现 ${{ steps.img_reconcile.outputs.missing_count }} 人缺图，触发 images-only 补图"
+          HTTP=$(curl -sS -o /tmp/heal.out -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/fetch-fc27.yml/dispatches" \
+            -d '{"ref":"main","inputs":{"mode":"images-only","retry":"1"}}')
+          echo "self-heal dispatch http=$HTTP"
+
       # R113c（2026-10-13）：方案2 死人开关心跳——Daily 核心同步（落库+commit）成功后才 ping
       # healthchecks.io，表示"今日已成功同步"。若超 24h 无 ping，healthcheck-watch.yml 会推 Server酱。
       # 仅当配置了 HC_PING_URL 才 ping；未配则空跑跳过，不破坏既有流程。
@@ -758,6 +792,23 @@ jobs:
             catch(e){ console.log('\n图片清单: 尚未生成'); }
           "
 
+      # C（2026-12-25）：图片对账发现缺图时推 Server酱，避免「CI 仍 success 但端上破图」静默
+      - name: Alert on image missing (Server酱)
+        timeout-minutes: 5
+        if: always()
+        env:
+          SCT_SENDKEY: ${{ secrets.SCT_SENDKEY }}
+          MISSING: ${{ steps.img_reconcile.outputs.missing_count }}
+        run: |
+          if [ -z "$SCT_SENDKEY" ] || [ -z "$MISSING" ] || [ "$MISSING" = "0" ]; then
+            echo "[跳过] 无缺图告警或未配置 SCT_SENDKEY"
+            exit 0
+          fi
+          curl -s -G -o /dev/null -w "SCT(img): %{http_code}\n" \
+            --data-urlencode "title=【OAO fetch-fc27】图片对账发现 ${MISSING} 人缺图" \
+            --data-urlencode "desp=已自动触发 images-only 补图。run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            "https://sctapi.ftqq.com/$SCT_SENDKEY.send"
+
       # R113b（2026-10-13）：Daily 任务级失败时（任一非 continue-on-error 步骤失败），
       # 经 Server酱 推一条到个人微信，避免半夜/无人值守时静默失败无人知晓。
       # 仅当仓库配置了 SCT_SENDKEY（Server酱 SendKey，存为 Secret）才实际推送；
@@ -769,9 +820,11 @@ jobs:
           SCT_SENDKEY: ${{ secrets.SCT_SENDKEY }}
           RETRIED: ${{ steps.retry.outputs.retried }}
           RETRY_FLAG: ${{ github.event.inputs.retry }}
+          FETCH_EC: ${{ steps.fetch.outputs.exit_code }}
         run: |
           RETRY_NOTE="自动重试: ${RETRIED:-未触发/确定性错误不重试}"
           if [ "$RETRY_FLAG" = "1" ] && [ "${{ steps.retry.outcome }}" = "skipped" ]; then RETRY_NOTE="本轮为重试轮（retry=1），不再重试，请人工排查"; fi
+          if [ "$FETCH_EC" = "10" ]; then RETRY_NOTE="Fetch 退出码 10（图片通道全挂/瞬态，已阻断无图入库）；${RETRY_NOTE}"; fi
           if [ -z "$SCT_SENDKEY" ]; then
             echo "[跳过] 未配置 SCT_SENDKEY，不推送 Server酱。请在仓库 Settings → Secrets and variables → Actions 添加仓库 Secret：名称 SCT_SENDKEY，值 = 你的 Server酱 SendKey（形如 SCTxxxx...）。"
             exit 0
