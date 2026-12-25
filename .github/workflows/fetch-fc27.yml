@@ -18,6 +18,10 @@ on:
         description: '内部用：自动重试标记（1=本轮为失败后的重试，若再失败不再派发，防循环）'
         type: string
         default: ''
+      heal:
+        description: '内部用：images-only 自愈补图标记（1=自愈轮，不再派生自愈或告警）'
+        type: string
+        default: ''
 permissions:
   contents: write
   actions: write
