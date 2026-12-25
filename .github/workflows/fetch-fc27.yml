@@ -601,7 +601,8 @@ jobs:
 
       - name: Self-heal missing images (images-only)
         timeout-minutes: 5
-        if: success() && steps.img_reconcile.outputs.missing_count != '0'
+        # 仅完整轮可派生 images-only，且自愈轮不再派生自己，避免 CF 偶发失败导致无限排队
+        if: success() && steps.img_reconcile.outputs.missing_count != '0' && github.event.inputs.mode != 'images-only' && github.event.inputs.heal != '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -610,7 +611,7 @@ jobs:
             -H "Authorization: Bearer $GH_TOKEN" \
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/fetch-fc27.yml/dispatches" \
-            -d '{"ref":"main","inputs":{"mode":"images-only","retry":"1"}}')
+            -d '{"ref":"main","inputs":{"mode":"images-only","retry":"1","heal":"1"}}')
           echo "self-heal dispatch http=$HTTP"
 
       # R113c（2026-10-13）：方案2 死人开关心跳——Daily 核心同步（落库+commit）成功后才 ping
@@ -795,7 +796,7 @@ jobs:
       # C（2026-12-25）：图片对账发现缺图时推 Server酱，避免「CI 仍 success 但端上破图」静默
       - name: Alert on image missing (Server酱)
         timeout-minutes: 5
-        if: always()
+        if: always() && github.event.inputs.mode != 'images-only' && github.event.inputs.heal != '1'
         env:
           SCT_SENDKEY: ${{ secrets.SCT_SENDKEY }}
           MISSING: ${{ steps.img_reconcile.outputs.missing_count }}
