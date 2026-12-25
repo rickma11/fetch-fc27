@@ -1,0 +1,70 @@
+name: Publish public static index
+
+# 公共静态索引（eafc-PC 数据主链 · 方案 B，2026-12-25）：
+#   把云数据库 meta_fc27 的全部元文档镜像为一份固定名 JSON：fc27/data/static_index.json
+#   （PC 端带 ?t= 直连 → 用 meta 里的 fileID/fileIDs 回云存储 hash 文件，等价于读 meta 元文档集合）
+# 设计：**零改动既有 workflow** —— 用 workflow_run 在相关发布 workflow 成功后自动串联
+#   （同 playstyle-refresh.yml 范式）；也可 workflow_dispatch 手动补跑。
+# 失败隔离：本 workflow 失败不影响任何既有数据发布（PC 读上一版索引仍可用）。
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows:
+      - "Fetch FC27 Daily"
+      - "Gen static lists (SBC/Evolutions JSON to CloudBase storage)"
+      - "Gen static detail shards (layered detail JSON to CloudBase storage)"
+      - "Dict static (Gitee dictionaries → CloudBase storage)"
+      - "Changelog static (repo JSON -> CloudBase storage)"
+      - "Community score (miniapp engagement -> CloudBase storage)"
+      - "Season Pass (fut.gg → CloudBase storage)"
+      - "Token Store (fut.gg → CloudBase storage)"
+      - "Live Events (fut.gg → CloudBase storage)"
+      - "In Packs (fut.gg -> CloudBase storage)"
+      - "Refresh Hotboard (player_hot fallback)"
+      - "Evo Lab Publish (evolab)"
+      - "Gallery Sync Daily (FC27 FUT Gallery)"
+      - "Sync fut.gg Live Hub (FC27 tracked players)"
+      - "Sync fut.gg community votes + chemistry recommendations (FC27)"
+      - "Evo Eligible Daily (FC27)"
+      - "Force Refresh (bump SBC/Evolution forceVersion)"
+      - "Resync SBC & Evolutions"
+      - "Export Roster 83+ (market monitor)"
+      - "Playstyle Refresh Stamp (FC27)"
+      - "Storage Housekeeping"
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-index
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: npm install
+
+      # 读云库 meta_fc27 全量元文档 → 核心自检（含 HEAD 可达）→ 上传固定名 → 回读断言 → 公网 ?t= 回读
+      - name: Publish public static index
+        env:
+          TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
+          TCB_SECRET_ID: ${{ secrets.TCB_SECRET_ID }}
+          TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
+        run: node scripts/publish_static_index.js 27
