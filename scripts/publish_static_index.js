@@ -152,22 +152,31 @@ async function uploadWithRetry(app, cloudPath, buf) {
 
 async function run() {
   const app = initCloud();
-  const docs = await fetchAllDocs(app);
+  const skipHttp = process.argv.indexOf('--skip-http') >= 0;
+  let docs = await fetchAllDocs(app);
   console.log('[static_index] 读 ' + META_COLLECTION + ' = ' + docs.length + ' 个元文档');
   if (!docs.length) { console.error('meta 集合为空，拒绝生成'); process.exit(6); }
 
-  const index = buildIndex(VER, docs);
-  const jsonStr = JSON.stringify(index);
-  const buf = Buffer.from(jsonStr, 'utf8');
-  console.log('[static_index] index 大小 ' + (buf.length / 1024).toFixed(1) + 'KB · docs=' + index.count);
-
+  let index = buildIndex(VER, docs);
   // 核心自检（--no-upload 时仍检查（网络可通用），可用 --skip-http 跳过）
-  const errs = await verifyCore(index, process.argv.indexOf('--skip-http') >= 0);
+  let errs = await verifyCore(index, skipHttp);
+  if (errs.length) {
+    // 上游发布窗口期 meta 与文件可能短暂错位（如 dict_basic 换 hash 并删旧文件）→ 重读 meta 复检一次
+    console.warn('[static_index] 核心自检未通过，等待 2s 后重读 meta 复检：\n  - ' + errs.join('\n  - '));
+    await new Promise(function (r) { setTimeout(r, 2000); });
+    docs = await fetchAllDocs(app);
+    index = buildIndex(VER, docs);
+    errs = await verifyCore(index, skipHttp);
+  }
   if (errs.length) {
     console.error('[static_index] ❌ 核心自检失败（不发布，保留上一版索引）：\n  - ' + errs.join('\n  - '));
     process.exit(7);
   }
   console.log('[static_index] 核心元文档自检通过（' + CORE_DOCS.length + ' 项）');
+
+  const jsonStr = JSON.stringify(index);
+  const buf = Buffer.from(jsonStr, 'utf8');
+  console.log('[static_index] index 大小 ' + (buf.length / 1024).toFixed(1) + 'KB · docs=' + index.count);
 
   if (NO_UPLOAD) {
     console.log('[static_index] --no-upload：跳过上传。docs 示例：' +
