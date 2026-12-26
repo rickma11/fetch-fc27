@@ -422,6 +422,17 @@ jobs:
           TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
         run: node scripts/upload_rarity_images.js --ver 27
 
+      # Evo Lab 分层卡所需的国籍/联赛/俱乐部小图标（约 952 张，80px WebP）：
+      # 从云库去重 → 浏览器通道下载 → 增量上传 fc27/icons/。失败不阻断主流程，下轮自动补。
+      - name: Sync entity icons for Evo Lab layered card
+        timeout-minutes: 20
+        continue-on-error: true
+        env:
+          TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
+          TCB_SECRET_ID: ${{ secrets.TCB_SECRET_ID }}
+          TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
+        run: node scripts/sync_entity_icons.js --ver 27
+
       # 无半身像卡面：fut.gg 没有半身像的球员（约 320 名）卡面照片区是空的，且 fut.gg 还多画了
       # 两处残留（左上角破图占位图标 + OVR 右侧一行多余姓名）。这里用「同稀有度无像卡逐像素中位数」
       # 建一张干净底板抹掉残留，再叠一枚通用灰色半身剪影，输出 {eaId}_np.webp 给小程序展示。
@@ -796,6 +807,19 @@ jobs:
               console.log('\n图片清单: 已上传 '+Object.keys(j).length+' 名球员的卡图'); }
             catch(e){ console.log('\n图片清单: 尚未生成'); }
           "
+
+      # 2026-12-26：主线入库后直接刷新 80+ roster 精简表（价格链路唯一输入），
+      # 消除「连续 workflow_dispatch 时 workflow_run 不触发 export-roster-83plus」的时序缺口。
+      # 12-26 实测：20:07/20:24 主线把冬野卡新 eaId 写入云库但 roster 停在 03:22 ⇒ 新卡无市场价。
+      # 与 export-roster-83plus.yml 幂等双保险，重复导出无副作用。
+      - name: Export 80+ roster for market sync
+        timeout-minutes: 10
+        if: success() && github.event.inputs.mode != 'images-only' && github.event.inputs.heal != '1'
+        env:
+          TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
+          TCB_SECRET_ID: ${{ secrets.TCB_SECRET_ID }}
+          TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
+        run: node scripts/export_roster_83plus.js --upload
 
       # C（2026-12-25）：图片对账发现缺图时推 Server酱，避免「CI 仍 success 但端上破图」静默
       - name: Alert on image missing (Server酱)
