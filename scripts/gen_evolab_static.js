@@ -103,6 +103,11 @@ function trimReq(req) {
 }
 
 // 进化分类（对齐 fut.gg：进化 / 训练营 / 奖励 / 角色 / 外观）
+// 2026-12-26：移除「名称/描述含 pathway」与「hasUpgradeChoices」→ reward 两条规则
+//   （冰封后防线 I/II 等路线/多分支进化被误归「奖励」；主站 gen_daily_content.js 与端上
+//    evolutionText.js#SOURCE_LABEL 均把这类归「路线进化」⇒ 归「进化」页签）。
+//   这两类不再被 intercept，落到底部默认 'evo'；仍保留 objectiveGroupName / isRewardEvolution /
+//   [SP n] 名称 / tokenCost / eventTokenId 等真正的奖励判定。
 function catOf(e) {
   if (e.isCosmeticEvolution === true || e.doesNotUpgradePlayer === true) return 'cosmetic';
   if (Number(e.totalTrainingTime || 0) > 0) return 'camp';
@@ -110,10 +115,8 @@ function catOf(e) {
   const n = String(e.name || '');
   if (e.categorySlug === 'playstyle-lab') return 'evo';
   if (/\[SP\+?\s*\d*\]/i.test(n)) return 'reward';
-  if (/pathway/i.test(n + ' ' + (e.description || '') + ' ' + (e.slug || ''))) return 'reward';
   if (e.objectiveGroupName || e.isRewardEvolution === true) return 'reward';
   if ((e.levels || []).length && e.levels.every(L => (L.upgrades || []).length && L.upgrades.every(u => String(u.upgrade).startsWith('role_plus')))) return 'role';
-  if (e.hasUpgradeChoices === true) return 'reward';
   if (Number(e.tokenCost || 0) > 0 || e.eventTokenId != null) return 'reward';
   return 'evo';
 }
