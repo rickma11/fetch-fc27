@@ -178,25 +178,38 @@ async function run() {
   const up = await uploadWithRetry(app, CLOUD_PATH, buf);
   console.log('[static_index] 已上传 ' + CLOUD_PATH + ' → ' + shortFid(up.fileID));
 
-  // 回读断言（规则 100）：uploadFile 会假成功 → 必须 downloadFile 读回解析比对
+  // 回读断言（规则 100）：uploadFile 会假成功 → 必须读回解析比对 schema/count/ts
+  // 固定名覆盖后 downloadFile 可能命中上一次旧版本 → 改用 PC 端读法（?t= 绕 CDN 缓存）重试
+  function rbOk(j) {
+    return !!(j && j.schema === INDEX_SCHEMA && j.docs && Object.keys(j.docs).length === index.count && j.ts === index.ts);
+  }
   let rb = null;
   try { rb = JSON.parse(up.rbBuf.toString('utf8')); } catch (e) { rb = null; }
-  if (!rb || rb.schema !== INDEX_SCHEMA || !rb.docs || Object.keys(rb.docs).length !== index.count || rb.ts !== index.ts) {
-    console.error('[static_index] ❌ 回读断言失败：schema/count/ts 与上传不一致');
-    process.exit(8);
+  let verified = rbOk(rb);
+  if (verified) {
+    console.log('[static_index] downloadFile 回读断言 OK · count=' + rb.count + ' ts=' + rb.ts);
+  } else {
+    console.warn('[static_index] downloadFile 回读与本次不一致（ts=' + (rb && rb.ts) + '），改用 ?t= 公网回读重试');
   }
-  console.log('[static_index] 回读断言 OK · count=' + rb.count + ' ts=' + rb.ts);
-
-  // 公网回读（固定名必须带 ?t= 绕 CDN 缓存，与 PC 端同一读法）
-  const pubUrl = toHttps(up.fileID) + '?t=' + Date.now();
-  try {
-    const r = await fetch(pubUrl);
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const j = await r.json();
-    if (!j || j.ts !== index.ts || Object.keys(j.docs || {}).length !== index.count) throw new Error('公网内容与本次不一致（可能命中 CDN 旧缓存）');
-    console.log('[static_index] 公网回读 OK（?t= 绕缓存）· ' + (new URL(pubUrl)).origin + '/' + CLOUD_PATH);
-  } catch (e) {
-    console.warn('[static_index] ⚠️ 公网回读未通过（不影响已上传内容；PC 端读 ?t=）：' + String((e && e.message) || e));
+  let lastErr = '';
+  for (let i = 0; !verified && i < 3; i++) {
+    if (i > 0) await new Promise(function (r) { setTimeout(r, 1000); });
+    const pubUrl = toHttps(up.fileID) + '?t=' + Date.now();
+    try {
+      const r = await fetch(pubUrl);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      if (!rbOk(j)) throw new Error('ts=' + (j && j.ts) + ' count=' + (j && j.docs ? Object.keys(j.docs).length : '?') + '（期望 ts=' + index.ts + ' count=' + index.count + '）');
+      verified = true;
+      console.log('[static_index] 公网回读断言 OK（?t= 绕缓存，第 ' + (i + 1) + ' 次）· count=' + j.count + ' ts=' + j.ts);
+    } catch (e) {
+      lastErr = String((e && e.message) || e);
+      console.warn('  ⚠️ 公网回读 ' + (i + 1) + '/3 未通过: ' + lastErr);
+    }
+  }
+  if (!verified) {
+    console.error('[static_index] ❌ 回读断言失败：schema/count/ts 与上传不一致；公网最后一次: ' + lastErr);
+    process.exit(8);
   }
   console.log('PUBLIC_INDEX_OK docs=' + index.count + ' bytes=' + buf.length + ' ts=' + index.ts);
 }
