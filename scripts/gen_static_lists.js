@@ -81,6 +81,16 @@ function slimRecord(e) {
   return o;
 }
 
+// 详情静态（PC 端浏览器无云函数：进化详情页「detail」取数兜底，2026-12-27）。
+// 只剔三块重字段：eligiblePlayerItemIds（适用名单预览）/ eligiblePathHashes（路径哈希）/ requirements（结构化条件，
+// 端上只用 requirementsText）→ 保留 levels / upgradeOptions / trendingPlayersIds 等详情页 buildDetail 需要的字段。
+const DETAIL_DROP_FIELDS = ['eligiblePlayerItemIds', 'eligiblePathHashes', 'requirements'];
+function detailRecord(e) {
+  const o = {};
+  Object.keys(e).forEach(function (k) { if (DETAIL_DROP_FIELDS.indexOf(k) < 0) o[k] = e[k]; });
+  return o;
+}
+
 // 整批最新抓取时间＝所有记录 _fetchedAt 最大值（与云函数 maxFetchedAt 同逻辑）
 function maxFetchedAt(all) {
   let max = 0, iso = null;
@@ -341,6 +351,7 @@ async function run() {
 
   const sbcMeta = await publishOne(app, 'get_sbcs', sbcArr, sbcFetchedAt);
   const evoMeta = await publishOne(app, 'get_evolutions', evoArr, evoFetchedAt);
+  const evoDetailMeta = await publishOne(app, 'get_evolutions_detail', evoRaw.map(detailRecord), evoFetchedAt);
   let objMeta = null;
   if (objArr.length) {
     objMeta = await publishOne(app, 'objectives', objArr, objFetchedAt);
@@ -376,7 +387,7 @@ if (require.main === module) {
 }
 
 module.exports = {
-  slimRecord: slimRecord, maxFetchedAt: maxFetchedAt,
+  slimRecord: slimRecord, detailRecord: detailRecord, maxFetchedAt: maxFetchedAt,
   publishOne: publishOne, publishObject: publishObject, initCloud: initCloud, hash8: hash8, CLOUD_DIR: CLOUD_DIR,
   META_COLLECTION: META_COLLECTION
 };
