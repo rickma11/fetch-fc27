@@ -1,8 +1,107 @@
 {
   "ver": 27,
-  "count": 53,
-  "fetchedAt": "2026-12-26T20:09:51.071Z",
+  "count": 54,
+  "fetchedAt": "2026-12-27T18:08:11.577Z",
   "groups": [
+    {
+      "id": 2774,
+      "slug": "323-winter-wildcards-evolution-boost",
+      "name": "冬季外卡进化提升",
+      "category": {
+        "slug": "campaigns",
+        "name": "Campaigns"
+      },
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
+      "description": "完成冬季外卡进化链以升级您的阵容并获取专属奖励！所有奖励都不可交易。",
+      "startTime": "2026-12-27T18:00:00Z",
+      "endTime": "2027-01-01T17:59:59Z",
+      "tasksCount": 4,
+      "isNew": true,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "PACK",
+          "name": "2X 85+ Gold Players Pack",
+          "count": 1,
+          "pack": {
+            "name": "2x 85+ Gold Players Pack",
+            "description": "Contains 2 Gold Player Items, rated 85 or higher."
+          }
+        },
+        {
+          "type": "EVO_UNLOCK",
+          "name": "Winter Wildcards Premium Badge",
+          "count": 1,
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/evo-unlock.webp"
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13895,
+          "name": "在 3 场比赛中进球",
+          "description": "在 3 场任意 FUT 游戏模式比赛中每场使用冬季外卡进化球员打进至少 1 球。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "50 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 50
+            }
+          ],
+          "nameEn": "Score in 3",
+          "descriptionEn": "Score at least 1 goal in 3 separate matches in any FUT game mode with a Winter Wildcards Evolution Player."
+        },
+        {
+          "id": 13896,
+          "name": "赢 3 场",
+          "description": "派出包含 1 名冬季外卡进化球员的首发阵容，在任意 FUT 游戏模式中赢下 3 场比赛。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "50 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 50
+            }
+          ],
+          "nameEn": "Win 3",
+          "descriptionEn": "Win 3 matches in any FUT game mode while having a Winter Wildcards Evolution Player in your starting 11."
+        },
+        {
+          "id": 13897,
+          "name": "完成 3 次助攻",
+          "description": "在任意 FUT 游戏模式中使用冬季外卡进化球员完成 3 次助攻。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "25 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 25
+            }
+          ],
+          "nameEn": "Assist 3",
+          "descriptionEn": "Assist 3 goals in any FUT game mode with a Winter Wildcards Evolution Player."
+        },
+        {
+          "id": 13898,
+          "name": "踢 3 场",
+          "description": "派出包含 1 名冬季外卡进化球员的首发阵容，在任意 FUT 游戏模式中进行 3 场比赛。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "25 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 25
+            }
+          ],
+          "nameEn": "Play 3",
+          "descriptionEn": "Play 3 matches in any FUT game mode while having a Winter Wildcards Evolution Player in your starting 11."
+        }
+      ],
+      "nameEn": "Winter Wildcards Evolution Boost",
+      "descriptionEn": "Complete the Winter Wildcards Evolution chain to upgrade your squad and earn exclusive rewards! All rewards are untradeable."
+    },
     {
       "id": 2773,
       "slug": "321-fc-pro-bonus",
@@ -11,12 +110,12 @@
         "slug": "fc-pro",
         "name": "FC Pro"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "使用一件 FC Pro 直播物品参加白银之星快闪实时赛事以获取奖励。所有奖励都不可交易。",
       "startTime": "2026-12-26T18:00:00Z",
       "endTime": "2026-12-28T17:59:59Z",
       "tasksCount": 2,
-      "isNew": true,
+      "isNew": false,
       "isExpired": false,
       "isPermanent": false,
       "isLocked": false,
@@ -76,12 +175,12 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "率领您的白银阵容挺身而出，完成挑战即可赢取奖励。所有奖励都不可交易。",
       "startTime": "2026-12-26T18:00:00Z",
       "endTime": "2026-12-28T17:59:59Z",
       "tasksCount": 4,
-      "isNew": true,
+      "isNew": false,
       "isExpired": false,
       "isPermanent": false,
       "isLocked": false,
@@ -169,7 +268,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "完成阵型冠军目标 II 即可赚取冠军代币！",
       "startTime": "2026-12-25T18:00:00Z",
       "endTime": "2026-12-29T08:59:59Z",
@@ -229,7 +328,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "正值馈赠佳节！打开组合包，收获两名球员和一枚 Barclaysmen 代币，传递节日欢乐。所有奖励都不可交易。",
       "startTime": "2026-12-25T18:00:00Z",
       "endTime": "2027-01-01T17:59:59Z",
@@ -340,7 +439,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "完成冬季外卡每日登录 SBC，每次均可获得一份奖励！所有奖励都不可交易。",
       "startTime": "2026-12-25T18:00:00Z",
       "endTime": "2027-01-01T17:59:59Z",
@@ -486,288 +585,18 @@
       "descriptionEn": "Complete the Winter Wildcards Daily Login SBC and earn a reward each time! All rewards are untradeable."
     },
     {
-      "id": 2766,
-      "slug": "243-holiday-sweater-evolving-stage-3",
-      "name": "节日毛衫进化 - 第 3 阶段",
+      "id": 2761,
+      "slug": "223-daily-objectives",
+      "name": "每日目标",
       "category": {
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
-      "description": "装备节日毛衫进化 - 第 3 阶段球衣并完成目标以获取额外赛季积分。",
-      "startTime": "2026-12-24T18:00:00Z",
-      "endTime": "2027-01-14T07:59:59Z",
-      "tasksCount": 3,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "PACK",
-          "name": "3X 84+ Gold Players Pack",
-          "count": 1,
-          "pack": {
-            "name": "3x 84+ Gold Players Pack",
-            "description": "Contains 3 Gold Player Items, rated 84 or higher."
-          }
-        },
-        {
-          "type": "XP",
-          "name": "350 SP",
-          "count": 1,
-          "xp": 350
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13866,
-          "name": "赢 3 场",
-          "description": "装备节日毛衫进化 - 第 3 阶段球衣，在任意 Football Ultimate Team 游戏模式中赢下 3 场比赛。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "50 SP",
-              "count": 1,
-              "xp": 50
-            }
-          ],
-          "nameEn": "Win 3",
-          "descriptionEn": "Win 3 matches in any Football Ultimate Team game mode while having the Holiday Sweater Evolving - Stage 3 Kit equipped."
-        },
-        {
-          "id": 13867,
-          "name": "入 3 球",
-          "description": "装备节日毛衫进化 - 第 3 阶段球衣，在任意 Football Ultimate Team 游戏模式中打进 3 个进球。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "50 SP",
-              "count": 1,
-              "xp": 50
-            }
-          ],
-          "nameEn": "Score 3",
-          "descriptionEn": "Score 3 goals in any Football Ultimate Team game mode while having the Holiday Sweater Evolving - Stage 3 Kit equipped."
-        },
-        {
-          "id": 13868,
-          "name": "踢 3 场",
-          "description": "装备节日毛衫进化 - 第 3 阶段球衣，在任意 Football Ultimate Team 游戏模式中进行 3 场比赛。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "50 SP",
-              "count": 1,
-              "xp": 50
-            }
-          ],
-          "nameEn": "Play 3",
-          "descriptionEn": "Play 3 matches in any Football Ultimate Team game mode while having the Holiday Sweater Evolving - Stage 3 Kit equipped."
-        }
-      ],
-      "nameEn": "Holiday Sweater Evolving - Stage 3",
-      "descriptionEn": "Equip the Holiday Sweaters Evolving - Stage 3 Kit and complete the objectives to earn additional SP."
-    },
-    {
-      "id": 2760,
-      "slug": "215-weekly-rush-points",
-      "name": "每周 Rush 积分",
-      "category": {
-        "slug": "seasonal",
-        "name": "Seasonal"
-      },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
-      "description": "与队友联手完成 Rush 奖励目标，获取 Rush 积分和组合包奖励！所有奖励都不可交易。",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
+      "description": "游玩并完成每 24 小时刷新一次的每日目标以获取赛季积分！",
       "startTime": "2026-12-24T18:00:00Z",
       "endTime": "2026-12-31T17:59:59Z",
-      "tasksCount": 5,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "EVENT_TOKEN",
-          "name": "100 PL Barclaysmen Tokens",
-          "count": 1,
-          "eventToken": 100
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13843,
-          "name": "35000 个 Rush 积分",
-          "description": "在 Rush 中通过完成奖励目标获取 35000 个积分。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "60 PL Barclaysmen Tokens",
-              "count": 1,
-              "eventToken": 60
-            }
-          ],
-          "nameEn": "35,000 Rush Points",
-          "descriptionEn": "Earn 35,000 points by completing bonuses in Rush."
-        },
-        {
-          "id": 13844,
-          "name": "25000 个 Rush 积分",
-          "description": "在 Rush 中通过完成奖励目标获取 25000 个积分。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "50 PL Barclaysmen Tokens",
-              "count": 1,
-              "eventToken": 50
-            }
-          ],
-          "nameEn": "25,000 Rush Points",
-          "descriptionEn": "Earn 25,000 points by completing bonuses in Rush."
-        },
-        {
-          "id": 13845,
-          "name": "20000 个 Rush 积分",
-          "description": "在 Rush 中通过完成奖励目标获取 20000 个积分。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "40 PL Barclaysmen Tokens",
-              "count": 1,
-              "eventToken": 40
-            }
-          ],
-          "nameEn": "20,000 Rush Points",
-          "descriptionEn": "Earn 20,000 points by completing bonuses in Rush."
-        },
-        {
-          "id": 13846,
-          "name": "10000 个 Rush 积分",
-          "description": "在 Rush 中通过完成奖励目标获取 10000 个积分。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "30 PL Barclaysmen Tokens",
-              "count": 1,
-              "eventToken": 30
-            }
-          ],
-          "nameEn": "10,000 Rush Points",
-          "descriptionEn": "Earn 10,000 points by completing bonuses in Rush."
-        },
-        {
-          "id": 13847,
-          "name": "2500 个 Rush 积分",
-          "description": "在 Rush 中通过完成奖励目标获取 2500 个积分。",
-          "awards": [
-            {
-              "type": "EVENT_TOKEN",
-              "name": "20 PL Barclaysmen Tokens",
-              "count": 1,
-              "eventToken": 20
-            }
-          ],
-          "nameEn": "2,500 Rush Points",
-          "descriptionEn": "Earn 2,500 points by completing bonuses in Rush."
-        }
-      ],
-      "nameEn": "Weekly Rush Points",
-      "descriptionEn": "Complete Rush Bonuses alongside your teammates to earn Rush Points and pack rewards! All rewards are untradeable."
-    },
-    {
-      "id": 2764,
-      "slug": "241-holiday-sweater-evolving-stage-1",
-      "name": "节日毛衫进化 - 第 1 阶段",
-      "category": {
-        "slug": "seasonal",
-        "name": "Seasonal"
-      },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
-      "description": "装备节日毛衫进化 - 第 1 阶段球衣并完成目标以获取额外赛季积分。",
-      "startTime": "2026-12-24T18:00:00Z",
-      "endTime": "2027-01-14T07:59:59Z",
-      "tasksCount": 3,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "ITEM",
-          "name": "Holiday Sweaters Kit 2",
-          "count": 1,
-          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/ut-placeholder.png"
-        },
-        {
-          "type": "XP",
-          "name": "100 SP",
-          "count": 1,
-          "xp": 100
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13860,
-          "name": "赢 3 场",
-          "description": "装备节日毛衫进化 - 第 1 阶段球衣，在任意 Football Ultimate Team 游戏模式中赢下 3 场比赛。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "50 SP",
-              "count": 1,
-              "xp": 50
-            }
-          ],
-          "nameEn": "Win 3",
-          "descriptionEn": "Win 3 matches in any Football Ultimate Team game mode while having the Holiday Sweater Evolving - Stage 1 Kit equipped."
-        },
-        {
-          "id": 13861,
-          "name": "入 3 球",
-          "description": "装备节日毛衫进化 - 第 1 阶段球衣，在任意 Football Ultimate Team 游戏模式中打进 3 个进球。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "50 SP",
-              "count": 1,
-              "xp": 50
-            }
-          ],
-          "nameEn": "Score 3",
-          "descriptionEn": "Score 3 goals in any Football Ultimate Team game mode while having the Holiday Sweater Evolving - Stage 1 Kit equipped."
-        },
-        {
-          "id": 13862,
-          "name": "踢 3 场",
-          "description": "装备节日毛衫进化 - 第 1 阶段球衣，在任意 Football Ultimate Team 游戏模式中进行 3 场比赛。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "50 SP",
-              "count": 1,
-              "xp": 50
-            }
-          ],
-          "nameEn": "Play 3",
-          "descriptionEn": "Play 3 matches in any Football Ultimate Team game mode while having the Holiday Sweater Evolving - Stage 1 Kit equipped."
-        }
-      ],
-      "nameEn": "Holiday Sweater Evolving - Stage 1",
-      "descriptionEn": "Equip the Holiday Sweaters Evolving - Stage 1 Kit and complete the objectives to earn additional SP."
-    },
-    {
-      "id": 2762,
-      "slug": "226-seasonal-objective",
-      "name": "赛季目标",
-      "category": {
-        "slug": "seasonal",
-        "name": "Seasonal"
-      },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
-      "description": "完成赛季目标以获取赛季积分！",
-      "startTime": "2026-12-24T18:00:00Z",
-      "endTime": "2027-01-14T07:59:59Z",
-      "tasksCount": 5,
+      "tasksCount": 2,
       "isNew": false,
       "isExpired": false,
       "isPermanent": false,
@@ -775,195 +604,45 @@
       "awards": [
         {
           "type": "XP",
-          "name": "500 SP",
+          "name": "10 SP",
           "count": 1,
-          "xp": 500
+          "xp": 10
         }
       ],
       "objectives": [
         {
-          "id": 13850,
-          "name": "踢 25 场",
-          "description": "参加 25 场 Rivals、冠军赛或任意难度的 Squad Battles 比赛。",
+          "id": 13848,
+          "name": "踢 1 场",
+          "description": "参加 1 场任意 FUT 游戏模式比赛。",
           "awards": [
             {
               "type": "XP",
-              "name": "200 SP",
+              "name": "10 SP",
               "count": 1,
-              "xp": 200
+              "xp": 10
             }
           ],
-          "nameEn": "Play 25",
-          "descriptionEn": "Play 25 matches in Squad Battles on any difficulty (or Rivals/Champions)."
+          "nameEn": "Play 1",
+          "descriptionEn": "Play 1 match in any FUT game mode."
         },
         {
-          "id": 13851,
-          "name": "踢 20 场",
-          "description": "参加 20 场 Rivals、冠军赛或任意难度的 Squad Battles 比赛。",
+          "id": 13849,
+          "name": "成功破门",
+          "description": "在任意 FUT 游戏模式中攻入 2 球。",
           "awards": [
             {
               "type": "XP",
-              "name": "200 SP",
+              "name": "10 SP",
               "count": 1,
-              "xp": 200
+              "xp": 10
             }
           ],
-          "nameEn": "Play 20",
-          "descriptionEn": "Play 20 matches in Squad Battles on any difficulty (or Rivals/Champions)."
-        },
-        {
-          "id": 13852,
-          "name": "踢 15 场",
-          "description": "参加 15 场 Rivals、冠军赛或任意难度的 Squad Battles 比赛。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "200 SP",
-              "count": 1,
-              "xp": 200
-            }
-          ],
-          "nameEn": "Play 15",
-          "descriptionEn": "Play 15 matches in Squad Battles on any difficulty (or Rivals/Champions)."
-        },
-        {
-          "id": 13853,
-          "name": "踢 10 场",
-          "description": "参加 10 场 Rivals、冠军赛或任意难度的 Squad Battles 比赛。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "200 SP",
-              "count": 1,
-              "xp": 200
-            }
-          ],
-          "nameEn": "Play 10",
-          "descriptionEn": "Play 10 matches in Squad Battles on any difficulty (or Rivals/Champions)."
-        },
-        {
-          "id": 13854,
-          "name": "踢 5 场",
-          "description": "参加 5 场 Rivals、冠军赛或任意难度的 Squad Battles 比赛。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "200 SP",
-              "count": 1,
-              "xp": 200
-            }
-          ],
-          "nameEn": "Play 5",
-          "descriptionEn": "Play 5 matches in Squad Battles on any difficulty (or Rivals/Champions)."
+          "nameEn": "Scoring Success",
+          "descriptionEn": "Score 2 goals in any FUT game mode."
         }
       ],
-      "nameEn": "Seasonal Objective",
-      "descriptionEn": "Complete Seasonal Objectives to earn SP!"
-    },
-    {
-      "id": 2763,
-      "slug": "230-weekly-objectives",
-      "name": "每周目标",
-      "category": {
-        "slug": "seasonal",
-        "name": "Seasonal"
-      },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
-      "description": "完成每周目标以获取赛季积分！",
-      "startTime": "2026-12-24T18:00:00Z",
-      "endTime": "2026-12-31T17:59:59Z",
-      "tasksCount": 5,
-      "isNew": false,
-      "isExpired": false,
-      "isPermanent": false,
-      "isLocked": false,
-      "awards": [
-        {
-          "type": "XP",
-          "name": "1,000 SP",
-          "count": 1,
-          "xp": 1000
-        }
-      ],
-      "objectives": [
-        {
-          "id": 13855,
-          "name": "攻入 10 球",
-          "description": "在任意 FUT 游戏模式中使用阿森纳球员（英超）打进 10 球。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "400 SP",
-              "count": 1,
-              "xp": 400
-            }
-          ],
-          "nameEn": "Score 10",
-          "descriptionEn": "Score 10 goals in any FUT game mode using a player from Arsenal (Premier League)."
-        },
-        {
-          "id": 13856,
-          "name": "赢 10 场",
-          "description": "赢得 10 场 Rivals、冠军赛、实时赛事、Rush 或难度不低于半职业的 Squad Battles 比赛。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "400 SP",
-              "count": 1,
-              "xp": 400
-            }
-          ],
-          "nameEn": "Win 10",
-          "descriptionEn": "Win 10 matches in Squad Battles on min. Semi-Pro difficulty (or Rivals/Champions/Live Events/Rush)."
-        },
-        {
-          "id": 13857,
-          "name": "踢 10 场",
-          "description": "参加 10 场 Rush、Rivals 或任意难度的 Squad Battles 比赛。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "400 SP",
-              "count": 1,
-              "xp": 400
-            }
-          ],
-          "nameEn": "Play 10",
-          "descriptionEn": "Play 10 matches in Squad Battles on any difficulty (or Rush/Rivals)."
-        },
-        {
-          "id": 13858,
-          "name": "购买 10 名球员",
-          "description": "使用“立即购买”从转会市场中购买 10 件球员物品。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "400 SP",
-              "count": 1,
-              "xp": 400
-            }
-          ],
-          "nameEn": "Buy 10",
-          "descriptionEn": "Buy 10 Player Items using Buy Now in the Transfer Market."
-        },
-        {
-          "id": 13859,
-          "name": "挂牌出售 10 名球员",
-          "description": "在转会市场上挂牌出售 10 名球员。",
-          "awards": [
-            {
-              "type": "XP",
-              "name": "400 SP",
-              "count": 1,
-              "xp": 400
-            }
-          ],
-          "nameEn": "List 10",
-          "descriptionEn": "List 10 player items in the Transfer Market."
-        }
-      ],
-      "nameEn": "Weekly Objectives",
-      "descriptionEn": "Complete Weekly Objectives to earn SP!"
+      "nameEn": "Daily Objectives",
+      "descriptionEn": "Play, complete and earn SP from daily objective every 24 hours!"
     },
     {
       "id": 2765,
@@ -973,7 +652,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "装备节日毛衫进化 - 第 2 阶段球衣并完成目标以获取额外赛季积分。",
       "startTime": "2026-12-24T18:00:00Z",
       "endTime": "2027-01-14T07:59:59Z",
@@ -1054,7 +733,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "完成所有冬季外卡实时赛事目标以获取您的完美主义者奖励。所有奖励都不可交易。",
       "startTime": "2026-12-24T18:00:00Z",
       "endTime": "2027-01-01T17:59:59Z",
@@ -1155,18 +834,18 @@
       "descriptionEn": "Complete all Winter Wildcards Live Event Objectives to earn your completionist rewards. All rewards are untradeable."
     },
     {
-      "id": 2761,
-      "slug": "223-daily-objectives",
-      "name": "每日目标",
+      "id": 2763,
+      "slug": "230-weekly-objectives",
+      "name": "每周目标",
       "category": {
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
-      "description": "游玩并完成每 24 小时刷新一次的每日目标以获取赛季积分！",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
+      "description": "完成每周目标以获取赛季积分！",
       "startTime": "2026-12-24T18:00:00Z",
       "endTime": "2026-12-31T17:59:59Z",
-      "tasksCount": 2,
+      "tasksCount": 5,
       "isNew": false,
       "isExpired": false,
       "isPermanent": false,
@@ -1174,45 +853,465 @@
       "awards": [
         {
           "type": "XP",
-          "name": "10 SP",
+          "name": "1,000 SP",
           "count": 1,
-          "xp": 10
+          "xp": 1000
         }
       ],
       "objectives": [
         {
-          "id": 13848,
-          "name": "踢 1 场",
-          "description": "参加 1 场任意 FUT 游戏模式比赛。",
+          "id": 13855,
+          "name": "攻入 10 球",
+          "description": "在任意 FUT 游戏模式中使用阿森纳球员（英超）打进 10 球。",
           "awards": [
             {
               "type": "XP",
-              "name": "10 SP",
+              "name": "400 SP",
               "count": 1,
-              "xp": 10
+              "xp": 400
             }
           ],
-          "nameEn": "Play 1",
-          "descriptionEn": "Play 1 match in any FUT game mode."
+          "nameEn": "Score 10",
+          "descriptionEn": "Score 10 goals in any FUT game mode using a player from Arsenal (Premier League)."
         },
         {
-          "id": 13849,
-          "name": "成功破门",
-          "description": "在任意 FUT 游戏模式中攻入 2 球。",
+          "id": 13856,
+          "name": "赢 10 场",
+          "description": "赢得 10 场 Rivals、冠军赛、实时赛事、Rush 或难度不低于半职业的 Squad Battles 比赛。",
           "awards": [
             {
               "type": "XP",
-              "name": "10 SP",
+              "name": "400 SP",
               "count": 1,
-              "xp": 10
+              "xp": 400
             }
           ],
-          "nameEn": "Scoring Success",
-          "descriptionEn": "Score 2 goals in any FUT game mode."
+          "nameEn": "Win 10",
+          "descriptionEn": "Win 10 matches in Squad Battles on min. Semi-Pro difficulty (or Rivals/Champions/Live Events/Rush)."
+        },
+        {
+          "id": 13857,
+          "name": "踢 10 场",
+          "description": "参加 10 场 Rush、Rivals 或任意难度的 Squad Battles 比赛。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "400 SP",
+              "count": 1,
+              "xp": 400
+            }
+          ],
+          "nameEn": "Play 10",
+          "descriptionEn": "Play 10 matches in Squad Battles on any difficulty (or Rush/Rivals)."
+        },
+        {
+          "id": 13858,
+          "name": "购买 10 名球员",
+          "description": "使用“立即购买”从转会市场中购买 10 件球员物品。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "400 SP",
+              "count": 1,
+              "xp": 400
+            }
+          ],
+          "nameEn": "Buy 10",
+          "descriptionEn": "Buy 10 Player Items using Buy Now in the Transfer Market."
+        },
+        {
+          "id": 13859,
+          "name": "挂牌出售 10 名球员",
+          "description": "在转会市场上挂牌出售 10 名球员。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "400 SP",
+              "count": 1,
+              "xp": 400
+            }
+          ],
+          "nameEn": "List 10",
+          "descriptionEn": "List 10 player items in the Transfer Market."
         }
       ],
-      "nameEn": "Daily Objectives",
-      "descriptionEn": "Play, complete and earn SP from daily objective every 24 hours!"
+      "nameEn": "Weekly Objectives",
+      "descriptionEn": "Complete Weekly Objectives to earn SP!"
+    },
+    {
+      "id": 2762,
+      "slug": "226-seasonal-objective",
+      "name": "赛季目标",
+      "category": {
+        "slug": "seasonal",
+        "name": "Seasonal"
+      },
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
+      "description": "完成赛季目标以获取赛季积分！",
+      "startTime": "2026-12-24T18:00:00Z",
+      "endTime": "2027-01-14T07:59:59Z",
+      "tasksCount": 5,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "XP",
+          "name": "500 SP",
+          "count": 1,
+          "xp": 500
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13850,
+          "name": "踢 25 场",
+          "description": "参加 25 场 Rivals、冠军赛或任意难度的 Squad Battles 比赛。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "200 SP",
+              "count": 1,
+              "xp": 200
+            }
+          ],
+          "nameEn": "Play 25",
+          "descriptionEn": "Play 25 matches in Squad Battles on any difficulty (or Rivals/Champions)."
+        },
+        {
+          "id": 13851,
+          "name": "踢 20 场",
+          "description": "参加 20 场 Rivals、冠军赛或任意难度的 Squad Battles 比赛。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "200 SP",
+              "count": 1,
+              "xp": 200
+            }
+          ],
+          "nameEn": "Play 20",
+          "descriptionEn": "Play 20 matches in Squad Battles on any difficulty (or Rivals/Champions)."
+        },
+        {
+          "id": 13852,
+          "name": "踢 15 场",
+          "description": "参加 15 场 Rivals、冠军赛或任意难度的 Squad Battles 比赛。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "200 SP",
+              "count": 1,
+              "xp": 200
+            }
+          ],
+          "nameEn": "Play 15",
+          "descriptionEn": "Play 15 matches in Squad Battles on any difficulty (or Rivals/Champions)."
+        },
+        {
+          "id": 13853,
+          "name": "踢 10 场",
+          "description": "参加 10 场 Rivals、冠军赛或任意难度的 Squad Battles 比赛。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "200 SP",
+              "count": 1,
+              "xp": 200
+            }
+          ],
+          "nameEn": "Play 10",
+          "descriptionEn": "Play 10 matches in Squad Battles on any difficulty (or Rivals/Champions)."
+        },
+        {
+          "id": 13854,
+          "name": "踢 5 场",
+          "description": "参加 5 场 Rivals、冠军赛或任意难度的 Squad Battles 比赛。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "200 SP",
+              "count": 1,
+              "xp": 200
+            }
+          ],
+          "nameEn": "Play 5",
+          "descriptionEn": "Play 5 matches in Squad Battles on any difficulty (or Rivals/Champions)."
+        }
+      ],
+      "nameEn": "Seasonal Objective",
+      "descriptionEn": "Complete Seasonal Objectives to earn SP!"
+    },
+    {
+      "id": 2764,
+      "slug": "241-holiday-sweater-evolving-stage-1",
+      "name": "节日毛衫进化 - 第 1 阶段",
+      "category": {
+        "slug": "seasonal",
+        "name": "Seasonal"
+      },
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
+      "description": "装备节日毛衫进化 - 第 1 阶段球衣并完成目标以获取额外赛季积分。",
+      "startTime": "2026-12-24T18:00:00Z",
+      "endTime": "2027-01-14T07:59:59Z",
+      "tasksCount": 3,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "ITEM",
+          "name": "Holiday Sweaters Kit 2",
+          "count": 1,
+          "imageUrl": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=250/static/ut-placeholder.png"
+        },
+        {
+          "type": "XP",
+          "name": "100 SP",
+          "count": 1,
+          "xp": 100
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13860,
+          "name": "赢 3 场",
+          "description": "装备节日毛衫进化 - 第 1 阶段球衣，在任意 Football Ultimate Team 游戏模式中赢下 3 场比赛。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "50 SP",
+              "count": 1,
+              "xp": 50
+            }
+          ],
+          "nameEn": "Win 3",
+          "descriptionEn": "Win 3 matches in any Football Ultimate Team game mode while having the Holiday Sweater Evolving - Stage 1 Kit equipped."
+        },
+        {
+          "id": 13861,
+          "name": "入 3 球",
+          "description": "装备节日毛衫进化 - 第 1 阶段球衣，在任意 Football Ultimate Team 游戏模式中打进 3 个进球。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "50 SP",
+              "count": 1,
+              "xp": 50
+            }
+          ],
+          "nameEn": "Score 3",
+          "descriptionEn": "Score 3 goals in any Football Ultimate Team game mode while having the Holiday Sweater Evolving - Stage 1 Kit equipped."
+        },
+        {
+          "id": 13862,
+          "name": "踢 3 场",
+          "description": "装备节日毛衫进化 - 第 1 阶段球衣，在任意 Football Ultimate Team 游戏模式中进行 3 场比赛。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "50 SP",
+              "count": 1,
+              "xp": 50
+            }
+          ],
+          "nameEn": "Play 3",
+          "descriptionEn": "Play 3 matches in any Football Ultimate Team game mode while having the Holiday Sweater Evolving - Stage 1 Kit equipped."
+        }
+      ],
+      "nameEn": "Holiday Sweater Evolving - Stage 1",
+      "descriptionEn": "Equip the Holiday Sweaters Evolving - Stage 1 Kit and complete the objectives to earn additional SP."
+    },
+    {
+      "id": 2760,
+      "slug": "215-weekly-rush-points",
+      "name": "每周 Rush 积分",
+      "category": {
+        "slug": "seasonal",
+        "name": "Seasonal"
+      },
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
+      "description": "与队友联手完成 Rush 奖励目标，获取 Rush 积分和组合包奖励！所有奖励都不可交易。",
+      "startTime": "2026-12-24T18:00:00Z",
+      "endTime": "2026-12-31T17:59:59Z",
+      "tasksCount": 5,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "EVENT_TOKEN",
+          "name": "100 PL Barclaysmen Tokens",
+          "count": 1,
+          "eventToken": 100
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13843,
+          "name": "35000 个 Rush 积分",
+          "description": "在 Rush 中通过完成奖励目标获取 35000 个积分。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "60 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 60
+            }
+          ],
+          "nameEn": "35,000 Rush Points",
+          "descriptionEn": "Earn 35,000 points by completing bonuses in Rush."
+        },
+        {
+          "id": 13844,
+          "name": "25000 个 Rush 积分",
+          "description": "在 Rush 中通过完成奖励目标获取 25000 个积分。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "50 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 50
+            }
+          ],
+          "nameEn": "25,000 Rush Points",
+          "descriptionEn": "Earn 25,000 points by completing bonuses in Rush."
+        },
+        {
+          "id": 13845,
+          "name": "20000 个 Rush 积分",
+          "description": "在 Rush 中通过完成奖励目标获取 20000 个积分。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "40 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 40
+            }
+          ],
+          "nameEn": "20,000 Rush Points",
+          "descriptionEn": "Earn 20,000 points by completing bonuses in Rush."
+        },
+        {
+          "id": 13846,
+          "name": "10000 个 Rush 积分",
+          "description": "在 Rush 中通过完成奖励目标获取 10000 个积分。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "30 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 30
+            }
+          ],
+          "nameEn": "10,000 Rush Points",
+          "descriptionEn": "Earn 10,000 points by completing bonuses in Rush."
+        },
+        {
+          "id": 13847,
+          "name": "2500 个 Rush 积分",
+          "description": "在 Rush 中通过完成奖励目标获取 2500 个积分。",
+          "awards": [
+            {
+              "type": "EVENT_TOKEN",
+              "name": "20 PL Barclaysmen Tokens",
+              "count": 1,
+              "eventToken": 20
+            }
+          ],
+          "nameEn": "2,500 Rush Points",
+          "descriptionEn": "Earn 2,500 points by completing bonuses in Rush."
+        }
+      ],
+      "nameEn": "Weekly Rush Points",
+      "descriptionEn": "Complete Rush Bonuses alongside your teammates to earn Rush Points and pack rewards! All rewards are untradeable."
+    },
+    {
+      "id": 2766,
+      "slug": "243-holiday-sweater-evolving-stage-3",
+      "name": "节日毛衫进化 - 第 3 阶段",
+      "category": {
+        "slug": "seasonal",
+        "name": "Seasonal"
+      },
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
+      "description": "装备节日毛衫进化 - 第 3 阶段球衣并完成目标以获取额外赛季积分。",
+      "startTime": "2026-12-24T18:00:00Z",
+      "endTime": "2027-01-14T07:59:59Z",
+      "tasksCount": 3,
+      "isNew": false,
+      "isExpired": false,
+      "isPermanent": false,
+      "isLocked": false,
+      "awards": [
+        {
+          "type": "PACK",
+          "name": "3X 84+ Gold Players Pack",
+          "count": 1,
+          "pack": {
+            "name": "3x 84+ Gold Players Pack",
+            "description": "Contains 3 Gold Player Items, rated 84 or higher."
+          }
+        },
+        {
+          "type": "XP",
+          "name": "350 SP",
+          "count": 1,
+          "xp": 350
+        }
+      ],
+      "objectives": [
+        {
+          "id": 13866,
+          "name": "赢 3 场",
+          "description": "装备节日毛衫进化 - 第 3 阶段球衣，在任意 Football Ultimate Team 游戏模式中赢下 3 场比赛。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "50 SP",
+              "count": 1,
+              "xp": 50
+            }
+          ],
+          "nameEn": "Win 3",
+          "descriptionEn": "Win 3 matches in any Football Ultimate Team game mode while having the Holiday Sweater Evolving - Stage 3 Kit equipped."
+        },
+        {
+          "id": 13867,
+          "name": "入 3 球",
+          "description": "装备节日毛衫进化 - 第 3 阶段球衣，在任意 Football Ultimate Team 游戏模式中打进 3 个进球。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "50 SP",
+              "count": 1,
+              "xp": 50
+            }
+          ],
+          "nameEn": "Score 3",
+          "descriptionEn": "Score 3 goals in any Football Ultimate Team game mode while having the Holiday Sweater Evolving - Stage 3 Kit equipped."
+        },
+        {
+          "id": 13868,
+          "name": "踢 3 场",
+          "description": "装备节日毛衫进化 - 第 3 阶段球衣，在任意 Football Ultimate Team 游戏模式中进行 3 场比赛。",
+          "awards": [
+            {
+              "type": "XP",
+              "name": "50 SP",
+              "count": 1,
+              "xp": 50
+            }
+          ],
+          "nameEn": "Play 3",
+          "descriptionEn": "Play 3 matches in any Football Ultimate Team game mode while having the Holiday Sweater Evolving - Stage 3 Kit equipped."
+        }
+      ],
+      "nameEn": "Holiday Sweater Evolving - Stage 3",
+      "descriptionEn": "Equip the Holiday Sweaters Evolving - Stage 3 Kit and complete the objectives to earn additional SP."
     },
     {
       "id": 2759,
@@ -1222,7 +1321,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "庆祝切尔西在创下进球纪录的 2009/10 赛季以 1 分优势夺冠，赢取专属奖励！所有奖励都不可交易。",
       "startTime": "2026-12-24T08:00:00Z",
       "endTime": "2027-01-14T07:59:59Z",
@@ -1315,7 +1414,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "完成冰雪战利品目标以获取奖励！所有奖励都不可交易。",
       "startTime": "2026-12-19T18:00:00Z",
       "endTime": "2027-01-01T17:59:59Z",
@@ -1408,7 +1507,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "完成冬季外卡制作升级 SBC 最多 100 次以获取额外奖励。所有奖励都不可交易。",
       "startTime": "2026-12-18T18:00:00Z",
       "endTime": "2027-01-29T17:59:59Z",
@@ -1691,7 +1790,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "勇斗严寒。送出冷若冰霜的传球，轰出破冰劲射，坚守阵地征服风暴，赢取满满一雪橇的奖励。所有奖励都不可交易。",
       "startTime": "2026-12-18T18:00:00Z",
       "endTime": "2027-01-01T17:59:59Z",
@@ -1844,7 +1943,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "向该时代令人难忘的黑马征程致敬，获取专属奖励！所有奖励都不可交易。",
       "startTime": "2026-12-17T08:00:00Z",
       "endTime": "2027-01-14T07:59:59Z",
@@ -1967,7 +2066,7 @@
         "slug": "fc-pro",
         "name": "FC Pro"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "在 Twitch/EASPORTSFC 或 YouTube/EASPORTSFCPRO 上收看 FC Pro 公开赛直播，感受激情并获取观赛奖励！所有奖励都不可交易。",
       "startTime": "2026-12-12T18:00:00Z",
       "endTime": "2026-12-28T17:59:59Z",
@@ -2072,7 +2171,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "重温曼联标志性的复兴，获取专属奖励！所有奖励均不可交易。",
       "startTime": "2026-12-10T18:00:00Z",
       "endTime": "2027-01-14T07:59:59Z",
@@ -2159,7 +2258,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "完成这些目标以获取奖励。所有奖励都不可交易。",
       "startTime": "2026-12-04T18:00:00Z",
       "endTime": "2027-01-14T07:59:59Z",
@@ -2213,7 +2312,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "完成这些目标以获取奖励。所有奖励都不可交易。",
       "startTime": "2026-12-03T18:00:00Z",
       "endTime": "2027-01-14T17:59:59Z",
@@ -2318,7 +2417,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "欢迎来到英超 Barclaysmen！完成此目标以获取奖励。所有奖励都不可交易。",
       "startTime": "2026-12-03T08:00:00Z",
       "endTime": "2027-01-14T07:59:59Z",
@@ -2399,7 +2498,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "庆祝切尔西在时代之初的统治地位，获取专属奖励！所有奖励均不可交易。",
       "startTime": "2026-12-03T08:00:00Z",
       "endTime": "2027-01-14T07:59:59Z",
@@ -2492,7 +2591,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "在英超 Barclaysmen 实时赛事中赚取积分。排名越高，在 1 月 14 日目标组结束时获得的奖励就越好！所有奖励均不可交易。",
       "startTime": "2026-12-03T08:00:00Z",
       "endTime": "2027-01-14T07:59:57Z",
@@ -2617,7 +2716,7 @@
         "slug": "campaigns",
         "name": "Campaigns"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "完成此目标以获取英格兰足球超级联赛 Barclaysmen 时代主场球衣！所有奖励都不可交易。",
       "startTime": "2026-12-01T18:00:00Z",
       "endTime": "2026-12-31T17:59:59Z",
@@ -2665,7 +2764,7 @@
         "slug": "fc-pro",
         "name": "FC Pro"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "通过完成目标收集 FC Pro 战队队徽和球衣。所有奖励都不可交易。",
       "startTime": "2026-11-23T18:00:00Z",
       "endTime": "2027-09-30T17:59:59Z",
@@ -2991,7 +3090,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "了解收藏馆的基本玩法！为藏集评级并完成藏集，达到 S 级，并在探索收藏馆各项内容的过程中逐步提升收藏馆等级。所有奖励均不可交易。",
       "startTime": "2026-09-25T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3114,7 +3213,7 @@
         "slug": "seasonal",
         "name": "Seasonal"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "完成此目标并从下列阵容基础球员物品中选择 1 件获取：Miley（英超）、Moi Gómez（EA SPORTS 西甲）、Banzuzi（德甲）或 Danois（法甲）。所有奖励均不可交易。",
       "startTime": "2026-09-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3158,7 +3257,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "完成以 AFC 里士满及其经理 Ted Lasso 为主题的挑战，获取专属奖励！所有奖励均不可交易。",
       "startTime": "2026-09-11T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3296,7 +3395,7 @@
         "slug": "foundations",
         "name": "Foundations"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "所有伟大的俱乐部无论在球场内外都需要精心打理。完成这些维护目标以获取奖励。所有奖励均不可交易。",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3447,7 +3546,7 @@
         "slug": "foundations",
         "name": "Foundations"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "完成所有基础目标组，证明您的价值以获取丰厚奖励。所有奖励都不可交易。",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3556,7 +3655,7 @@
         "slug": "foundations",
         "name": "Foundations"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "完成这些阵容创建挑战以获取奖励并补强您的阵容。所有奖励均不可交易。",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3662,7 +3761,7 @@
         "slug": "foundations",
         "name": "Foundations"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "PVE 实时赛事提供了全新的玩法。参与角逐、获取奖励、一路升级、登上巅峰。所有奖励均不可交易。",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3806,7 +3905,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "游玩 Draft 模式，开辟辉煌之路！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3895,7 +3994,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "与好友组队，开始合作模式之旅！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -3990,7 +4089,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "组队并与其他玩家一同完成 Rush 奖励目标，力争在 Rush 中称王称霸！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4125,7 +4224,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "完成时刻挑战以获取星星，展现您的足球统治力！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4215,7 +4314,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "构建您自己的道路，成为阵容创建大师！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4298,7 +4397,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "运筹帷幄，成为转会市场大师！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4388,7 +4487,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "熟悉实时赛事比赛。",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4467,7 +4566,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "挑战已然开启。踏上 Squad Battles 赛场，一路过关斩将。",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4560,7 +4659,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "终极技术考验在 Division Rivals 中等待着您。与对手一决高下并夺取胜利。",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4645,7 +4744,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "舞台已经搭好！向所有人证明您有实力成为黄金史上最佳！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4735,7 +4834,7 @@
         "slug": "milestones",
         "name": "Milestones"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "提升您的收藏馆评分，达到新等级并获取奖励，打造终极俱乐部展览！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4842,7 +4941,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "使用一手球员（通过组合包、目标和 SBC 获得）组建一支阵容并达成这些里程碑！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -4932,7 +5031,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "积累进球和助攻，成为进球/助攻大师！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -5103,7 +5202,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "构建您自己的道路，成为阵容创建大师！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -5202,7 +5301,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "运筹帷幄，成为转会市场大师！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -5361,7 +5460,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "参加实时赛事比赛，感受胜利喜悦！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -5448,7 +5547,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "持续奋战一整年，证明自己是 Squad Battles 专家！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -5535,7 +5634,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "击败您的 Rivals 对手，证明自己才是史上最佳！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
@@ -5622,7 +5721,7 @@
         "slug": "mastery",
         "name": "Mastery"
       },
-      "_fetchedAt": "2026-12-26T20:09:51.071Z",
+      "_fetchedAt": "2026-12-27T18:08:11.577Z",
       "description": "舞台已经搭好！向所有人证明您有实力成为黄金史上最佳！",
       "startTime": "2026-08-17T17:00:00Z",
       "endTime": "2031-10-01T16:59:59Z",
