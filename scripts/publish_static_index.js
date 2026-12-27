@@ -95,8 +95,25 @@ function buildIndex(ver, docs) {
 }
 
 // 核心元文档自检：存在 + 有 fileID/fileIDs；再 HEAD 一下对应 https（fileID 已被清理时会 404 → 索引会指向死链）
+// 与网络抖动区分：4xx 立即判真缺失，fetch failed / 超时 / 连接重置退避重试；并发 4 + 8s 超时避免单次挂满 4 分钟。
+async function headWithRetry(u) {
+  const BACKOFF = [0, 500, 1500, 3000];
+  let lastStatus = '';
+  for (let tryN = 0; tryN < BACKOFF.length; tryN++) {
+    if (BACKOFF[tryN]) await new Promise(function (r) { setTimeout(r, BACKOFF[tryN]); });
+    try {
+      const r = await fetch(u, { method: 'HEAD', signal: AbortSignal.timeout(8000) });
+      if (r.ok) return { ok: true, status: String(r.status) };
+      lastStatus = 'HTTP ' + r.status;
+      if (r.status >= 400 && r.status < 500) return { ok: false, status: lastStatus };
+    } catch (e) { lastStatus = String((e && e.message) || e); }
+  }
+  return { ok: false, status: lastStatus };
+}
+
 async function verifyCore(index, skipHttp) {
   const errs = [];
+  const tasks = [];
   for (const name of CORE_DOCS) {
     const d = index.docs[name];
     if (!d) { errs.push('缺核心元文档 ' + name); continue; }
@@ -105,17 +122,16 @@ async function verifyCore(index, skipHttp) {
     if (!ids.length) { errs.push(name + ' 无 fileID/fileIDs'); continue; }
     if (skipHttp) continue;
     for (let i = 0; i < ids.length; i++) {
-      const u = toHttps(ids[i]);
-      let ok = false, lastStatus = '';
-      for (let tryN = 0; tryN < 2 && !ok; tryN++) {
-        try {
-          const r = await fetch(u, { method: 'HEAD' });
-          lastStatus = String(r.status);
-          ok = r.ok;
-        } catch (e) { lastStatus = String((e && e.message) || e); }
-      }
-      if (!ok) errs.push(name + (ids.length > 1 ? ('[' + i + ']') : '') + ' 文件不可达 ' + lastStatus + ' ' + shortFid(u));
+      tasks.push({ label: name + (ids.length > 1 ? ('[' + i + ']') : ''), url: toHttps(ids[i]) });
     }
+  }
+  const CONC = 4;
+  for (let i = 0; i < tasks.length; i += CONC) {
+    const batch = tasks.slice(i, i + CONC);
+    const results = await Promise.all(batch.map(function (t) { return headWithRetry(t.url); }));
+    results.forEach(function (res, j) {
+      if (!res.ok) errs.push(batch[j].label + ' 文件不可达 ' + res.status + ' ' + shortFid(batch[j].url));
+    });
   }
   return errs;
 }
@@ -161,12 +177,15 @@ async function run() {
   // 核心自检（--no-upload 时仍检查（网络可通用），可用 --skip-http 跳过）
   let errs = await verifyCore(index, skipHttp);
   if (errs.length) {
-    // 上游发布窗口期 meta 与文件可能短暂错位（如 dict_basic 换 hash 并删旧文件）→ 重读 meta 复检一次
-    console.warn('[static_index] 核心自检未通过，等待 2s 后重读 meta 复检：\n  - ' + errs.join('\n  - '));
-    await new Promise(function (r) { setTimeout(r, 2000); });
-    docs = await fetchAllDocs(app);
-    index = buildIndex(VER, docs);
-    errs = await verifyCore(index, skipHttp);
+    // 上游发布窗口期 meta 与文件可能短暂错位（如 dict_basic 换 hash 并删旧文件），
+    // 或腾讯云 CDN 有分钟级抖动 → 重读 meta 最多再复检 2 轮（等待 10s / 20s）
+    for (let round = 1; errs.length && round <= 2; round++) {
+      console.warn('[static_index] 核心自检未通过，等待 ' + (10 * round) + 's 后重读 meta 复检（第 ' + round + '/2 轮）：\n  - ' + errs.join('\n  - '));
+      await new Promise(function (r) { setTimeout(r, 10000 * round); });
+      docs = await fetchAllDocs(app);
+      index = buildIndex(VER, docs);
+      errs = await verifyCore(index, skipHttp);
+    }
   }
   if (errs.length) {
     console.error('[static_index] ❌ 核心自检失败（不发布，保留上一版索引）：\n  - ' + errs.join('\n  - '));
