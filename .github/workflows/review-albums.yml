@@ -56,6 +56,6 @@ jobs:
           TCB_SECRET_ID: ${{ secrets.TCB_SECRET_ID }}
           TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
           SCT_SENDKEY: ${{ secrets.SCT_SENDKEY }}
         run: node scripts/fetch_review_albums.js ${{ github.event.inputs.no_write == 'true' && '--no-write' || '' }}
