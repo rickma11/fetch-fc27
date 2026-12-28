@@ -383,7 +383,7 @@ async function main() {
     const cloudPath = CLOUD_DIR + 'review_candidates.' + ts + '.json';
     const up = await uploadJson(app, cloudPath, payload);
     await app.database().collection(META_COLLECTION).doc(META_DOC).set({
-      _id: META_DOC, fetchedAt: nowIso(), updatedAt: nowIso(), ts: ts,
+      fetchedAt: nowIso(), updatedAt: nowIso(), ts: ts,
       fileID: up.fileID, hash: up.hash, bytes: up.bytes,
       summary: payload.summary, backupFileID: backupFileID, wroteGitee: payload.wroteGitee,
       publicUrl: 'https://' + CDN_HOST + '/' + cloudPath
