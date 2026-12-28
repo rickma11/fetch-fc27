@@ -70,9 +70,28 @@ async function httpText(url, opts) {
   return r.text();
 }
 
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
 async function cdnJson(cloudPath) {
-  const url = 'https://' + CDN_HOST + '/' + cloudPath + '?r=' + Date.now() + '-' + Math.floor(Math.random() * 1e6);
-  return JSON.parse(await httpText(url));
+  let last;
+  for (let i = 0; i < 3; i++) {
+    try {
+      const url = 'https://' + CDN_HOST + '/' + cloudPath + '?r=' + Date.now() + '-' + Math.floor(Math.random() * 1e6);
+      return JSON.parse(await httpText(url));
+    } catch (e) {
+      last = e;
+      if (i < 2) await sleep(600 * (i + 1));
+    }
+  }
+  throw last;
+}
+
+// 元文档 fileID 是最新发布的真源；static_index CDN 有缓存滞后（可能指向已被清理的旧 hash）
+function cloudPathOf(fileID) { return String(fileID || '').replace(/^cloud:\/\/[^/]+\//, ''); }
+async function readMetaFile(app, docId) {
+  const r = await app.database().collection(META_COLLECTION).where({ _id: docId }).limit(1).get();
+  const meta = (r && r.data && r.data[0]) || null;
+  return meta && meta.fileID ? cdnJson(cloudPathOf(meta.fileID)) : null;
 }
 
 // 按页面出现顺序（新→旧）解析首屏文章卡片
@@ -98,10 +117,12 @@ async function loadStaticDocs() {
   return idx.docs || {};
 }
 
-async function loadZhIndex(docs) {
-  const meta = docs.player_zh_index;
-  if (!meta || !meta.hash) throw new Error('static_index 缺 player_zh_index');
-  const j = await cdnJson('fc' + VER + '/data/player_zh_index/player_zh_index.' + meta.hash + '.json');
+async function loadZhIndex(app, docs) {
+  const j = await readMetaFile(app, 'player_zh_index') ||
+    (docs.player_zh_index && docs.player_zh_index.hash
+      ? await cdnJson('fc' + VER + '/data/player_zh_index/player_zh_index.' + docs.player_zh_index.hash + '.json')
+      : null);
+  if (!j || !Array.isArray(j.n)) throw new Error('player_zh_index 读取失败');
   const map = new Map();
   const rows = [];
   function add(alias, en) {
@@ -122,10 +143,12 @@ async function loadZhIndex(docs) {
 
 function stripRoman(s) { return String(s || '').replace(/\s+[IVX]+$/i, '').trim(); }
 
-async function loadEvoZhMap(docs) {
-  const meta = docs.dict_basic;
-  if (!meta || !meta.hash) throw new Error('static_index 缺 dict_basic');
-  const j = await cdnJson('fc' + VER + '/data/dict_basic/dict_basic.' + meta.hash + '.json');
+async function loadEvoZhMap(app, docs) {
+  const j = await readMetaFile(app, 'dict_basic') ||
+    (docs.dict_basic && docs.dict_basic.hash
+      ? await cdnJson('fc' + VER + '/data/dict_basic/dict_basic.' + docs.dict_basic.hash + '.json')
+      : null);
+  if (!j || !(j.evolutions && j.evolutions.map)) throw new Error('dict_basic 读取失败');
   const map = new Map();
   Object.entries((j.evolutions && j.evolutions.map) || {}).forEach(function (e) {
     const zh = String(e[1] || '').trim(), en = String(e[0] || '').trim();
@@ -271,7 +294,7 @@ async function main() {
   const app = initCloud();
   const docs = await loadStaticDocs();
   const [zhData, evoZhMap, gitee, albumPlayer, albumEvo] = await Promise.all([
-    loadZhIndex(docs), loadEvoZhMap(docs), loadGiteeDict(), fetchAlbum(ALBUMS[0].id), fetchAlbum(ALBUMS[1].id)
+    loadZhIndex(app, docs), loadEvoZhMap(app, docs), loadGiteeDict(), fetchAlbum(ALBUMS[0].id), fetchAlbum(ALBUMS[1].id)
   ]);
   const data = gitee.data;
   const pr = data.PLAYER_REVIEW || (data.PLAYER_REVIEW = {});
