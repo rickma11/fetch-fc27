@@ -14,17 +14,21 @@
 // 写回策略（ponytail，最小完整）：
 //   · 仅当 GITEE_TOKEN 存在且非 --dry 时写回 Gitee；写前把原文件备份到云存储 review_backup/。
 //   · 只增/覆盖，绝不删旧键；写成功后可选 dispatch dict-static.yml 触发词典热更新（零发版）。
+//   · PLAYER_REVIEW.shorten＝futbin id：只补空 shorten（按云库 eaId → futbin 搜索结果 players/p<eaId>.png 精确锚定），
+//     已有 shorten 一律不查不覆盖；未唯一命中留空并记入 missing。
 //   · 无论是否写回，均上传 review_candidates.json（含新增/覆盖明细与待确认候选）到云存储供验收。
 //
 // 用法：
 //   node scripts/fetch_review_albums.js [--dry] [--no-write]
 //   CI 注入：TCB_ENV_ID/TCB_SECRET_ID/TCB_SECRET_KEY（云库）、GITEE_TOKEN（可选）、GITHUB_TOKEN（可选）、SCT_SENDKEY（可选）
+//   本机代理：FUTBIN_PROXY=http://127.0.0.1:7890（futbin 直连被拦时）；CI 不设则直连
 
 'use strict';
 
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { execFile } = require('child_process');
 const cloudbase = require('@cloudbase/node-sdk');
 const { resolve: resolveTcb } = require('./tcb_env');
 
@@ -237,6 +241,74 @@ async function resolveEvoIds(enNames, app) {
   return byName;
 }
 
+// futbin 通用搜索（curl 子进程走可选代理；node fetch 不读代理环境变量）
+function proxyArgs() {
+  const p = process.env.FUTBIN_PROXY || process.env.FUTGG_PROXY || process.env.HTTPS_PROXY || process.env.HTTP_PROXY || '';
+  return p ? ['-x', p] : [];
+}
+function curlText(url) {
+  return new Promise(function (resolve, reject) {
+    execFile('curl', ['-sL', '--compressed', '--max-time', '20', '-A', UA].concat(proxyArgs(), [url]),
+      { maxBuffer: 8 * 1024 * 1024, encoding: 'utf8' },
+      function (err, stdout) { err ? reject(err) : resolve(stdout); });
+  });
+}
+
+const FUTBIN_ITEM_RE = /<li class="universal-search-result"[^>]*data-universal-search-result-id="(\d+)"[^>]*data-universal-search-result-type="PLAYER"[^>]*>\s*<a href="([^"]+)">([\s\S]*?)<\/a>/g;
+function parseFutbin(html) {
+  const out = [];
+  let m;
+  while ((m = FUTBIN_ITEM_RE.exec(html))) {
+    out.push({
+      id: m[1],
+      href: m[2],
+      eaId: (/players\/p(\d+)\.png/.exec(m[3]) || [])[1] || '',
+      ovr: (/rating-square[^>]*>\s*(\d+)\s*</.exec(m[3]) || [])[1] || '',
+      sub: decodeEnt((/universal-search-result-subtitle[^>]*>([\s\S]*?)<span class="universal-search-result-position"/.exec(m[3]) || [])[1] || '')
+        .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+    });
+  }
+  return out;
+}
+
+// 只补空 shorten：按 eaId 精确锚定（futbin 同一球员只有一个详情页 id，比名字/稀有度更可靠）
+async function fillEmptyShorten(app, pr, apply) {
+  const empty = Object.keys(pr).filter(function (k) {
+    const v = pr[k];
+    return /^\d+$/.test(k) && !(v && typeof v === 'object' && String(v.shorten || '').trim());
+  });
+  if (!empty.length) return { filled: [], missing: [] };
+  const _ = app.database().command;
+  const r = await app.database().collection('players_fc' + VER)
+    .where({ eaId: _.in(empty.map(Number).filter(function (n) { return !isNaN(n); })) })
+    .field({ eaId: true, commonName: true })
+    .limit(Math.min(200, empty.length * 5))
+    .get();
+  const enByEa = new Map();
+  ((r && r.data) || []).forEach(function (p) {
+    if (p.commonName && p.eaId) enByEa.set(String(p.eaId), String(p.commonName).trim());
+  });
+  const filled = [], missing = [];
+  for (const eaId of empty) {
+    const en = enByEa.get(eaId);
+    if (!en) { missing.push({ eaId: eaId, reason: '云库 players_fc27 无 commonName' }); continue; }
+    try {
+      const html = await curlText('https://www.futbin.com/search/universal?query=' + encodeURIComponent(en) + '&year=' + VER);
+      const hits = parseFutbin(html).filter(function (x) { return x.eaId === eaId; });
+      if (hits.length !== 1) {
+        missing.push({ eaId: eaId, en: en, reason: 'futbin 未按 eaId 唯一命中', got: hits.length });
+        continue;
+      }
+      if (apply) pr[eaId].shorten = hits[0].id;
+      filled.push({ eaId: eaId, en: en, shorten: hits[0].id, ovr: hits[0].ovr, sub: hits[0].sub });
+    } catch (e) {
+      missing.push({ eaId: eaId, en: en, reason: 'futbin 请求失败: ' + e.message });
+    }
+    await sleep(300);
+  }
+  return { filled: filled, missing: missing };
+}
+
 async function uploadJson(app, cloudPath, obj) {
   const buf = Buffer.from(JSON.stringify(obj, null, 1), 'utf8');
   const up = await app.uploadFile({ cloudPath: cloudPath, fileContent: buf });
@@ -379,16 +451,20 @@ async function main() {
     updates.push({ type: 'EVO_REVIEW', key: key, id: id, en: ids[0].en, zh: zh, old: old || '', url: art.url });
   }
 
+  const short = await fillEmptyShorten(app, pr, !DRY && !NO_WRITE);
   const ts = Date.now();
   const payload = {
     generatedAt: nowIso(), dry: DRY, wroteGitee: false,
     summary: { playerUpdates: updates.filter(function (u) { return u.type === 'PLAYER_REVIEW'; }).length,
       evoUpdates: updates.filter(function (u) { return u.type === 'EVO_REVIEW'; }).length,
+      shortenFilled: short.filled.length, shortenMissing: short.missing.length,
       candidates: candidates.length, playerCount: Object.keys(pr).length, evoCount: Object.keys(er).length },
-    updates: updates, candidates: candidates
+    updates: updates, candidates: candidates, shorten: short
   };
   console.log('[汇总] ' + JSON.stringify(payload.summary));
   updates.forEach(function (u) { console.log('  + ' + u.type + ' ' + u.key + ' (' + (u.zh || u.en) + ') ' + (u.old ? '覆盖旧链接' : '新增')); });
+  short.filled.forEach(function (s) { console.log('  # shorten ' + s.eaId + ' → ' + s.shorten + ' (' + s.en + ', OVR ' + s.ovr + ', ' + s.sub + ')'); });
+  short.missing.forEach(function (s) { console.log('  ! shorten 未补 ' + s.eaId + ' (' + (s.en || '') + ') → ' + s.reason); });
   candidates.forEach(function (c) { console.log('  ? ' + c.type + ' ' + (c.zh || '') + ' → ' + c.reason + ' | ' + c.title.slice(0, 40)); });
 
   let backupFileID = '';
@@ -415,6 +491,7 @@ async function main() {
   }
   await notify('评测词典抓取 ' + nowIso().slice(0, 16),
     '新增/覆盖 PLAYER ' + payload.summary.playerUpdates + ' / EVO ' + payload.summary.evoUpdates +
+    '；shorten补齐 ' + payload.summary.shortenFilled + '/' + (payload.summary.shortenFilled + payload.summary.shortenMissing) +
     '；待确认 ' + candidates.length + '；写回Gitee=' + payload.wroteGitee + '；耗时 ' + ((Date.now() - started) / 1000).toFixed(1) + 's');
   console.log('[完成] 耗时 ' + ((Date.now() - started) / 1000).toFixed(1) + 's');
 }
