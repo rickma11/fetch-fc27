@@ -1,0 +1,61 @@
+name: Review albums sync (WeChat → Gitee dictionaries)
+
+# 公众号评测合集日级抓取（方案 A 第 1 步，2026-12-28）：
+#   抓 album1（球员评测）/ album2（进化推荐）首屏，按「新→旧、同名取最新」零 OCR 匹配：
+#     球员：标题中文名 → player_zh_index → players_fc27.eaId → Gitee #PLAYER_REVIEW
+#     进化：标题中文名 → dict_basic.evolutions.map → evolutions_fc27.id → Gitee #EVO_REVIEW
+#   唯一命中且配置 GITEE_TOKEN 时增量写回 Gitee（写前备份到云存储），随后触发 dict-static.yml 热更新；
+#   未配 GITEE_TOKEN 时仅上传 review_candidates.json 云存储清单 + Server酱通知，零发版、零写 Gitee。
+# ⚠️ 与其它 workflow 完全隔离：独立 concurrency 组（review-albums），不碰抓取管线、不提交 git。
+# 触发：仅 workflow_dispatch（由 cron-job.org 每日 12:00 / 17:00 Asia/Shanghai POST，或手动触发）。
+#   cron-job.org 配置（见 docs/19-dict-basic-static-migration.md 同款口径）：
+#     URL:    https://api.github.com/repos/rickma11/fetch-fc27/actions/workflows/review-albums.yml/dispatches
+#     Method: POST
+#     Header: Authorization: Bearer <PAT(Actions:write)>
+#             Accept: application/vnd.github+json
+#             X-GitHub-Api-Version: 2022-11-28
+#             Content-Type: application/json
+#     Body:   {"ref":"main"}
+#     Schedule: 0 12 * * * 与 0 17 * * *，Timezone: Asia/Shanghai
+on:
+  workflow_dispatch:
+    inputs:
+      no_write:
+        description: '空跑不写 Gitee（true=仅产出候选清单）'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: review-albums
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: npm install
+
+      - name: Fetch review albums and sync dictionaries
+        env:
+          TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
+          TCB_SECRET_ID: ${{ secrets.TCB_SECRET_ID }}
+          TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SCT_SENDKEY: ${{ secrets.SCT_SENDKEY }}
+        run: node scripts/fetch_review_albums.js ${{ github.event.inputs.no_write == 'true' && '--no-write' || '' }}
