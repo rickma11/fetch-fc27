@@ -1,0 +1,49 @@
+name: Daily news sync (WeChat album to cloud storage)
+
+# 每日资讯抓取（2026-12-29）：首屏抓公众号合集 3754894729016803333，标题去【FC27】前缀，
+# 发布静态 JSON 至云存储 fc27/data/daily_news/ + 更新 meta_fc27/daily_news，零发版热更新。
+# ⚠️ 独立 concurrency 组，不碰抓取管线、不写 Gitee、不提交 git；抓取失败不覆盖上次快照。
+# 触发：仅 workflow_dispatch，由 cron-job.org 每天 4 次 POST（Asia/Shanghai）。
+#   URL: https://api.github.com/repos/rickma11/fetch-fc27/actions/workflows/daily-news.yml/dispatches
+#   Method: POST
+#   Header: Authorization: Bearer <PAT(Actions:write)>
+#           Accept: application/vnd.github+json
+#           X-GitHub-Api-Version: 2022-11-28
+#           Content-Type: application/json
+#   Body: {"ref":"main"}
+#   Schedules: 0 8 * * *, 0 12 * * *, 0 17 * * *, 0 22 * * *
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-news
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: npm install
+
+      - name: Fetch daily news and publish
+        env:
+          TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
+          TCB_SECRET_ID: ${{ secrets.TCB_SECRET_ID }}
+          TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
+          SCT_SENDKEY: ${{ secrets.SCT_SENDKEY }}
+        run: node scripts/fetch_daily_news.js
