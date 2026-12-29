@@ -77,6 +77,8 @@ const UNDER80_STATE_FILE = UNDER80_STATE_DIR + '/' + SERIES_UNDER80_FILE;
 // 80↓ 每小时 slim 快照（方案 C）：序列被重置/损坏后的回填原料，格式同 80+ price_view。
 //   保留窗口 30h（回填只需 24h，留 6h 余量）；每跑只删刚滑出窗口的那 1 个（now-31h）。
 const UNDER80_VIEW_PREFIX = 'fc27/market/under80_view_';
+// 详情页补充价格表（2026-12-29）：75-79 全部 + 60-74 特殊稀有度 + 异动榜入选，与 slim 同桶策略/窗口。
+const EXTRA_PREFIX = 'fc27/market/price_extra_';
 const SNAPSHOT_KEEP_HOURS = 30;
 // 80↓ 异动阈值（单点可调，经真实抽样校准，详见 market_core.js#computeUnder80Alerts 注释）。
 //   MARGIN: 当前价 > 该总评均值×MARGIN 即「明显偏高」；MOVE_PCT: 近 6h 累计涨跌≥该值即「异动」。
@@ -290,14 +292,17 @@ async function uploadJsonBestEffort(cloudPath, obj, raceMs) {
 // 文件本就不存在（早期未开通快照）⇒ STORAGE_FILE_NONEXIST，属预期，无害。
 async function pruneOldUnder80Snapshots() {
   const d = new Date(Date.now() - (SNAPSHOT_KEEP_HOURS + 1) * 3600 * 1000);
-  const p = UNDER80_VIEW_PREFIX + bucketOf(d) + '.json';
-  try {
-    const r = await tcbApp().deleteFile({ fileList: [fileIdOf(p)] });
-    const f = (r.fileList || [])[0] || {};
-    if (f.code === 0 || f.code === 'SUCCESS') console.log('  -> 清理旧快照 ' + p + ' ✓');
-    else console.log('  -> 清理旧快照 ' + p + ' 跳过(' + (f.code || 'unknown') + '，可能本就不存在)');
-  } catch (e) {
-    console.warn('[market_sync_gh] 清理旧快照异常(非致命): ' + (e && e.message || e));
+  const b = bucketOf(d);
+  const paths = [UNDER80_VIEW_PREFIX + b + '.json', EXTRA_PREFIX + b + '.json'];
+  for (const p of paths) {
+    try {
+      const r = await tcbApp().deleteFile({ fileList: [fileIdOf(p)] });
+      const f = (r.fileList || [])[0] || {};
+      if (f.code === 0 || f.code === 'SUCCESS') console.log('  -> 清理旧快照 ' + p + ' ✓');
+      else console.log('  -> 清理旧快照 ' + p + ' 跳过(' + (f.code || 'unknown') + '，可能本就不存在)');
+    } catch (e) {
+      console.warn('[market_sync_gh] 清理旧快照异常(非致命) ' + p + ': ' + (e && e.message || e));
+    }
   }
 }
 
@@ -686,6 +691,12 @@ async function runUnder80Sync(doUpload) {
     logStep('upload under80_alerts_recent done, players=' + Object.keys(alertsRecent.players).length);
     await uploadJsonSafe(ALERTS_CLOUD_PATH, alerts);
     logStep('upload under80_alerts done');
+    // ⑦ 详情页补充价格表（best-effort，180s）：75-79 全部 + 60-74 特殊稀有度 + alerts 异动卡，
+    //    与 80+ price_view 同构但独立文件，绝不并入 price_view.tier / 市场指数（双表隔离）。
+    const extra = core.extraSnapshot(built, alerts);
+    await uploadJsonBestEffort(EXTRA_PREFIX + bucket + '.json', extra, 180000);
+    logStep('upload price_extra done, tierN=' + extra.tier.length +
+      ', size=' + (JSON.stringify(extra).length / 1024).toFixed(0) + 'KB');
   } else {
     // DRY：落本地副本校验结构与对齐
     const oldSeries = (function () {
@@ -709,6 +720,8 @@ async function runUnder80Sync(doUpload) {
     });
     fs.writeFileSync(__dirname + '/under80_alerts_recent.dry.json', JSON.stringify(alertsRecentDry));
     fs.writeFileSync(__dirname + '/under80_alerts.dry.json', JSON.stringify(alerts));
+    const extraDry = core.extraSnapshot(built, alerts);
+    fs.writeFileSync(__dirname + '/price_extra.dry.json', JSON.stringify(extraDry));
     // 本地校验对齐
     const L = series.buckets.length;
     let bad = 0;
@@ -718,13 +731,14 @@ async function runUnder80Sync(doUpload) {
     });
     const rp = Object.keys(replay.players).length;
     const recentBad = (alerts.recentBuckets || []).length !== L ? 1 : 0;
-    logStep('DRY: 落 series_24h_under80.dry.json + under80_alerts.dry.json + under80_alerts_recent.dry.json + under80_view.dry.json' +
+    logStep('DRY: 落 series_24h_under80.dry.json + under80_alerts.dry.json + under80_alerts_recent.dry.json + under80_view.dry.json + price_extra.dry.json' +
       '（bucket=' + bucket + ', seriesPlayers=' + Object.keys(series.players).length +
       ', 对齐异常=' + bad + ', 入选=' + alerts.count +
       ', 主文件=' + (JSON.stringify(alerts).length / 1024 / 1024).toFixed(2) + 'MB' +
       ', 伴生=' + (JSON.stringify(alertsRecentDry).length / 1024 / 1024).toFixed(2) + 'MB' +
       ', recentBuckets=' + (alerts.recentBuckets || []).length + '/' + L +
-      ', 快照=' + snap.tier.length + '人/' + (JSON.stringify(snap).length / 1024).toFixed(0) + 'KB, 重放球员=' + rp + '）');
+      ', 快照=' + snap.tier.length + '人/' + (JSON.stringify(snap).length / 1024).toFixed(0) + 'KB, 重放球员=' + rp +
+      ', extra=' + extraDry.tier.length + '人/' + (JSON.stringify(extraDry).length / 1024).toFixed(0) + 'KB）');
     if (recentBad) console.warn('[market_sync_gh] ⚠️ recentBuckets 与 series 桶数不一致: ' + (alerts.recentBuckets || []).length + ' vs ' + L);
   }
 

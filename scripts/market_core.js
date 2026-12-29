@@ -242,6 +242,30 @@ function slimSnapshot(built) {
   return { v: 1, ts: (built && built.ts) || Date.now(), tier: out };
 }
 
+// ── 详情页补充价格表（2026-12-29）：75-79 全部 + 60-74 特殊稀有度 + 异动榜入选 ──
+// 与 80+ price_view_<桶>.json 同构 { v, ts, tier:[{eaId,pc,ps}] }，端上仅详情页读，
+// 绝不并入 price_view.tier / buildOverview，避免 1.8 万张银铜卡污染市场指数与市场页。
+// 基础稀有度（Gold/Silver/Bronze/Rare）非活动卡，60-74 只收特殊稀有度（如 FC Pro Live）；
+// 异动卡直接复用 computeUnder80Alerts 的入选集合（MARGIN=1.5 / MOVE_PCT=30 / WINDOW=6）。
+const BASE_SUB80_RARITIES = ['gold', 'silver', 'bronze', 'rare'];
+function extraSnapshot(built, alerts) {
+  const alertIds = new Set();
+  ((alerts && alerts.alerts) || []).forEach(function (a) { alertIds.add(String(a.eaId)); });
+  const tier = (built && built.view && built.view.tier) || [];
+  const out = [];
+  for (let i = 0; i < tier.length; i++) {
+    const t = tier[i];
+    if (!t || t.eaId == null) continue;
+    const ovr = Number(t.overall) || 0;
+    const rar = String(t.rarity || '').toLowerCase();
+    const special = ovr >= 60 && ovr <= 74 && !!rar && BASE_SUB80_RARITIES.indexOf(rar) < 0;
+    if (ovr >= 75 || special || alertIds.has(String(t.eaId))) {
+      out.push({ eaId: t.eaId, pc: t.pc == null ? null : t.pc, ps: t.ps == null ? null : t.ps });
+    }
+  }
+  return { v: 1, ts: (built && built.ts) || Date.now(), tier: out };
+}
+
 // ── 80↓ 价格异动榜计算（纯函数，无 IO；供 price_sync_cloud.js#runUnder80Sync 调用） ──
 // series: buildSeries 产物 { v, ts, buckets:[≤24 个 YYYYMMDDHH00], players:{ eaId:{ pc:[≤24], ps:[≤24] } } }
 // rosterMap: { eaId: { name, overall, pos, imagePath, rarity } }（来自 roster_under80.json#players，按 eaId 索引）
@@ -682,7 +706,7 @@ module.exports = {
   PRICE_API: PRICE_API, BATCH: BATCH, TIER_MIN: TIER_MIN, DAILY_KEEP_DAYS: DAILY_KEEP_DAYS,
   key: key, sleep: sleep, cardCloudId: cardCloudId,
   fetchBatch: fetchBatch, pullPlatforms: pullPlatforms,   build: build,
-  buildSeries: buildSeries, slimSnapshot: slimSnapshot,
+  buildSeries: buildSeries, slimSnapshot: slimSnapshot, extraSnapshot: extraSnapshot,
   computeUnder80Alerts: computeUnder80Alerts, updateDaily: updateDaily,
   buildOverview: buildOverview, OVERVIEW_CATS: OVERVIEW_CATS, OVERVIEW_TIERS: OVERVIEW_TIERS,
   OVERVIEW_SEASONING_DAYS: OVERVIEW_SEASONING_DAYS

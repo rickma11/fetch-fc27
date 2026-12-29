@@ -821,6 +821,25 @@ jobs:
           TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
         run: node scripts/export_roster_83plus.js --upload
 
+      # 2026-12-29：与 80+ roster 同模式，主线入库后幂等刷新 80↓ roster（4.7MB 上传较慢，
+      # 设 continue-on-error 不阻断主线；失败时每小时 market-sync-under80 仍用旧 roster，
+      # 并可由手动重跑本步骤/export_roster_under80.js --upload 补齐）。
+      # 目的：让 60-74 特殊卡（FC Pro Live 等）新 eaId 及时进入 price_extra 补充表。
+      - name: Export under80 roster for market sync
+        id: u80_roster
+        timeout-minutes: 15
+        continue-on-error: true
+        if: success() && github.event.inputs.mode != 'images-only' && github.event.inputs.heal != '1'
+        env:
+          TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
+          TCB_SECRET_ID: ${{ secrets.TCB_SECRET_ID }}
+          TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
+        run: node scripts/export_roster_under80.js --upload
+
+      - name: Warn if under80 roster export failed
+        if: always() && steps.u80_roster.outcome == 'failure'
+        run: echo "::warning::roster_under80 刷新失败，80↓ 补充价格表可能滞后；请手动重跑 node scripts/export_roster_under80.js --upload"
+
       # C（2026-12-25）：图片对账发现缺图时推 Server酱，避免「CI 仍 success 但端上破图」静默
       - name: Alert on image missing (Server酱)
         timeout-minutes: 5

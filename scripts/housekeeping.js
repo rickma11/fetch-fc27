@@ -173,7 +173,7 @@ async function run() {
   //      under80_alerts.json /
   //      daily_7d.json / daily_7d_backup_latest.json（2026-10-23 按天聚合）/
   //      market_overview.json（2026-10-25 市场整体波动，docs/37）
-  //      外加 under80_view_*.json 整族（寿命由 sync 的 pruneOldUnder80Views 管，这里不碰）；
+  //      外加 under80_view_*.json / price_extra_*.json 整族（寿命由 sync 的 pruneOldUnder80Snapshots 管，这里不碰）；
   //   ② 已知垃圾才删：_chain_*.json、price_all_*.json、超出最新 12 个的 price_view_*.json；
   //   ③ 不明文件（不在白名单、不匹配任何已知家族）→ 默认不删 + ::error 告警。
   const marketPrefix = 'fc' + VER + '/market/';
@@ -188,13 +188,14 @@ async function run() {
     'market_overview.json'
   ];
   const MARKET_DEAD_PATTERNS = [/^_chain_.*\.json$/, /^price_all_.*\.json$/];
-  const MARKET_LIVE_NAME_RE = /^(series_24h.*\.json|under80_alerts\.json|under80_view_\d{12}\.json|daily_7d.*\.json|market_overview\.json)$/;
+  const MARKET_LIVE_NAME_RE = /^(series_24h.*\.json|under80_alerts\.json|under80_view_\d{12}\.json|price_extra_\d{12}\.json|daily_7d.*\.json|market_overview\.json)$/;
   try {
     const marketFiles = await storage.walkCloudDir(marketPrefix);
     const marketKeys = (marketFiles || []).map(function (f) { return f.Key; }).filter(Boolean);
     const baseOf = function (k) { return k.split('/').pop() || ''; };
     const isPriceView = function (k) { return /^price_view_\d{12}\.json$/.test(baseOf(k)); };
     const isLiveView = function (k) { return /^under80_view_\d{12}\.json$/.test(baseOf(k)); };
+    const isLiveExtra = function (k) { return /^price_extra_\d{12}\.json$/.test(baseOf(k)); };
     const priceViewKeys = marketKeys.filter(isPriceView).sort();
     if (priceViewKeys.length === 0) {
       console.error('[market] 跳过删除：未找到 price_view_*.json，为防误删不执行');
@@ -204,7 +205,7 @@ async function run() {
       const toDeleteMarket = [];
       const unknownKeep = [];
       marketKeys.forEach(function (k) {
-        if (keepMarket.has(k) || isLiveView(k)) return;
+        if (keepMarket.has(k) || isLiveView(k) || isLiveExtra(k)) return;
         if (isPriceView(k) || MARKET_DEAD_PATTERNS.some(function (re) { return re.test(baseOf(k)); })) {
           toDeleteMarket.push(k);
         } else {
@@ -212,8 +213,9 @@ async function run() {
         }
       });
       const liveViewN = marketKeys.filter(isLiveView).length;
-      console.log('[market] 文件数=' + marketKeys.length + ' 保留=' + (keepMarket.size + liveViewN) +
-        '（白名单 ' + keepMarket.size + ' ＋ view 快照 ' + liveViewN + '）待删=' + toDeleteMarket.length +
+      const liveExtraN = marketKeys.filter(isLiveExtra).length;
+      console.log('[market] 文件数=' + marketKeys.length + ' 保留=' + (keepMarket.size + liveViewN + liveExtraN) +
+        '（白名单 ' + keepMarket.size + ' ＋ view 快照 ' + liveViewN + ' ＋ extra 快照 ' + liveExtraN + '）待删=' + toDeleteMarket.length +
         (unknownKeep.length ? (' 不明文件保留=' + unknownKeep.length) : ''));
       if (unknownKeep.length) {
         console.error('::error::[market] 不明文件（不匹配任何已知家族），按防误删原则保留，请人工确认: ' +
