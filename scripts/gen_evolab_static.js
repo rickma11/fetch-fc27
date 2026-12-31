@@ -26,6 +26,7 @@ const { resolve } = require('./tcb_env');
 const cloudbase = require('@cloudbase/node-sdk');
 const { publishObject } = require('./gen_static_lists.js');
 const pf = require('./positionsFutgg.js');
+const evoCatalog = require('./evo_rarity_catalog.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const VER = Number((process.argv[2] && /^\d+$/.test(process.argv[2])) ? process.argv[2] : (process.env.FC_VER || 27));
@@ -177,11 +178,20 @@ function loadZhNames() {
   return out;
 }
 
+// 纯换卡面的 cosmetic 进化（升级项含 rarity_id）放行进模拟，让「位置卓越」等可换卡面；
+// 纯装饰（Golden Stars / Pink Fire 等 cosmetic 不含 rarity_id）仍隐藏。
+function hasRarityUpgrade(e) {
+  const ups = (list) => (list || []).some(u => u && u.upgrade === 'rarity_id');
+  return (e.levels || []).some(L =>
+    ups(L.upgrades) || ups(L.totalUpgrades) ||
+    (L.upgradeOptions || []).some(o => ups(o.upgrades)));
+}
+
 // 进化数据：evolutions_fc{ver} → 端上可消费的投影（字段与 docs/43 §3 一致）
 function buildEvos(evoRaw) {
   const valid = evoRaw.filter(e => e.isStale !== true && e.isExpired !== true
     && !(typeof e.numberOfPlayers === 'number' && e.numberOfPlayers === 0))
-    .filter(e => catOf(e) !== 'cosmetic' || /excellence/i.test(String(e.name || '')));
+    .filter(e => catOf(e) !== 'cosmetic' || /excellence/i.test(String(e.name || '')) || hasRarityUpgrade(e));
   // P-1：fut.gg requirements.rarities 的 id 就是球员表 rarity.eaId；
   // 但 66(Future Stars Academy) / 137(Winter Wildcards Evolution) 是「进化稀有度」标签，球员表无对应字段 ⇒ 放行该约束
   const UNMAPPABLE_RARITY = new Set([66, 137]);
@@ -344,6 +354,45 @@ function assemble(rows, EVOS, ATTR_KEYS, POS_NAMES, stamp) {
   return { root: root, shardObjs: allShards, hiRows: hiRows, loRows: loRows };
 }
 
+// 动态进化稀有度字典：活跃进化用到的 rarity_id ∩ fut.gg /evolutions/ 目录 → 发布 evolab_rarity。
+// 端上拉取后直接补底图/配色/名称，以后新增稀有度零改码、零发版；目录缺失只跳过，不影响主载荷。
+function rarityIdsOf(evos) {
+  const ids = new Set();
+  (evos || []).forEach(function (e) {
+    (e.lv || []).forEach(function (lv) {
+      const scan = function (ups) {
+        (ups || []).forEach(function (u) { if (u && u[0] === 'rarity_id' && u[1] != null) ids.add(Number(u[1])); });
+      };
+      scan(lv[0]);
+      (lv[1] || []).forEach(scan);
+    });
+  });
+  return ids;
+}
+
+async function publishEvoRarity(app, evos) {
+  let cat = {};
+  try {
+    cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'cloud-data', 'fc' + VER, 'evo_rarity_catalog.json'), 'utf8'));
+  } catch (e) {
+    console.log('[evolab_rarity] 无进化稀有度目录，跳过发布：' + e.message);
+    return {};
+  }
+  const map = evoCatalog.buildCatalogMap(cat, rarityIdsOf(evos));
+  const obj = { v: 1, map: map };
+  if (NO_UPLOAD) {
+    const outFile = path.join(ROOT, 'cloud-data', 'evolab_rarity.local.json');
+    try {
+      fs.writeFileSync(outFile, JSON.stringify(obj));
+      console.log('[evolab_rarity] 本地快照 → ' + outFile + '（' + Object.keys(map).length + ' 档）');
+    } catch (e) { console.log('⚠️ 本地稀有度字典写入失败: ' + e.message); }
+    return map;
+  }
+  await shouldPublish(app, 'evolab_rarity', obj);
+  console.log('[evolab_rarity] 动态字典 ' + Object.keys(map).length + ' 档：' + Object.keys(map).join(', '));
+  return map;
+}
+
 // 新鲜度守卫：本轮主线真落库（get_evolutions.fetchedAt ≤6h）才发；空跑/手补旧数据需 --force。
 // 注意：--no-upload 本地干跑不查（只校验数据），workflow_dispatch 正常跑也走守卫。
 async function guardFreshness(db) {
@@ -450,6 +499,7 @@ async function main() {
       fs.writeFileSync(outFile, JSON.stringify(Object.assign({}, root, { players: hiRows })));
       console.log('[evolab] 本地快照 → ' + outFile);
     } catch (e) { console.log('⚠️ 本地快照写入失败（不影响校验）: ' + e.message); }
+    await publishEvoRarity(null, EVOS);
     console.log('[evolab] --no-upload：跳过上传（上面即校验结果）');
     return;
   }
@@ -458,6 +508,7 @@ async function main() {
   for (let i = 0; i < shardObjs.length; i++) {
     await shouldPublish(app, shardObjs[i].name, shardObjs[i].obj);
   }
+  await publishEvoRarity(app, EVOS);
   await shouldPublish(app, 'evolab', root);
   console.log('✅ gen_evolab_static 完成（根 1 + 分片 ' + shardObjs.length + '：hi ' + SHARD_COUNT + ' + lo ' + root.loShards.length + '）');
 }
@@ -466,4 +517,4 @@ if (require.main === module) {
   main().then(() => process.exit(0)).catch(e => { console.error('ERR', e && (e.stack || e.message)); process.exit(1); });
 }
 
-module.exports = { buildEvos, buildPlayers, trimReq, catOf, MIN_OVR, KEEP_REQ, P_EA, P_OVR, SHARD_COUNT, LO_SHARD_BYTES, hash8Of, splitTiers, sliceLoShards, assemble };
+module.exports = { buildEvos, buildPlayers, trimReq, catOf, MIN_OVR, KEEP_REQ, P_EA, P_OVR, SHARD_COUNT, LO_SHARD_BYTES, hash8Of, splitTiers, sliceLoShards, assemble, rarityIdsOf, publishEvoRarity };

@@ -59,7 +59,12 @@ function rarityFileKeyOf(imagePath) {
   return (m ? m[1] : '').slice(0, 16);
 }
 function rarityFileNameOf(imagePath) { return 'rarity_' + rarityFileKeyOf(imagePath) + RARITY_SUFFIX; }
-function raritySrcUrlOf(imagePath) { return CDN + RARITY_TRANSFORM + String(imagePath || ''); }
+// width 可选（默认 240 沿用名册筛选弹层口径）：进化专属稀有度底图在 240 宽下会截断，
+// 由 fetch_ci 阶段 4b 的进化目录来源显式传 500。
+function raritySrcUrlOf(imagePath, width) {
+  var w = Number(width) > 0 ? Math.round(Number(width)) : 240;
+  return CDN + 'cdn-cgi/image/quality=85,format=webp,width=' + w + '/' + String(imagePath || '');
+}
 function rarityManifestPath(ver) {
   return require('path').resolve(__dirname, '..', 'cloud-data', `fc${ver || 27}`, 'rarity_images.json');
 }

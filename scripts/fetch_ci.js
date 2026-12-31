@@ -14,6 +14,7 @@ const path = require('path');
 const { chromium } = require('playwright');
 const { sigOfRaw, styleSigOfRaw, diffSigs, isGenericRarityName } = require('./sig');
 const imgLib = require('./images');
+const evoCatalog = require('./evo_rarity_catalog');
 const holoLib = require('./holo');
 const dl = require('./imgdl');
 
@@ -904,6 +905,31 @@ function readResolved() {
         if (!fk || seen[fk]) continue;
         seen[fk] = { name: name, imagePath: String(rp), file: imgLib.rarityFileNameOf(rp) };
       }
+      // 进化专属稀有度目录（fut.gg /evolutions/ SSR）：与名册稀有度同走下方下载/上传通道，
+      // 但用 width=500（240 下进化专属图会截断）；产物落盘供 evolab-publish 发布动态字典。
+      async function loadEvoCatalog() {
+        try {
+          const resp = await page.goto('https://www.fut.gg/evolutions/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+          if (!resp || resp.status() !== 200) throw new Error('status=' + (resp && resp.status()));
+          const cat = evoCatalog.parseEvoRarityHtml(await page.content(), imgLib);
+          const catPath = path.resolve(__dirname, '..', 'cloud-data', 'fc' + VER, 'evo_rarity_catalog.json');
+          fs.mkdirSync(path.dirname(catPath), { recursive: true });
+          fs.writeFileSync(catPath, JSON.stringify(cat));
+          console.log('[evo-rarity] 进化稀有度目录解析 ' + Object.keys(cat).length + ' 档 → ' + catPath);
+          return cat;
+        } catch (e) {
+          console.error('[evo-rarity] 进化目录解析失败（不影响主线，端上回落本地静态表）:', (e && e.message) || e);
+          return {};
+        }
+      }
+      const evoCat = await loadEvoCatalog();
+      let evoAdded = 0;
+      Object.keys(evoCat).forEach(function (k) {
+        const e = evoCat[k];
+        if (!e || seen[e.key]) return;
+        seen[e.key] = { name: e.name, imagePath: e.imagePath, file: e.file, w: 500, src: 'evo' };
+        evoAdded++;
+      });
       const all = Object.keys(seen).map(k => seen[k]);
       if (!all.length) return st;
       const manPath = imgLib.rarityManifestPath(VER);
@@ -918,7 +944,7 @@ function readResolved() {
         fs.mkdirSync(IMG_DIR, { recursive: true });
         const sink = new dl.ImgSink(page);
         const probeFile = path.join(IMG_DIR, '_probe_rarity.bin');
-        const url0 = imgLib.raritySrcUrlOf(tasks[0].imagePath);
+        const url0 = imgLib.raritySrcUrlOf(tasks[0].imagePath, tasks[0].w);
         let channel = await dl.probe(ctx, page, sink, url0, probeFile, UA);
         try { fs.unlinkSync(probeFile); } catch (e) { }
         if (!channel) {
@@ -940,7 +966,7 @@ function readResolved() {
             const file = path.join(IMG_DIR, r.file);
             let ok = false, lastErr = null;
             for (const ch of order) {
-              try { await pick(ch, imgLib.raritySrcUrlOf(r.imagePath), file, 60000); ok = true; break; }
+              try { await pick(ch, imgLib.raritySrcUrlOf(r.imagePath, r.w), file, 60000); ok = true; break; }
               catch (e) { lastErr = e; }
             }
             if (ok) { st.done++; man[r.file] = { name: r.name, imagePath: r.imagePath }; }
@@ -954,7 +980,7 @@ function readResolved() {
         fs.mkdirSync(path.dirname(manPath), { recursive: true });
         fs.writeFileSync(manPath, JSON.stringify(man));
       }
-      console.log(`稀有度卡面: 共 ${all.length} 档(已排除铜银金) | 待下载 ${st.planned} | 未变跳过 ${st.skipped} | 失败 ${st.failed}`);
+      console.log(`稀有度卡面: 共 ${all.length} 档(含进化专属 ${evoAdded}) | 待下载 ${st.planned} | 未变跳过 ${st.skipped} | 失败 ${st.failed}`);
     } catch (e) {
       // 稀有度卡面是纯增量装饰资源：任何失败都不允许拖垮每日数据同步
       console.error('稀有度卡面阶段失败（不影响主流程）:', (e && e.message) || e);

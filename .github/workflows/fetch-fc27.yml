@@ -546,6 +546,9 @@ jobs:
           git add cloud-data/fc27/holo.json || true
           # 稀有度小卡面清单（此前漏提交 → 每 run 从零开始，等于每天重下全部稀有度小卡面）
           git add cloud-data/fc27/rarity_images.json || true
+          # 进化专属稀有度目录（fetch_ci 阶段 4b 从 fut.gg /evolutions/ 解析）：
+          # 必须提交，否则独立 workflow evolab-publish 在全新 runner 上读不到它 ⇒ 动态字典无法更新。
+          git add cloud-data/fc27/evo_rarity_catalog.json || true
           # 无半身像卡面清单（内容签名，未变则下次跳过重新生成）
           git add cloud-data/fc27/noportrait.json || true
           # SBC / Evolutions 抓取结果（每日更新，小文件，每次都提交）
