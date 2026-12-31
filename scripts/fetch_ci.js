@@ -912,7 +912,19 @@ function readResolved() {
         let prev = {};
         try { prev = JSON.parse(fs.readFileSync(catPath, 'utf8')) || {}; } catch (e) { /* 首跑无清单 */ }
         async function fetchHtml() {
-          // 1) APIRequestContext 直连取原始 SSR HTML：不经 DOM 渲染，避开 page.goto 过早/空壳
+          // 1) 已过 CF 的浏览器上下文同源 fetch（2026-12-31 探针实测 runner 200 / 5.1MB / 10 档，~0.7s）：
+          //    与主线抓 API / 下载图片同一通道，自带 cf_clearance；直接拿原始 SSR 正文，不经 DOM 序列化。
+          try {
+            const r = await page.evaluate(async (u) => {
+              const res = await fetch(u, { headers: { Accept: 'text/html,application/xhtml+xml' } });
+              return { status: res.status, html: await res.text() };
+            }, 'https://www.fut.gg/evolutions/');
+            if (r && r.status === 200 && r.html && r.html.length > 10000) return { html: r.html, via: 'page-fetch' };
+            console.log('[evo-rarity] 同源 fetch 取页未拿到完整正文 status=' + (r && r.status) + ' len=' + (r && r.html ? r.html.length : 0));
+          } catch (e) {
+            console.log('[evo-rarity] 同源 fetch 取页异常: ' + ((e && e.message) || e));
+          }
+          // 2) APIRequestContext 直连取原始 SSR HTML：不经 DOM 渲染，避开 page.goto 过早/空壳
           try {
             const r = await ctx.request.get('https://www.fut.gg/evolutions/', {
               headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml', Referer: 'https://www.fut.gg/' },
@@ -926,7 +938,7 @@ function readResolved() {
           } catch (e) {
             console.log('[evo-rarity] APIRequest 取页异常: ' + ((e && e.message) || e));
           }
-          // 2) 回退 Playwright 页面导航（waitUntil load，等 SSR 流完成）
+          // 3) 回退 Playwright 页面导航（waitUntil load，等 SSR 流完成）
           const resp = await page.goto('https://www.fut.gg/evolutions/', { waitUntil: 'load', timeout: 60000 });
           if (!resp || resp.status() !== 200) throw new Error('status=' + (resp && resp.status()));
           return { html: await page.content(), via: 'page.goto' };
