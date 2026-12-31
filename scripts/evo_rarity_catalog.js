@@ -72,7 +72,77 @@ function parseEvoRarityHtml(html, imgLib) {
   return out;
 }
 
-// 只发布活跃进化真用到的 rarity_id（id → {n,f,c,fill,green,shadow}）；
+// 稀有度化学档案（2026-12-31）：不写死「满化学」，而是直取 fut.gg 球员对象的 7 项化学字段：
+//   isFullChemistry                      位置正确时本人直接 3 点
+//   extra{Club,League,Nation}Chemistry   本人所在组计数 +N（数值，未来可能是 +1/+2）
+//   extraSquad{Club,League,Nation}Chemistry  全队其他组计数 +N
+// 压缩成端上 chemEngine 的 7 元档案 [full, exC, exL, exN, sqC, sqL, sqN]；
+// 与 /evolutions/ 内嵌的进化后球员对象、players/v2 列表 API 同字段同口径。
+// ⚠️ 同稀有度样本必须完全一致且非全 0 才采纳（混合/全 0 ⇒ 跳过），与 fetch_futgg.rarityChemOf 同规则。
+const RAR_PAIR_RE = /"?rarityName"?\s*:\s*"([^"]+)"\s*,\s*"?rarityEaId"?\s*:\s*(\d+)/g;
+const RAR_CHEM_RE = /"?isFullChemistry"?\s*:\s*(!?\d|true|false)/g;
+const CHEM_KEYS = ['extraClubChemistry', 'extraLeagueChemistry', 'extraNationChemistry',
+  'extraSquadClubChemistry', 'extraSquadLeagueChemistry', 'extraSquadNationChemistry'];
+const CHEM_RES = CHEM_KEYS.map(function (k) { return new RegExp('"?' + k + '"?\\s*:\\s*(!?\\d|true|false)'); });
+const MAX_CHEM_DIST = 12000;   // 稀有度字段 → 化学字段在同一球员对象内的实测距离 5.5k~7.4k
+
+function chemTok(t) {
+  if (t === 'true') return 1;
+  if (t === 'false') return 0;
+  if (t.charAt(0) === '!') return t === '!0' ? 1 : 0;   // flight 序列化：!0=true / !1=false
+  const n = Number(t);
+  return (isFinite(n) && n > 0) ? Math.round(n) : 0;
+}
+
+// 从 SSR HTML 解析「rarityEaId → 7 元化学档案」（只含一致且非全 0 的档）
+function parseRarityChemHtml(html) {
+  const s = String(html || '');
+  const pairs = [];
+  let m;
+  RAR_PAIR_RE.lastIndex = 0;
+  while ((m = RAR_PAIR_RE.exec(s))) pairs.push({ pos: m.index, id: Number(m[2]) });
+  if (!pairs.length) return {};
+  const groups = {};
+  RAR_CHEM_RE.lastIndex = 0;
+  while ((m = RAR_CHEM_RE.exec(s))) {
+    const pos = m.index;
+    let lo = 0, hi = pairs.length - 1, best = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (pairs[mid].pos < pos) { best = mid; lo = mid + 1; } else hi = mid - 1;
+    }
+    if (best < 0 || (pos - pairs[best].pos) > MAX_CHEM_DIST) continue;
+    const win = s.slice(pos, pos + 320);
+    const arr = [chemTok(m[1]), 0, 0, 0, 0, 0, 0];
+    for (let i = 0; i < CHEM_RES.length; i++) {
+      const cm = CHEM_RES[i].exec(win);
+      arr[i + 1] = cm ? chemTok(cm[1]) : 0;
+    }
+    const key = arr.join(',');
+    const id = pairs[best].id;
+    const g = groups[id] || (groups[id] = { key: key, mixed: false, n: 0 });
+    g.n++;
+    if (g.key !== key) g.mixed = true;
+  }
+  const ZERO = '0,0,0,0,0,0,0';
+  const out = {};
+  Object.keys(groups).forEach(function (k) {
+    const g = groups[k];
+    if (g.mixed || g.key === ZERO) return;
+    out[k] = g.key.split(',').map(Number);
+  });
+  return out;
+}
+
+function validChem(ch) {
+  if (!Array.isArray(ch) || ch.length !== 7) return null;
+  const a = ch.map(function (x) { const n = Number(x); return (isFinite(n) && n > 0) ? Math.round(n) : 0; });
+  for (let i = 0; i < a.length; i++) if (a[i]) return a;
+  return null;
+}
+
+// 只发布活跃进化真用到的 rarity_id（id → {n,f,c,fill,green,shadow,ch?}）；
+// ch = 该稀有度的 7 元化学档案（仅非 0 时写；端上 chemEngine 直接并入 chemProfile）。
 // 历史档一旦随新进化重新上线，rarityIds 会自动包含它，目录里命中即带出。
 function buildCatalogMap(catalog, rarityIds) {
   const out = {};
@@ -81,9 +151,17 @@ function buildCatalogMap(catalog, rarityIds) {
     const id = Number(raw);
     const e = catalog && catalog[id];
     if (!e || !e.name || !e.file) return;
-    out[String(id)] = { n: e.name, f: e.file, c: e.c, fill: e.fill, green: e.green, shadow: !!e.shadow };
+    const o = { n: e.name, f: e.file, c: e.c, fill: e.fill, green: e.green, shadow: !!e.shadow };
+    const ch = validChem(e.chem);
+    if (ch) o.ch = ch;
+    out[String(id)] = o;
   });
   return out;
 }
 
-module.exports = { parseEvoRarityHtml: parseEvoRarityHtml, themeOf: themeOf, buildCatalogMap: buildCatalogMap };
+module.exports = {
+  parseEvoRarityHtml: parseEvoRarityHtml,
+  parseRarityChemHtml: parseRarityChemHtml,
+  themeOf: themeOf,
+  buildCatalogMap: buildCatalogMap
+};

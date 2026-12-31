@@ -953,6 +953,15 @@ function readResolved() {
             console.error('[evo-rarity] 解析 0 档，保留已有目录 ' + Object.keys(prev).length + ' 档（不覆盖）');
             return prev;
           }
+          // 稀有度化学档案（7 元数值：full / extra{Club,League,Nation} / extraSquad*），写进目录条目 chem；
+          // 不再按描述文本判断「满化学」，以后 +1/+2 这类数值型也走同一字段。0 档时保留旧目录的 chem。
+          const chem = evoCatalog.parseRarityChemHtml(got.html);
+          let chemN = 0;
+          Object.keys(cat).forEach(function (k) {
+            if (chem[k]) { cat[k].chem = chem[k]; chemN++; }
+            else if (!Object.keys(chem).length && prev[k] && prev[k].chem) cat[k].chem = prev[k].chem;
+          });
+          console.log('[evo-rarity] 化学档案 ' + chemN + ' 档' + (chemN ? '：' + Object.keys(cat).filter(function (k) { return cat[k].chem; }).map(function (k) { return k + '=[' + cat[k].chem.join(',') + ']'; }).join(' ') : ''));
           fs.mkdirSync(path.dirname(catPath), { recursive: true });
           fs.writeFileSync(catPath, JSON.stringify(cat));
           console.log('[evo-rarity] 进化稀有度目录写入 ' + n + ' 档 → ' + catPath);
