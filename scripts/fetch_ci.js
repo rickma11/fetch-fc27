@@ -908,18 +908,46 @@ function readResolved() {
       // 进化专属稀有度目录（fut.gg /evolutions/ SSR）：与名册稀有度同走下方下载/上传通道，
       // 但用 width=500（240 下进化专属图会截断）；产物落盘供 evolab-publish 发布动态字典。
       async function loadEvoCatalog() {
-        try {
-          const resp = await page.goto('https://www.fut.gg/evolutions/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+        const catPath = path.resolve(__dirname, '..', 'cloud-data', 'fc' + VER, 'evo_rarity_catalog.json');
+        let prev = {};
+        try { prev = JSON.parse(fs.readFileSync(catPath, 'utf8')) || {}; } catch (e) { /* 首跑无清单 */ }
+        async function fetchHtml() {
+          // 1) APIRequestContext 直连取原始 SSR HTML：不经 DOM 渲染，避开 page.goto 过早/空壳
+          try {
+            const r = await ctx.request.get('https://www.fut.gg/evolutions/', {
+              headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml', Referer: 'https://www.fut.gg/' },
+              timeout: 60000
+            });
+            if (r.ok()) {
+              const t = await r.text();
+              if (t && t.length > 10000) return { html: t, via: 'ctx.request' };
+            }
+            console.log('[evo-rarity] APIRequest 取页未拿到完整正文 status=' + (r && r.status()));
+          } catch (e) {
+            console.log('[evo-rarity] APIRequest 取页异常: ' + ((e && e.message) || e));
+          }
+          // 2) 回退 Playwright 页面导航（waitUntil load，等 SSR 流完成）
+          const resp = await page.goto('https://www.fut.gg/evolutions/', { waitUntil: 'load', timeout: 60000 });
           if (!resp || resp.status() !== 200) throw new Error('status=' + (resp && resp.status()));
-          const cat = evoCatalog.parseEvoRarityHtml(await page.content(), imgLib);
-          const catPath = path.resolve(__dirname, '..', 'cloud-data', 'fc' + VER, 'evo_rarity_catalog.json');
+          return { html: await page.content(), via: 'page.goto' };
+        }
+        try {
+          const got = await fetchHtml();
+          const cat = evoCatalog.parseEvoRarityHtml(got.html, imgLib);
+          const n = Object.keys(cat).length;
+          console.log('[evo-rarity] 取页 ' + got.via + ' html=' + got.html.length + ' 解析 ' + n + ' 档');
+          if (!n) {
+            // 关键守卫：解析 0 档（如 Cloudflare 挑战页）绝不覆盖已有清单，防动态目录回退成空
+            console.error('[evo-rarity] 解析 0 档，保留已有目录 ' + Object.keys(prev).length + ' 档（不覆盖）');
+            return prev;
+          }
           fs.mkdirSync(path.dirname(catPath), { recursive: true });
           fs.writeFileSync(catPath, JSON.stringify(cat));
-          console.log('[evo-rarity] 进化稀有度目录解析 ' + Object.keys(cat).length + ' 档 → ' + catPath);
+          console.log('[evo-rarity] 进化稀有度目录写入 ' + n + ' 档 → ' + catPath);
           return cat;
         } catch (e) {
-          console.error('[evo-rarity] 进化目录解析失败（不影响主线，端上回落本地静态表）:', (e && e.message) || e);
-          return {};
+          console.error('[evo-rarity] 进化目录解析失败（保留已有 ' + Object.keys(prev).length + ' 档，不影响主线）:', (e && e.message) || e);
+          return prev;
         }
       }
       const evoCat = await loadEvoCatalog();

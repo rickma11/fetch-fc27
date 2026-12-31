@@ -13,8 +13,15 @@ const HTML = [
   '2027/rarities-level-0-large/999.abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789.png'
 ].join('\n');
 
+// 兼容带引号 key 的 SSR 序列化（"rarityName":"…"）
+const QUOTED_HTML = '"rarityName":"Positional Excellence","rarityEaId":63,"textColor":"ffffff","overallColor":"ffffff","lineColor":"014332"'
+  + '\n2027/rarities-level-0-large/63.74e3ab51188acb3e0ec717ef84c23eee4c6196e9f3ff6186d208639a13e1ee10.png';
+
 const d = cat.parseEvoRarityHtml(HTML, imgs);
 assert.strictEqual(Object.keys(d).length, 3);
+const dq = cat.parseEvoRarityHtml(QUOTED_HTML, imgs);
+assert.strictEqual(dq[63] && dq[63].name, 'Positional Excellence');
+assert.strictEqual(dq[63] && dq[63].file, 'rarity_74e3ab51188acb3e.webp');
 assert.strictEqual(d[45].file, 'rarity_5041d3341219f7d9.webp');
 assert.strictEqual(d[137].file, 'rarity_dd8a8f571bd5d73b.webp');
 assert.strictEqual(d[137].name, 'Winter Wildcards Evolution');

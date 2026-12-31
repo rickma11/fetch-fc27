@@ -9,7 +9,8 @@
 // 纯函数模块，无网络/云依赖，可被 test/ 直接 require。
 'use strict';
 
-const RARITY_RE = /rarityName:"([^"]+)",rarityEaId:(\d+),textColor:"([^"]+)",overallColor:"([^"]+)",lineColor:"([^"]+)"/g;
+// 兼容 Next.js flight 数据的两种序列化：rarityName:"…" 与 "rarityName":"…"（键名可带引号、冒号后可有空格）
+const RARITY_RE = /"?rarityName"?\s*:\s*"([^"]+)"\s*,\s*"?rarityEaId"?\s*:\s*(\d+)\s*,\s*"?textColor"?\s*:\s*"([^"]+)"\s*,\s*"?overallColor"?\s*:\s*"([^"]+)"\s*,\s*"?lineColor"?\s*:\s*"([^"]+)"/g;
 const IMG_RE = /2027\/rarities-level-0-large\/(\d+)\.([0-9a-f]+)\.png/gi;
 
 function hexLum(hex) {
