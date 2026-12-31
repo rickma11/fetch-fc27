@@ -844,9 +844,10 @@ jobs:
         run: echo "::warning::roster_under80 刷新失败，80↓ 补充价格表可能滞后；请手动重跑 node scripts/export_roster_under80.js --upload"
 
       # C（2026-12-25）：图片对账发现缺图时推 Server酱，避免「CI 仍 success 但端上破图」静默
+      # 2027-01-01：仅当 Fetch 成功入库（exit_code=0）才告警；exit 10 已阻断无图入库，重试链不得重复报缺图
       - name: Alert on image missing (Server酱)
         timeout-minutes: 5
-        if: always() && github.event.inputs.mode != 'images-only' && github.event.inputs.heal != '1'
+        if: always() && github.event.inputs.mode != 'images-only' && github.event.inputs.heal != '1' && steps.fetch.outputs.exit_code == '0'
         env:
           SCT_SENDKEY: ${{ secrets.SCT_SENDKEY }}
           MISSING: ${{ steps.img_reconcile.outputs.missing_count }}
@@ -862,11 +863,13 @@ jobs:
 
       # R113b（2026-10-13）：Daily 任务级失败时（任一非 continue-on-error 步骤失败），
       # 经 Server酱 推一条到个人微信，避免半夜/无人值守时静默失败无人知晓。
+      # 2027-01-01：仅在不再派发自动重试的最终失败轮推送（steps.retry.outputs.retried != '1'），
+      #   避免同一故障的重试链每轮都占 Server酱 5 条/日配额；其余失败仍由 GitHub 邮件保留。
       # 仅当仓库配置了 SCT_SENDKEY（Server酱 SendKey，存为 Secret）才实际推送；
       # 未配置则空跑跳过、不报错、不影响既有流程。
       - name: Notify on job failure (Server酱)
         timeout-minutes: 5
-        if: failure()
+        if: failure() && steps.retry.outputs.retried != '1'
         env:
           SCT_SENDKEY: ${{ secrets.SCT_SENDKEY }}
           RETRIED: ${{ steps.retry.outputs.retried }}
