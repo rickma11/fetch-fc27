@@ -1,0 +1,32 @@
+name: Evo Rarity Channel Probe (只读)
+
+# 只读探针（2026-12-31）：验证 runner 上哪条通道能拿到 fut.gg /evolutions/ 稀有度目录。
+# 不写云库、不上传图片、不改主线、不 commit/push，仅打印诊断日志。
+# 用途：先确认通道闭环，再决定是否将稀有度自动发现拆成独立 workflow。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Probe evo rarity channel
+        run: node scripts/evo_rarity_probe.js
